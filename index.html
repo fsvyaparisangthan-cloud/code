@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>फल सब्जी व्यापारी संगठन, धामनोद - सदस्यता आवेदन पत्र</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f4f0;margin:0;padding:12px}
+.card{max-width:650px;margin:auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+h2{text-align:center;color:#0b6b2f;margin:2px} p.sub{text-align:center;margin:2px;color:#555}
+label{font-weight:bold;display:block;margin-top:14px} input,select,textarea{width:100%;padding:11px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{width:100%;background:#1a9e3f;color:#fff;border:0;padding:14px;font-size:18px;border-radius:10px;margin-top:20px;cursor:pointer}
+.note{background:#fff7e0;padding:10px;border-radius:8px;font-size:14px;margin-top:15px}
+.success{background:#e6ffe9;padding:12px;border-radius:8px;text-align:center;display:none;margin-top:15px;font-weight:bold}
+</style></head><body><div class="card">
+<h2>फल सब्जी व्यापारी संगठन, धामनोद</h2><p class="sub">सदस्यता आवेदन पत्र</p>
+<form id="f">
+<label>आवेदक का नाम *</label><input id="name" required>
+<label>पिता / पति का नाम</label><input id="father">
+<label>मोबाइल नंबर *</label><input id="mobile" type="tel" pattern="[0-9]{10}" placeholder="10 अंक का मोबाइल" required>
+<label>पूरा पता</label><textarea id="address" rows="2"></textarea>
+<label>दुकान / फर्म का नाम *</label><input id="firm" required>
+<label>दुकान / व्यवसाय का पता</label><input id="shopaddr">
+<label>व्यापार / Trade</label><select id="trade"><option>फल एवं सब्जी</option><option>फल</option><option>सब्जी</option><option>अन्य</option></select>
+<label>आधार नंबर *</label><input id="aadhar" type="tel" maxlength="12" pattern="[0-9]{12}" placeholder="12 अंक का आधार नंबर" required>
+<label>अपनी फोटो चुनें</label><input type="file" accept="image/*">
+<label><input type="checkbox" required style="width:auto"> मैं घोषणा करता/करती हूँ कि दी गई जानकारी सत्य और सही है। मैं संगठन के नियमों का पालन करूँगा/करूँगी।</label>
+<button type="submit" id="btn">फॉर्म भेजें ✅ - WhatsApp + Mail दोनों पर जाएगा</button>
+</form>
+<div class="note">👉 Submitसबमिट करते ही आपका आवेदन जमा हो जाएगा। WhatsApp खुले तो Send दबा देना।</div>
+<div class="success" id="ok">धन्यवाद! आपका आवेदन सफलतापूर्वक जमा हो गया है।</div>
+</div>
+<script>
+document.getElementById('f').onsubmit=function(e){e.preventDefault();
+let d={name:document.getElementById('name').value, father:document.getElementById('father').value, mobile:document.getElementById('mobile').value, address:document.getElementById('address').value, firm:document.getElementById('firm').value, shopaddr:document.getElementById('shopaddr').value, trade:document.getElementById('trade').value, aadhar:document.getElementById('aadhar').value};
+document.getElementById('btn').innerText='भेजा जा रहा है...';
+fetch("https://formsubmit.co/ajax/fs.vyaparisangthan@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({subject:"नया सदस्यता फॉर्म - "+d.name+" - "+d.firm, name:d.name, "पिता/पति":d.father, "मोबाइल":d.mobile, "पता":d.address, "फर्म":d.firm, "दुकान पता":d.shopaddr, "व्यापार":d.trade, "आधार नंबर":d.aadhar, _template:"table", _captcha:"false"})}).catch(()=>{});
+let t="*फल सब्जी व्यापारी संगठन, धामनोद - नया सदस्यता फॉर्म*%0A%0A";
+t+="*नाम:* "+d.name+"%0A*पिता/पति:* "+d.father+"%0A*मोबाइल:* "+d.mobile+"%0A*पता:* "+d.address+"%0A*फर्म:* "+d.firm+"%0A*दुकान पता:* "+d.shopaddr+"%0A*व्यापार:* "+d.trade+"%0A*आधार नंबर:* "+d.aadhar;
+document.getElementById('ok').style.display='block';
+document.getElementById('btn').innerText='फॉर्म भेजें ✅';
+setTimeout(()=>{window.open("https://wa.me/919826812988?text="+t,"_blank")},500);
+}
+</script></body></html>
