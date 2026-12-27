@@ -17,7 +17,7 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 .back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
 .bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
-.small-btn{width:auto !important;padding:6px 12px !important;font-size:13px !important;background:#f39c12 !important;margin-top:8px !important}
+.refresh{width:auto !important;padding:6px 12px !important;font-size:13px !important;background:#0b6e4f !important;margin-top:8px !important}
 </style></head><body>
 
 <div id="home">
@@ -30,7 +30,7 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>खुला है</small></div>
 <div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock - Password</small></div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">सभी सदस्य समय पर मंडी में उपस्थित रहें। कोई भी सूचना कार्यकारिणी के आदेश पर ही जारी होगी।</span><br><button class="small-btn" onclick="editSuchna()">✏️ सूचना बदलें (Admin)</button></div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रही है...</span><br><button class="refresh" onclick="loadSuchna()">🔄 Refresh करें</button><br><small style="color:#888">सूचना Google Sheet से आ रही है - सबको एक साथ दिखेगी</small></div>
 </div>
 
 <div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची</h3><table>
@@ -64,17 +64,17 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
 function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){document.getElementById(page+'-data').style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
-// SUCHNA SYSTEM - App se hi badlo
-let saved = localStorage.getItem('suchna');
-if(saved){document.getElementById('suchnaText').innerText = saved;}
-function editSuchna(){
-  let p = prompt('Admin Password डालें:');
-  if(p!='1234'){alert('गलत Password!');return;}
-  let n = prompt('नई सूचना लिखें:', document.getElementById('suchnaText').innerText);
-  if(n && n.trim()!=''){
-    document.getElementById('suchnaText').innerText = n;
-    localStorage.setItem('suchna', n);
-    alert('सूचना बदल गई! ✅');
-  }
+// SHARED SUCHNA - Google Sheet se
+async function loadSuchna(){
+  try{
+    let url = "https://docs.google.com/spreadsheets/d/1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY/gviz/tq?tqx=out:csv&sheet=Sheet1&t="+Date.now();
+    let res = await fetch(url);
+    let text = await res.text();
+    // CSV ka pehla cell hi Suchna hai, quotes hatate hain
+    let clean = text.trim().replace(/^"/,'').replace(/"$/,'').replace(/""/g,'"').split('\n')[0];
+    if(clean && clean.length>1){ document.getElementById('suchnaText').innerText = clean; }
+    else{ document.getElementById('suchnaText').innerText = "सभी सदस्य समय पर मंडी में उपस्थित रहें।"; }
+  }catch(e){ document.getElementById('suchnaText').innerText = "सभी सदस्य समय पर मंडी में उपस्थित रहें।"; }
 }
+loadSuchna();
 </script></body></html>
