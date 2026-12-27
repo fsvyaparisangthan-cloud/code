@@ -1,41 +1,68 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>फल सब्जी व्यापारी संगठन, धामनोद - सदस्यता आवेदन पत्र</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>धामनोद फल सब्जी व्यापारी संगठन</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f0f4f0;margin:0;padding:12px}
-.card{max-width:650px;margin:auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
-h2{text-align:center;color:#0b6b2f;margin:2px} p.sub{text-align:center;margin:2px;color:#555}
-label{font-weight:bold;display:block;margin-top:14px} input,select,textarea{width:100%;padding:11px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-button{width:100%;background:#1a9e3f;color:#fff;border:0;padding:14px;font-size:18px;border-radius:10px;margin-top:20px;cursor:pointer}
-.note{background:#fff7e0;padding:10px;border-radius:8px;font-size:14px;margin-top:15px}
-.success{background:#e6ffe9;padding:12px;border-radius:8px;text-align:center;display:none;margin-top:15px;font-weight:bold}
-</style></head><body><div class="card">
-<h2>फल सब्जी व्यापारी संगठन, धामनोद</h2><p class="sub">सदस्यता आवेदन पत्र</p>
-<form id="f">
-<label>आवेदक का नाम *</label><input id="name" required>
-<label>पिता / पति का नाम</label><input id="father">
-<label>मोबाइल नंबर *</label><input id="mobile" type="tel" pattern="[0-9]{10}" placeholder="10 अंक का मोबाइल" required>
-<label>पूरा पता</label><textarea id="address" rows="2"></textarea>
-<label>दुकान / फर्म का नाम *</label><input id="firm" required>
-<label>दुकान / व्यवसाय का पता</label><input id="shopaddr">
-<label>व्यापार / Trade</label><select id="trade"><option>फल एवं सब्जी</option><option>फल</option><option>सब्जी</option><option>अन्य</option></select>
-<label>आधार नंबर *</label><input id="aadhar" type="tel" maxlength="12" pattern="[0-9]{12}" placeholder="12 अंक का आधार नंबर" required>
-<label>अपनी फोटो चुनें</label><input type="file" accept="image/*">
-<label><input type="checkbox" required style="width:auto"> मैं घोषणा करता/करती हूँ कि दी गई जानकारी सत्य और सही है। मैं संगठन के नियमों का पालन करूँगा/करूँगी।</label>
-<button type="submit" id="btn">फॉर्म भेजें ✅ - WhatsApp + Mail दोनों पर जाएगा</button>
-</form>
-<div class="note">👉 Submitसबमिट करते ही आपका आवेदन जमा हो जाएगा। WhatsApp खुले तो Send दबा देना।</div>
-<div class="success" id="ok">धन्यवाद! आपका आवेदन सफलतापूर्वक जमा हो गया है।</div>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f1;padding-bottom:80px}
+.top{background:linear-gradient(135deg,#0b6e4f,#f39c12);color:#fff;padding:20px 15px;text-align:center;border-radius:0 0 20px 20px}
+.top h1{margin:5px 0;font-size:22px}.top p{margin:2px;font-size:13px;opacity:.95}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card{background:#fff;border-radius:15px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px #ccc;cursor:pointer}
+.card span{font-size:30px}.card b{display:block;margin-top:8px;font-size:15px}.card small{color:#777}
+.notice{margin:0 15px;background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px}
+.page{display:none;padding:15px}.page.active{display:block}
+.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px 5px;text-align:left;font-size:14px}
+input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px}
+.back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
+.bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
+</style></head><body>
+
+<div id="home">
+<div class="top"><div style="font-size:40px">🥦🍅</div><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p></div>
+<div class="grid">
+<div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>सभी सदस्य</small></div>
+<div class="card" onclick="openPage('karyakarini')"><span>🔒 👑</span><b>कार्यकारिणी</b><small>Lock - Password</small></div>
+<div class="card" onclick="openPage('doc')"><span>🔒 📄</span><b>डॉक्यूमेंट</b><small>Lock - Password</small></div>
+<div class="card" onclick="openPage('hisab')"><span>🔒 💰</span><b>हिसाब-किताब</b><small>Lock - Password</small></div>
+<div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>खुला है</small></div>
+<div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock - Password</small></div>
 </div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br>सभी सदस्य समय पर मंडी में उपस्थित रहें। कोई भी सूचना कार्यकारिणी के आदेश पर ही जारी होगी।</div>
+</div>
+
+<!-- MEMBER -->
+<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची</h3><table>
+<tr><th>पद</th><th>नाम</th></tr>
+<tr><td>अध्यक्ष</td><td>सुजीत पाटीदार</td></tr>
+<tr><td>उपाध्यक्ष</td><td>रोहित वर्मा</td></tr>
+<tr><td>सचिव</td><td>दीपक पाटीदार</td></tr>
+<tr><td>कोषाध्यक्ष</td><td>प्रतीक माली</td></tr>
+<tr><td>उपसचिव</td><td>नितिन पटेल</td></tr>
+<tr><td>सदस्य</td><td>संतोष वर्मा</td></tr>
+<tr><td>सदस्य</td><td>गोपाल बैरागी</td></tr>
+<tr><td>सदस्य</td><td>हेमंत पाटीदार</td></tr>
+<tr><td>सदस्य</td><td>चाँद मंसूरी</td></tr>
+<tr><td>सदस्य</td><td>पवन पाटीदार</td></tr>
+<tr><td>सदस्य</td><td>संतोष पटेल</td></tr>
+</table><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+
+<!-- LOCK PAGES -->
+<div id="karyakarini" class="page"><div class="box lock"><h3>🔒 कार्यकारिणी - Lock है</h3><p>खोलने के लिए Password डालें</p><input id="pass-karyakarini" type="password" placeholder="****"><button onclick="checkPass('karyakarini','pass-karyakarini')">Unlock करें</button><div id="karyakarini-data" style="display:none;text-align:left;margin-top:15px"><b>कार्यकारिणी टीम:</b><br><br>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+
+<div id="doc" class="page"><div class="box lock"><h3>🔒 डॉक्यूमेंट - Lock है</h3><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock करें</button><div id="doc-data" style="display:none;text-align:left;margin-top:15px"><b>Document List:</b><br><br>1. सदस्य सूची PDF<br>2. मीटिंग फोटो<br>3. रसीद / कागज<br><br><input type="file"><button>Document Upload करें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+
+<div id="hisab" class="page"><div class="box lock"><h3>🔒 हिसाब-किताब - Lock है</h3><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock करें</button><div id="hisab-data" style="display:none;text-align:left;margin-top:15px"><label>तारीख</label><input type="date"><label>विवरण</label><input placeholder="किस काम का पैसा"><label>राशि</label><input type="number" placeholder="₹"><button>Entry Save करें</button><p>कुल जमा: ₹ 0 | कुल खर्च: ₹ 0</p></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+
+<div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत दर्ज करें</h3><p>कोई भी सदस्य अपनी शिकायत यहाँ लिख सकता है।</p><label>आपका नाम</label><input placeholder="नाम लिखें"><label>मोबाइल</label><input placeholder="मोबाइल नंबर"><label>शिकायत</label><textarea rows="4" placeholder="अपनी समस्या लिखें"></textarea><button onclick="alert('शिकायत दर्ज हो गई! कार्यकारिणी जल्द संपर्क करेगी।')">शिकायत भेजें</button><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+
+<div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो - Lock है</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock करें</button><div id="bhejo-data" style="display:none;text-align:left;margin-top:15px"><label>संदेश लिखें</label><textarea rows="4" placeholder="सभी सदस्यों को क्या भेजना है?"></textarea><button onclick="alert('ये संदेश WhatsApp Broadcast से सबको चला जाएगा (Demo)')">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+
+<div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="goHome()">👤 Profile</div></div>
+
 <script>
-document.getElementById('f').onsubmit=function(e){e.preventDefault();
-let d={name:document.getElementById('name').value, father:document.getElementById('father').value, mobile:document.getElementById('mobile').value, address:document.getElementById('address').value, firm:document.getElementById('firm').value, shopaddr:document.getElementById('shopaddr').value, trade:document.getElementById('trade').value, aadhar:document.getElementById('aadhar').value};
-document.getElementById('btn').innerText='भेजा जा रहा है...';
-fetch("https://formsubmit.co/ajax/fs.vyaparisangthan@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({subject:"नया सदस्यता फॉर्म - "+d.name+" - "+d.firm, name:d.name, "पिता/पति":d.father, "मोबाइल":d.mobile, "पता":d.address, "फर्म":d.firm, "दुकान पता":d.shopaddr, "व्यापार":d.trade, "आधार नंबर":d.aadhar, _template:"table", _captcha:"false"})}).catch(()=>{});
-let t="*फल सब्जी व्यापारी संगठन, धामनोद - नया सदस्यता फॉर्म*%0A%0A";
-t+="*नाम:* "+d.name+"%0A*पिता/पति:* "+d.father+"%0A*मोबाइल:* "+d.mobile+"%0A*पता:* "+d.address+"%0A*फर्म:* "+d.firm+"%0A*दुकान पता:* "+d.shopaddr+"%0A*व्यापार:* "+d.trade+"%0A*आधार नंबर:* "+d.aadhar;
-document.getElementById('ok').style.display='block';
-document.getElementById('btn').innerText='फॉर्म भेजें ✅';
-setTimeout(()=>{window.open("https://wa.me/919826812988?text="+t,"_blank")},500);
-}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){document.getElementById(page+'-data').style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
 </script></body></html>
