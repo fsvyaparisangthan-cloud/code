@@ -1,9 +1,11 @@
 {
   "name": "धामनोद फल सब्जी व्यापारी संगठन",
-  "short_name": "धामनोद संगठन",
+  "short_name": "फल सब्जी संगठन",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0b6e4f",
   "theme_color": "#0b6e4f",
-  "icons": [{"src": "https://cdn-icons-png.flaticon.com/512/2909/2909762.png","sizes": "512x512","type": "image/png"}]
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
