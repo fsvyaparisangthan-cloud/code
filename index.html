@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>धामनोद फल सब्जी व्यापारी संगठन</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="धामनोद संगठन">
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f1;padding-bottom:80px}
 .top{background:linear-gradient(135deg,#0b6e4f,#f39c12);color:#fff;padding:20px 15px;text-align:center;border-radius:0 0 20px 20px}
@@ -18,9 +23,11 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
 .bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
 .edit-note{background:#e8f5e9;padding:10px;border-radius:8px;font-size:13px;margin-top:10px}
+#installBtn{display:none;background:#f39c12;margin:10px 15px;width:auto;padding:10px 20px}
 </style></head><body>
 <div id="home">
 <div class="top"><div style="font-size:40px">🥦🍅</div><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p></div>
+<button id="installBtn" onclick="installApp()">📲 App Install करें - Home Screen पर लाएं</button>
 <div class="grid">
 <div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>Sheet से</small></div>
 <div class="card" onclick="openPage('karyakarini')"><span>🔒 👑</span><b>कार्यकारिणी</b><small>11 सदस्य</small></div>
@@ -45,6 +52,9 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock</button><div id="bhejo-data" style="display:none"><label>संदेश</label><textarea id="bhejoText" rows="4"></textarea><button onclick="sendBroadcast()">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('contact')">📞 Contact</div></div>
 <script>
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none'})}else{alert('Chrome me 3 dot > Add to Home screen dabao')}}
 const SHEETS={
 suchna:"1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY",
 sadasya:"1jIr4VZzbMX9Yu77BV0w33Q-O8T2aT_pxxhc0-e4s4Dc",
