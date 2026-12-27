@@ -17,6 +17,7 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 .back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
 .bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
+.small-btn{width:auto !important;padding:6px 12px !important;font-size:13px !important;background:#f39c12 !important;margin-top:8px !important}
 </style></head><body>
 
 <div id="home">
@@ -29,10 +30,9 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>खुला है</small></div>
 <div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock - Password</small></div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br>सभी सदस्य समय पर मंडी में उपस्थित रहें। कोई भी सूचना कार्यकारिणी के आदेश पर ही जारी होगी।</div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">सभी सदस्य समय पर मंडी में उपस्थित रहें। कोई भी सूचना कार्यकारिणी के आदेश पर ही जारी होगी।</span><br><button class="small-btn" onclick="editSuchna()">✏️ सूचना बदलें (Admin)</button></div>
 </div>
 
-<!-- MEMBER -->
 <div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची</h3><table>
 <tr><th>पद</th><th>नाम</th></tr>
 <tr><td>अध्यक्ष</td><td>सुजीत पाटीदार</td></tr>
@@ -48,7 +48,6 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <tr><td>सदस्य</td><td>संतोष पटेल</td></tr>
 </table><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 
-<!-- LOCK PAGES -->
 <div id="karyakarini" class="page"><div class="box lock"><h3>🔒 कार्यकारिणी - Lock है</h3><p>खोलने के लिए Password डालें</p><input id="pass-karyakarini" type="password" placeholder="****"><button onclick="checkPass('karyakarini','pass-karyakarini')">Unlock करें</button><div id="karyakarini-data" style="display:none;text-align:left;margin-top:15px"><b>कार्यकारिणी टीम:</b><br><br>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 
 <div id="doc" class="page"><div class="box lock"><h3>🔒 डॉक्यूमेंट - Lock है</h3><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock करें</button><div id="doc-data" style="display:none;text-align:left;margin-top:15px"><b>Document List:</b><br><br>1. सदस्य सूची PDF<br>2. मीटिंग फोटो<br>3. रसीद / कागज<br><br><input type="file"><button>Document Upload करें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
@@ -65,4 +64,17 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
 function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){document.getElementById(page+'-data').style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
+// SUCHNA SYSTEM - App se hi badlo
+let saved = localStorage.getItem('suchna');
+if(saved){document.getElementById('suchnaText').innerText = saved;}
+function editSuchna(){
+  let p = prompt('Admin Password डालें:');
+  if(p!='1234'){alert('गलत Password!');return;}
+  let n = prompt('नई सूचना लिखें:', document.getElementById('suchnaText').innerText);
+  if(n && n.trim()!=''){
+    document.getElementById('suchnaText').innerText = n;
+    localStorage.setItem('suchna', n);
+    alert('सूचना बदल गई! ✅');
+  }
+}
 </script></body></html>
