@@ -4,77 +4,76 @@
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f1;padding-bottom:80px}
 .top{background:linear-gradient(135deg,#0b6e4f,#f39c12);color:#fff;padding:20px 15px;text-align:center;border-radius:0 0 20px 20px}
-.top h1{margin:5px 0;font-size:22px}.top p{margin:2px;font-size:13px;opacity:.95}
+.top h1{margin:5px 0;font-size:22px}.top p{margin:2px;font-size:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
 .card{background:#fff;border-radius:15px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px #ccc;cursor:pointer}
 .card span{font-size:30px}.card b{display:block;margin-top:8px;font-size:15px}.card small{color:#777}
 .notice{margin:0 15px;background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px}
 .page{display:none;padding:15px}.page.active{display:block}
 .box{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px 5px;text-align:left;font-size:14px}
-input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px 5px;text-align:left;font-size:13px}
+input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
 button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px}
 .back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
 .bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
-.refresh{width:auto !important;padding:6px 12px !important;font-size:13px !important;background:#0b6e4f !important;margin-top:8px !important}
+.edit-note{background:#e8f5e9;padding:10px;border-radius:8px;font-size:13px;margin-top:10px}
 </style></head><body>
-
 <div id="home">
 <div class="top"><div style="font-size:40px">🥦🍅</div><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p></div>
 <div class="grid">
-<div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>सभी सदस्य</small></div>
-<div class="card" onclick="openPage('karyakarini')"><span>🔒 👑</span><b>कार्यकारिणी</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('doc')"><span>🔒 📄</span><b>डॉक्यूमेंट</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('hisab')"><span>🔒 💰</span><b>हिसाब-किताब</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>खुला है</small></div>
-<div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock - Password</small></div>
+<div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>Sheet से</small></div>
+<div class="card" onclick="openPage('karyakarini')"><span>🔒 👑</span><b>कार्यकारिणी</b><small>11 सदस्य</small></div>
+<div class="card" onclick="openPage('chanda')"><span>🔒 💰</span><b>चंदा / फीस</b><small>किसने दिया / बाकी</small></div>
+<div class="card" onclick="openPage('hisab')"><span>🔒 📒</span><b>हिसाब-किताब</b><small>जमा / खर्च</small></div>
+<div class="card" onclick="openPage('doc')"><span>🔒 📄</span><b>डॉक्यूमेंट</b><small>PDF / Photo</small></div>
+<div class="card" onclick="openPage('meeting')"><span>📅</span><b>मीटिंग</b><small>Record</small></div>
+<div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>लिखो + देखो</small></div>
+<div class="card" onclick="openPage('contact')"><span>📞</span><b>Contact</b><small>Emergency</small></div>
+<div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>WhatsApp</small></div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रही है...</span><br><button class="refresh" onclick="loadSuchna()">🔄 Refresh करें</button><br><small style="color:#888">सूचना Google Sheet से आ रही है - सबको एक साथ दिखेगी</small></div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रही है...</span><br><button onclick="loadAll()" style="width:auto;padding:6px 12px;font-size:13px">🔄 Refresh</button></div>
 </div>
-
-<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची</h3><table>
-<tr><th>पद</th><th>नाम</th></tr>
-<tr><td>अध्यक्ष</td><td>सुजीत पाटीदार</td></tr>
-<tr><td>उपाध्यक्ष</td><td>रोहित वर्मा</td></tr>
-<tr><td>सचिव</td><td>दीपक पाटीदार</td></tr>
-<tr><td>कोषाध्यक्ष</td><td>प्रतीक माली</td></tr>
-<tr><td>उपसचिव</td><td>नितिन पटेल</td></tr>
-<tr><td>सदस्य</td><td>संतोष वर्मा</td></tr>
-<tr><td>सदस्य</td><td>गोपाल बैरागी</td></tr>
-<tr><td>सदस्य</td><td>हेमंत पाटीदार</td></tr>
-<tr><td>सदस्य</td><td>चाँद मंसूरी</td></tr>
-<tr><td>सदस्य</td><td>पवन पाटीदार</td></tr>
-<tr><td>सदस्य</td><td>संतोष पटेल</td></tr>
-</table><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="karyakarini" class="page"><div class="box lock"><h3>🔒 कार्यकारिणी - Lock है</h3><p>खोलने के लिए Password डालें</p><input id="pass-karyakarini" type="password" placeholder="****"><button onclick="checkPass('karyakarini','pass-karyakarini')">Unlock करें</button><div id="karyakarini-data" style="display:none;text-align:left;margin-top:15px"><b>कार्यकारिणी टीम:</b><br><br>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="doc" class="page"><div class="box lock"><h3>🔒 डॉक्यूमेंट - Lock है</h3><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock करें</button><div id="doc-data" style="display:none;text-align:left;margin-top:15px"><b>Document List:</b><br><br>1. सदस्य सूची PDF<br>2. मीटिंग फोटो<br>3. रसीद / कागज<br><br><input type="file"><button>Document Upload करें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="hisab" class="page"><div class="box lock"><h3>🔒 हिसाब-किताब - Lock है</h3><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock करें</button><div id="hisab-data" style="display:none;text-align:left;margin-top:15px"><label>तारीख</label><input type="date"><label>विवरण</label><input placeholder="किस काम का पैसा"><label>राशि</label><input type="number" placeholder="₹"><button>Entry Save करें</button><p>कुल जमा: ₹ 0 | कुल खर्च: ₹ 0</p></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत दर्ज करें</h3><p>कोई भी सदस्य अपनी शिकायत यहाँ लिख सकता है।</p><label>आपका नाम</label><input placeholder="नाम लिखें"><label>मोबाइल</label><input placeholder="मोबाइल नंबर"><label>शिकायत</label><textarea rows="4" placeholder="अपनी समस्या लिखें"></textarea><button onclick="alert('शिकायत दर्ज हो गई! कार्यकारिणी जल्द संपर्क करेगी।')">शिकायत भेजें</button><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो - Lock है</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock करें</button><div id="bhejo-data" style="display:none;text-align:left;margin-top:15px"><label>संदेश लिखें</label><textarea rows="4" placeholder="सभी सदस्यों को क्या भेजना है?"></textarea><button onclick="alert('ये संदेश WhatsApp Broadcast से सबको चला जाएगा (Demo)')">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="goHome()">👤 Profile</div></div>
-
+<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची</h3><div id="memberList">लोड...</div><div class="edit-note">✏️ Sheet > <b>सदस्य</b> me Add/Delete करो</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="karyakarini" class="page"><div class="box lock"><h3>🔒 कार्यकारिणी</h3><input id="pass-karyakarini" type="password" placeholder="****"><button onclick="checkPass('karyakarini','pass-karyakarini')">Unlock</button><div id="karyakarini-data" style="display:none;text-align:left"><div id="karyaList"></div><div class="edit-note">✏️ Sheet > <b>कार्यकारिणी</b> me 11 नाम बदलो</div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="chanda" class="page"><div class="box lock"><h3>🔒 चंदा / फीस</h3><input id="pass-chanda" type="password" placeholder="****"><button onclick="checkPass('chanda','pass-chanda')">Unlock</button><div id="chanda-data" style="display:none;text-align:left"><div id="chandaList"></div><div class="edit-note">✏️ Sheet > <b>Chanda</b> me Row Add/Delete करो</div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="hisab" class="page"><div class="box lock"><h3>🔒 हिसाब-किताब</h3><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock</button><div id="hisab-data" style="display:none;text-align:left"><div id="hisabList"></div><div class="edit-note">✏️ Sheet > <b>हिसाब किताब</b> me Row Add/Delete करो</div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="doc" class="page"><div class="box lock"><h3>🔒 डॉक्यूमेंट</h3><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock</button><div id="doc-data" style="display:none;text-align:left"><div id="docList"></div><div class="edit-note">✏️ Drive me डालो > Link > Sheet > <b>Documents</b> me नाम + Link डालो। Delete करना हो तो Row Delete कर दो।</div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="meeting" class="page"><div class="box"><h3>📅 मीटिंग Record</h3><div id="meetingList">लोड...</div><div class="edit-note">✏️ Sheet > <b>Meeting</b> me नई मीटिंग Add करो</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत</h3><label>नाम</label><input id="shName" placeholder="नाम"><label>मोबाइल</label><input id="shMob" placeholder="मोबाइल"><label>शिकायत</label><textarea id="shText" rows="3" placeholder="समस्या लिखें"></textarea><button onclick="sendShikayat()">WhatsApp पर शिकायत भेजें</button><hr><h4>पिछली शिकायतें (Sheet से)</h4><div id="shikayatList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="contact" class="page"><div class="box"><h3>📞 Emergency Contact</h3><div id="contactList">लोड...</div><div class="edit-note">✏️ Sheet > <b>Contact</b> me नंबर बदलो</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock</button><div id="bhejo-data" style="display:none"><label>संदेश</label><textarea id="bhejoText" rows="4"></textarea><button onclick="sendBroadcast()">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('contact')">📞 Contact</div></div>
 <script>
-function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+const SHEETS={
+suchna:"1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY",
+sadasya:"1jIr4VZzbMX9Yu77BV0w33Q-O8T2aT_pxxhc0-e4s4Dc",
+karyakarini:"1IMRtUNt0KP8EX3lo3yEcw7NP_4Ebj1XqcDP4miZih1Y",
+hisab:"1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ",
+document:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
+chanda:"1olMvBq190CpkVXIARCg7NvsStvNUiBSsrCpAYecmN3I",
+meeting:"1JYp6XK6f5jQqre650JkBX0-dzuwVovZhdqr2cBzviAk",
+shikayat:"1xThTOw4rRcMuADUlWwI4vTfKoGDDl3AEJX9MUc3bjiE",
+contact:"1LYI3R00J5gFTvkPn4drV4tKgRCBCVeOrbk_zTXBSaZU"
+};
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block'}
 function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){document.getElementById(page+'-data').style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
-// SHARED SUCHNA - Google Sheet se
-async function loadSuchna(){
-  try{
-    let url = "https://docs.google.com/spreadsheets/d/1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY/gviz/tq?tqx=out:csv&sheet=Sheet1&t="+Date.now();
-    let res = await fetch(url);
-    let text = await res.text();
-    // CSV ka pehla cell hi Suchna hai, quotes hatate hain
-    let clean = text.trim().replace(/^"/,'').replace(/"$/,'').replace(/""/g,'"').split('\n')[0];
-    if(clean && clean.length>1){ document.getElementById('suchnaText').innerText = clean; }
-    else{ document.getElementById('suchnaText').innerText = "सभी सदस्य समय पर मंडी में उपस्थित रहें।"; }
-  }catch(e){ document.getElementById('suchnaText').innerText = "सभी सदस्य समय पर मंडी में उपस्थित रहें।"; }
+function parseCSV(t){let rows=[];let cur=[''];let inQ=false;for(let ch of t){if(ch=='"'){inQ=!inQ}else if(ch==','&&!inQ){cur.push('')}else if(ch=='\n'&&!inQ){rows.push(cur);cur=['']}else{cur[cur.length-1]+=ch}}if(cur.join(''))rows.push(cur);return rows}
+async function getSheet(id){if(!id||id.includes('YAHAN'))return[];try{let r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&t=`+Date.now());return parseCSV(await r.text())}catch(e){return[]}}
+function table(head,rows){let h='<table><tr>';head.forEach(x=>h+=`<th>${x}</th>`);h+='</tr>';rows.forEach(r=>{h+='<tr>';r.forEach(c=>h+=`<td>${c||''}</td>`);h+='</tr>'});return h+'</table>'}
+async function loadAll(){
+let s=await getSheet(SHEETS.suchna);if(s[0])document.getElementById('suchnaText').innerText=s[0][0];
+let m=await getSheet(SHEETS.sadasya);document.getElementById('memberList').innerHTML=m.length>1?table(['पद','नाम'],m.slice(1).filter(r=>r[1])):'Sheet खाली है / Share नहीं है';
+let k=await getSheet(SHEETS.karyakarini);document.getElementById('karyaList').innerHTML=k.length>1?table(['पद','नाम'],k.slice(1).filter(r=>r[1])):'Sheet खाली है';
+let ch=await getSheet(SHEETS.chanda);document.getElementById('chandaList').innerHTML=ch.length>1?table(['नाम','मोबाइल','₹','तारीख','Status'],ch.slice(1).filter(r=>r[0])):'Sheet खाली है';
+let hb=await getSheet(SHEETS.hisab);document.getElementById('hisabList').innerHTML=hb.length>1?table(['तारीख','विवरण','₹'],hb.slice(1).filter(r=>r[0]||r[1])):'Sheet खाली है';
+let d=await getSheet(SHEETS.document);let dh='<table><tr><th>नाम</th><th>Link</th></tr>';if(d.length>1){d.slice(1).forEach(r=>{if(r[0])dh+=`<tr><td>${r[0]}</td><td><a href="${r[1]}" target="_blank">खोलें</a></td></tr>`})}else dh+='<tr><td colspan=2>Sheet खाली है</td></tr>';document.getElementById('docList').innerHTML=dh+'</table>';
+let mt=await getSheet(SHEETS.meeting);document.getElementById('meetingList').innerHTML=mt.length>1?table(['तारीख','विषय','फैसला'],mt.slice(1).filter(r=>r[0])):'Sheet खाली है';
+let sh=await getSheet(SHEETS.shikayat);document.getElementById('shikayatList').innerHTML=sh.length>1?table(['नाम','मोबाइल','शिकायत'],sh.slice(1).filter(r=>r[0])):'अभी कोई शिकायत नहीं';
+let ct=await getSheet(SHEETS.contact);document.getElementById('contactList').innerHTML=ct.length>1?table(['नाम','नंबर'],ct.slice(1).filter(r=>r[0])):'Sheet खाली है';
 }
-loadSuchna();
+function sendShikayat(){let n=document.getElementById('shName').value,m=document.getElementById('shMob').value,t=document.getElementById('shText').value;let msg=`नई शिकायत - ${n} (${m}): ${t}`;window.open(`https://wa.me/919999999999?text=${encodeURIComponent(msg)}`,'_blank')}
+function sendBroadcast(){let t=document.getElementById('bhejoText').value;window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank')}
+loadAll();
 </script></body></html>
