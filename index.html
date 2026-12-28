@@ -31,7 +31,7 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <div class="grid">
 <div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>खुला है</small></div>
 <div class="card" onclick="openPage('karyakarini')"><span>👑</span><b>कार्यकारिणी</b><small>खुला है - No Lock</small></div>
-<div class="card" onclick="openPage('chanda')"><span>💰</span><b>चंदा / फीस</b><small id="chandaStatus">Sheet se OPEN/CLOSE</small></div>
+<div class="card" onclick="openPage('chanda')"><span>💰</span><b>अंशदान / शुल्क </b><small id="chandaStatus">Sheet se OPEN/CLOSE</small></div>
 <div class="card" onclick="openPage('hisab')"><span>📒</span><b>हिसाब-किताब</b><small id="hisabStatus">Sheet se OPEN/CLOSE</small></div>
 <div class="card" onclick="openPage('doc')"><span>📄</span><b>डॉक्यूमेंट</b><small id="docStatus">Sheet se OPEN/CLOSE</small></div>
 <div class="card" onclick="openPage('meeting')"><span>📅</span><b>मीटिंग</b><small>Record</small></div>
@@ -41,14 +41,14 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 </div>
 <div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रही है...</span><br><button onclick="loadAll()" style="width:auto;padding:6px 12px;font-size:13px">🔄 Refresh</button></div>
 </div>
-<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची - खुला है</h3><div id="memberList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="karyakarini" class="page"><div class="box"><h3>👑 कार्यकारिणी - 11 सदस्य - खुला है</h3><div id="karyaList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="chanda" class="page"><div class="box lock"><h3>💰 चंदा / फीस <span id="chandaBadge"></span></h3><div id="chandaLockBox"><input id="pass-chanda" type="password" placeholder="****"><button onclick="checkPass('chanda','pass-chanda')">Unlock</button></div><div id="chanda-data" style="display:none;text-align:left"><div id="chandaList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची </h3><div id="memberList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="karyakarini" class="page"><div class="box"><h3>👑 कार्यकारिणी </h3><div id="karyaList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="anshdan" class="page"><div class="box lock"><h3>💰 अंशदान / शुल्क <span id="chandaBadge"></span></h3><div id="chandaLockBox"><input id="pass-chanda" type="password" placeholder="****"><button onclick="checkPass('chanda','pass-chanda')">Unlock</button></div><div id="chanda-data" style="display:none;text-align:left"><div id="chandaList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="hisab" class="page"><div class="box lock"><h3>📒 हिसाब-किताब <span id="hisabBadge"></span></h3><div id="hisabLockBox"><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock</button></div><div id="hisab-data" style="display:none;text-align:left"><div id="hisabList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="doc" class="page"><div class="box lock"><h3>📄 डॉक्यूमेंट <span id="docBadge"></span></h3><div id="docLockBox"><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock</button></div><div id="doc-data" style="display:none;text-align:left"><div id="docList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="meeting" class="page"><div class="box"><h3>📅 मीटिंग Record</h3><div id="meetingList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत - WhatsApp + Mail</h3><label>नाम</label><input id="shName" placeholder="नाम"><label>मोबाइल</label><input id="shMob" placeholder="मोबाइल"><label>शिकायत</label><textarea id="shText" rows="3" placeholder="समस्या लिखें"></textarea><button onclick="sendShikayat()">WhatsApp + Mail पर भेजें</button><hr><h4>पिछली शिकायतें</h4><div id="shikayatList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="contact" class="page"><div class="box"><h3>📞 Emergency Contact - खुला है</h3><div id="contactList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="contact" class="page"><div class="box"><h3>📞 Emergency Contact </h3><div id="contactList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock</button><div id="bhejo-data" style="display:none"><label>संदेश</label><textarea id="bhejoText" rows="4"></textarea><button onclick="sendBroadcast()">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('contact')">📞 Contact</div></div>
 <script>
