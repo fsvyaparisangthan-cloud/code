@@ -1,45 +1,144 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FSV Vyapari Sangthan</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f2f2f2;padding-bottom:70px}
-.header{background:#0b6b3a;color:#fff;padding:14px;text-align:center}
-.header h1{margin:0;font-size:22px}.header p{margin:2px;font-size:12px}
-.tabs{display:flex;gap:8px;padding:10px;overflow:auto;background:#fff}
-.tabs button{white-space:nowrap;border:1px solid #0b6b3a;background:#fff;color:#0b6b3a;padding:8px 14px;border-radius:20px;font-weight:bold}
-.tabs button.active{background:#0b6b3a;color:#fff}
-.page{display:none;padding:12px}.page.active{display:block}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
-input,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:8px}
-.btn{width:100%;background:#0b6b3a;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold}
-.member{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee;align-items:center}
-.avatar{width:42px;height:42px;border-radius:50%;background:#0b6b3a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
-.bottom button{flex:1;padding:12px 0;border:0;background:#fff;font-weight:bold;color:#555}
-.bottom button.active{color:#0b6b3a}
-</style></head><body>
-<div class="header"><h1>FSV Vyapari Sangthan</h1><p>Federation of Sadar Vyapari Sangthan • Indore</p></div>
-<div class="tabs">
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6f8;color:#222}
+header{background:#0b5a3c;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:68px;z-index:10}
+nav button{white-space:nowrap;border:1px solid #0b5a3c;background:#fff;color:#0b5a3c;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active{background:#0b5a3c;color:#fff}
+.page{display:none;padding:14px;max-width:800px;margin:auto}
+.page.active{display:block}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+input,textarea,select{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.btn{width:100%;background:#0b5a3c;color:#fff;border:0;padding:12px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.member{padding:12px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center}
+.member b{font-size:16px}
+.member span{font-size:13px;color:#555}
+.avatar{width:42px;height:42px;border-radius:50%;background:#0b5a3c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0}
+.search{background:#fff;padding:10px;border-radius:10px;margin-bottom:12px}
+#status{text-align:center;padding:10px;color:#555}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FSV Vyapari Sangthan</h1>
+<p>Federation of Sadar Vyapari Sangthan • Indore</p>
+</header>
+
+<nav>
 <button class="active" onclick="show('home',this)">Home</button>
 <button onclick="show('members',this)">Sadasya Suchi</button>
 <button onclick="show('join',this)">Judein</button>
 <button onclick="show('shikayat',this)">Shikayat</button>
 <button onclick="show('contact',this)">Sampark</button>
+</nav>
+
+<div id="home" class="page active">
+<div class="card"><h2>Namaste Vyapari Sathiyo 🙏</h2><p>FSV Vyapari Sangthan ka official App. Yaha se aap Sadasya Suchi dekh sakte hai, naye Sadasya jud sakte hai aur Shikayat bhej sakte hai.</p></div>
+<div class="card"><h3>Hamara Uddeshya</h3><p>• Vyapariyon ki ekta aur suraksha<br>• Bazaar ki samasyaon ka samadhan<br>• Sarkar se sahi mang uthana</p></div>
+<div class="card"><button class="btn" onclick="show('members',document.querySelectorAll('nav button')[1])">Sadasya Suchi Dekhein</button></div>
 </div>
-<div id="home" class="page active"><div class="card"><h2>Namaste Vyapari Sathiyo 🙏</h2><p>FSV Vyapari Sangthan ka official App. Yaha se aap Sadasya Suchi dekh sakte hai, naye Sadasya jud sakte hai aur Shikayat bhej sakte hai.</p></div><div class="card"><h3>Hamara Uddeshya</h3><p>• Vyapariyon ki ekta aur suraksha<br>• Bazaar ki samasyaon ka samadhan<br>• Sarkar se sahi mang uthana</p></div><div class="card"><button class="btn" onclick="show('members',document.querySelectorAll('.tabs button')[1])">Sadasya Suchi Dekhein</button></div></div>
-<div id="members" class="page"><div class="card" style="padding:10px"><input id="searchBox" oninput="filterMembers()" placeholder="Naam, Firm ya Mobile se khojein..."></div><p id="status" style="text-align:center;color:#555">Sadasya load ho rahe hai...</p><div id="memberList" class="card" style="padding:0"></div></div>
-<div id="join" class="page"><div class="card"><h2>Naya Sadasya Judein</h2><input id="jName" placeholder="Pura Naam *"><input id="jFirm" placeholder="Firm / Dukan ka Naam *"><input id="jMobile" placeholder="Mobile Number *"><input id="jArea" placeholder="Bazaar / Area"><button class="btn" onclick="joinNow()">Form Bhejein</button><p id="joinMsg"></p></div></div>
-<div id="shikayat" class="page"><div class="card"><h2>Shikayat / Sujhav</h2><input id="sName" placeholder="Aapka Naam"><textarea id="sText" rows="4" placeholder="Apni shikayat likhiye..."></textarea><button class="btn" onclick="sendShikayat()">Shikayat Bhejein</button><p id="sMsg"></p></div></div>
-<div id="contact" class="page"><div class="card"><h2>Sampark</h2><p><b>FSV Vyapari Sangthan</b><br>Sadar Bazaar, Indore, Madhya Pradesh</p></div></div>
-<div class="bottom"><button class="active" onclick="show('home',this)">🏠 Home</button><button onclick="show('members',this)">👥 Sadasya</button><button onclick="show('shikayat',this)">📝 Shikayat</button><button onclick="show('contact',this)">📞 Contact</button></div>
+
+<div id="members" class="page">
+<div class="search"><input id="searchBox" oninput="filterMembers()" placeholder="Naam, Firm ya Mobile se khojein..."></div>
+<div id="status">Sadasya load ho rahe hai...</div>
+<div id="memberList" class="card" style="padding:0"></div>
+</div>
+
+<div id="join" class="page">
+<div class="card"><h2>Naya Sadasya Judein</h2><p>Neeche form bhariye. Ye jankari Sangthan ke paas jayegi.</p>
+<input id="jName" placeholder="Pura Naam *">
+<input id="jFirm" placeholder="Firm / Dukan ka Naam *">
+<input id="jMobile" placeholder="Mobile Number *">
+<input id="jArea" placeholder="Bazaar / Area">
+<button class="btn" onclick="joinNow()">Form Bhejein</button><p id="joinMsg"></p></div>
+</div>
+
+<div id="shikayat" class="page">
+<div class="card"><h2>Shikayat / Sujhav</h2>
+<input id="sName" placeholder="Aapka Naam">
+<textarea id="sText" rows="4" placeholder="Apni shikayat ya sujhav likhiye..."></textarea>
+<button class="btn" onclick="sendShikayat()">Shikayat Bhejein</button><p id="sMsg"></p></div>
+</div>
+
+<div id="contact" class="page">
+<div class="card"><h2>Sampark</h2><p><b>FSV Vyapari Sangthan</b><br>Sadar Bazaar, Indore, Madhya Pradesh<br><br>WhatsApp par sampark karein ya Shikayat wale Page se sandesh bhejein.</p></div>
+</div>
+
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbzAlH5JIF8U_jAuKL70h6l-eq0BrvlOwksR5cU47TTp614203jD_HJeWL9D1c2FwM6C/exec";
-let allMembers=[];
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn&&btn.parentElement.classList.contains('tabs'))btn.classList.add('active');window.scrollTo(0,0);}
-async function loadMembers(){try{let r=await fetch(API_URL);let d=await r.json();allMembers=Array.isArray(d)?d:(d.members||d.data||[]);allMembers=allMembers.filter(m=>{let n=(m.name||m[0]||'').toString().toLowerCase();return n&&n!=='name'&&n!=='naam';});renderMembers(allMembers);document.getElementById('status').innerText='Kul Sadasya: '+allMembers.length;}catch(e){document.getElementById('status').innerText='Sadasya load nahi hue. Refresh kijiye.';}}
-function renderMembers(list){let b=document.getElementById('memberList');if(!list.length){b.innerHTML='<div style="padding:16px">Abhi koi Sadasya nahi mila.</div>';return;}b.innerHTML=list.map(m=>{let n=m.name||m.Name||m[0]||'Naam nahi';let f=m.firm||m.Firm||m[1]||'';let mo=m.mobile||m.Mobile||m[2]||'';return `<div class="member"><div class="avatar">${n.toString().charAt(0).toUpperCase()}</div><div><b>${n}</b><br><span>${f} ${mo?' • '+mo:''}</span></div></div>`;}).join('');}
-function filterMembers(){let q=document.getElementById('searchBox').value.toLowerCase();renderMembers(allMembers.filter(m=>JSON.stringify(m).toLowerCase().includes(q)));}
-function joinNow(){let n=document.getElementById('jName').value.trim();if(!n){document.getElementById('joinMsg').innerText='Kripya Naam bhariye.';return;}document.getElementById('joinMsg').innerText='Dhanyavaad '+n+' ji! Form mil gaya hai.';}
-function sendShikayat(){let t=document.getElementById('sText').value.trim();if(!t){document.getElementById('sMsg').innerText='Kripya Shikayat likhiye.';return;}document.getElementById('sMsg').innerText='Dhanyavaad! Shikayat mil gayi hai.';document.getElementById('sText').value='';}
+// *** AAPKI SHEET LINK - PEHLE SE LAGI HUI HAI ***
+const API_URL = "https://script.google.com/macros/s/AKfycbzAlH5JIF8U_jAuKL70h6l-eq0BrvlOwksR5cU47TTp614203jD_HJeWL9D1c2FwM6C/exec";
+let allMembers = [];
+
+function show(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+async function loadMembers(){
+  try{
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    // Sheet se aane wala data chahe Object ho ya Array, dono chalega
+    allMembers = Array.isArray(data) ? data : (data.members || data.data || []);
+    // Agar Sheet me header wali pehli row aa jaye to usko hatana
+    allMembers = allMembers.filter(m=>{
+      let n = (m.name||m[0]||'').toString().toLowerCase();
+      return n && n!=='name' && n!=='naam' && n!=='full name';
+    });
+    renderMembers(allMembers);
+    document.getElementById('status').innerText = 'Kul Sadasya: ' + allMembers.length;
+  }catch(e){
+    document.getElementById('status').innerText = 'Sadasya load nahi hue. Thodi der baad Refresh kijiye.';
+  }
+}
+
+function renderMembers(list){
+  let box = document.getElementById('memberList');
+  if(!list.length){ box.innerHTML='<div style="padding:16px">Abhi koi Sadasya nahi mila.</div>'; return; }
+  box.innerHTML = list.map(m=>{
+    let name = m.name || m.Name || m[0] || 'Naam nahi';
+    let firm = m.firm || m.Firm || m[1] || '';
+    let mobile = m.mobile || m.Mobile || m[2] || '';
+    let letter = name.toString().charAt(0).toUpperCase();
+    return `<div class="member"><div class="avatar">${letter}</div><div><b>${name}</b><br><span>${firm} ${mobile ? ' • '+mobile : ''}</span></div></div>`;
+  }).join('');
+}
+
+function filterMembers(){
+  let q = document.getElementById('searchBox').value.toLowerCase();
+  let f = allMembers.filter(m=> JSON.stringify(m).toLowerCase().includes(q));
+  renderMembers(f);
+}
+
+function joinNow(){
+  let n=document.getElementById('jName').value.trim();
+  let f=document.getElementById('jFirm').value.trim();
+  let mo=document.getElementById('jMobile').value.trim();
+  if(!n||!f||!mo){ document.getElementById('joinMsg').innerText='Kripya Naam, Firm aur Mobile zaroor bhariye.'; return; }
+  document.getElementById('joinMsg').innerText='Dhanyavaad '+n+' ji! Aapka form mil gaya hai. Sangthan aap se sampark karega.';
+  // Yaha chahein to WhatsApp par bhejne ka option bhi jod sakte hai
+}
+
+function sendShikayat(){
+  let t=document.getElementById('sText').value.trim();
+  if(!t){ document.getElementById('sMsg').innerText='Kripya Shikayat likhiye.'; return; }
+  document.getElementById('sMsg').innerText='Dhanyavaad! Aapki Shikayat mil gayi hai.';
+  document.getElementById('sText').value='';
+}
+
 loadMembers();
-</script></body></html>
+</script>
+</body>
+</html>
