@@ -24,6 +24,7 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 .bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
 #installBtn{display:none;background:#f39c12;margin:10px 15px;width:auto;padding:10px 20px}
 .openBadge{background:#0b6e4f;color:#fff;padding:4px 10px;border-radius:10px;font-size:12px}
+.upBtn{background:#f39c12}
 </style></head><body>
 <div id="home">
 <div class="top"><img src="logo.png" alt="Logo"><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p></div>
@@ -45,7 +46,7 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <div id="karyakarini" class="page"><div class="box"><h3>👑 कार्यकारिणी </h3><div id="karyaList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="chanda" class="page"><div class="box lock"><h3>💰 शुल्क / अंशदान <span id="chandaBadge"></span></h3><div id="chandaLockBox"><input id="pass-chanda" type="password" placeholder="****"><button onclick="checkPass('chanda','pass-chanda')">Unlock</button></div><div id="chanda-data" style="display:none;text-align:left"><div id="chandaList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="hisab" class="page"><div class="box lock"><h3>📒 हिसाब-किताब <span id="hisabBadge"></span></h3><div id="hisabLockBox"><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock</button></div><div id="hisab-data" style="display:none;text-align:left"><div id="hisabList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="doc" class="page"><div class="box lock"><h3>📄 डॉक्यूमेंट <span id="docBadge"></span></h3><div id="docLockBox"><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock</button></div><div id="doc-data" style="display:none;text-align:left"><div id="docList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<div id="doc" class="page"><div class="box lock"><h3>📄 डॉक्यूमेंट <span id="docBadge"></span></h3><div id="docLockBox"><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock</button></div><div id="doc-data" style="display:none;text-align:left"><button class="upBtn" onclick="uploadDoc()">📤 PDF / Document Upload Karo</button><p style="font-size:13px;color:#555">1. Button dabao > Drive khulega > PDF select karo > Upload karo<br>2. Us File ka Link Copy karke neeche Sheet me daal do, sabko dikhne lagega.</p><label>Document ka Naam</label><input id="docName" placeholder="Ex: नियम पुस्तिका"><label>Document ka Drive Link (Upload ke baad yaha Paste karo)</label><input id="docLink" placeholder="https://drive.google.com/..."><button onclick="saveDocLink()">✅ List me Jodo</button><hr><div id="docList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="meeting" class="page"><div class="box"><h3>📅 मीटिंग Record</h3><div id="meetingList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत-सुझाव - WhatsApp + Mail</h3><label>नाम</label><input id="shName" placeholder="नाम"><label>मोबाइल</label><input id="shMob" placeholder="मोबाइल"><label>शिकायत</label><textarea id="shText" rows="3" placeholder="समस्या लिखें"></textarea><button onclick="sendShikayat()">WhatsApp + Mail पर भेजें</button><hr><h4>पिछली शिकायतें</h4><div id="shikayatList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
 <div id="contact" class="page"><div class="box"><h3>📞 Emergency Contact - खुला है</h3><div id="contactList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
@@ -53,13 +54,13 @@ button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-
 <div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('contact')">📞 Contact</div></div>
 <script>
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('Chrome me 3 dot > Add to Home screen dabao')}}
 const SHEETS={
 suchna:"1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY",
 sadasya:"1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ",
 karyakarini:"1IMRtUNt0KP8EX3lo3yEcw7NP_4Ebj1XqcDP4miZih1Y",
-hisab:"1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ",
+hisab:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
 document:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
 chanda:"1olMvBq190CpkVXIARCg7NvsStvNUiBSsrCpAYecmN3I",
 meeting:"1JYp6XK6f5jQqre650JkBX0-dzuwVovZhdqr2cBzviAk",
@@ -67,41 +68,39 @@ shikayat:"1xThTOw4rRcMuADUlWwI4vTfKoGDDl3AEJX9MUc3bjiE",
 contact:"1LYI3R00J5gFTvkPn4drV4tKgRCBCVeOrbk_zTXBSaZU"
 };
 let openMap={};
-function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function openPage(id){if(id=='anshdan')id='chanda';let el=document.getElementById(id);if(!el)return;document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));el.classList.add('active');window.scrollTo(0,0); if(openMap[id]){let d=document.getElementById(id+'-data'); if(d) d.style.display='block'; let lb=document.getElementById(id+'LockBox'); if(lb) lb.style.display='none';}}
-function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){let d=document.getElementById(page+'-data');if(d)d.style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
-function parseCSV(t){let rows=[];let cur=[''];let inQ=false;for(let ch of t){if(ch=='"'){inQ=!inQ}else if(ch==','&&!inQ){cur.push('')}else if(ch=='\n'&&!inQ){rows.push(cur);cur=['']}else{cur[cur.length-1]+=ch}}if(cur.join(''))rows.push(cur);return rows}
-async function getSheet(id){try{let r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&t=`+Date.now());if(!r.ok)return[];return parseCSV(await r.text())}catch(e){return[]}}
-function table(head,rows){let h='<table><tr>';head.forEach(x=>h+=`<th>${x}</th>`);h+='</tr>';rows.forEach(r=>{h+='<tr>';r.forEach(c=>h+=`<td>${c||''}</td>`);h+='</tr>'});return h+'</table>'}
-function checkOpen(rows, colIdx, page, badgeId, statusId, lockBoxId){
-  let v = (rows[0] && rows[0][colIdx] ? rows[0][colIdx].trim().toUpperCase() : 'CLOSE');
-  if(v=='OPEN'){ openMap[page]=true; document.getElementById(badgeId).innerHTML='<span class="openBadge">SABKE LIYE KHULA HAI</span>'; document.getElementById(statusId).innerText='Sabke liye khula hai'; let d=document.getElementById(page+'-data'); if(d) d.style.display='block'; let lb=document.getElementById(lockBoxId); if(lb) lb.style.display='none'; }
-}
+function goHome(){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function openPage(id){if(id=='anshdan'){id='chanda'}var el=document.getElementById(id);if(!el){return}document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});el.classList.add('active');window.scrollTo(0,0);if(openMap[id]){var d=document.getElementById(id+'-data');if(d){d.style.display='block'}var lb=document.getElementById(id+'LockBox');if(lb){lb.style.display='none'}}}
+function checkPass(page,inputId){var v=document.getElementById(inputId).value;if(v=='1234'){var d=document.getElementById(page+'-data');if(d){d.style.display='block'}alert('Unlock हो गया!')}else{alert('गलत Password!')}}
+function parseCSV(t){var rows=[];var cur=[''];var inQ=false;for(var i=0;i<t.length;i++){var ch=t[i];if(ch=='"'){inQ=!inQ}else if(ch==','&&!inQ){cur.push('')}else if(ch=='\n'&&!inQ){rows.push(cur);cur=['']}else{cur[cur.length-1]+=ch}}if(cur.join('')){rows.push(cur)}return rows}
+async function getSheet(id){try{var r=await fetch('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&t='+Date.now());if(!r.ok){return[]}return parseCSV(await r.text())}catch(e){return[]}}
+function table(head,rows){var h='<table><tr>';head.forEach(function(x){h+='<th>'+x+'</th>'});h+='</tr>';rows.forEach(function(r){h+='<tr>';r.forEach(function(c){h+='<td>'+(c||'')+'</td>'});h+='</tr>'});return h+'</table>'}
+function checkOpen(rows,colIdx,page,badgeId,statusId,lockBoxId){var v=(rows[0]&&rows[0][colIdx]?rows[0][colIdx].trim().toUpperCase():'CLOSE');if(v=='OPEN'){openMap[page]=true;document.getElementById(badgeId).innerHTML='<span class="openBadge">SABKE LIYE KHULA HAI</span>';document.getElementById(statusId).innerText='Sabke liye khula hai';var d=document.getElementById(page+'-data');if(d){d.style.display='block'}var lb=document.getElementById(lockBoxId);if(lb){lb.style.display='none'}}}
+function uploadDoc(){window.open('https://drive.google.com/drive/u/0/my-drive','_blank')}
+function saveDocLink(){var n=document.getElementById('docName').value;var l=document.getElementById('docLink').value;if(!n||!l){alert('Naam aur Link dono daalo bhai!');return}alert('Link mil gaya! Ab isko Document wali Sheet me A=Naam, B=Link likh do, fir sabko dikhega.');window.open('https://docs.google.com/spreadsheets/d/'+SHEETS.document,'_blank')}
 async function loadAll(){
 try{
-let s=await getSheet(SHEETS.suchna);if(s[0])document.getElementById('suchnaText').innerText=s[0][0];
-let m=await getSheet(SHEETS.sadasya);if(m.length<=1){document.getElementById('memberList').innerHTML='Sheet Share nahi hai ya Sheet khali hai.'}else{document.getElementById('memberList').innerHTML=table(m[0].filter(c=>c),m.slice(1).filter(r=>r.join('').trim()!='').map(r=>r.slice(0,m[0].filter(c=>c).length)))};
-let k=await getSheet(SHEETS.karyakarini);document.getElementById('karyaList').innerHTML=k.length>1?table(k[0].filter(c=>c),k.slice(1).filter(r=>r.join('').trim()!='').map(r=>r.slice(0,k[0].filter(c=>c).length))):'Sheet खाली है';
-let ch=await getSheet(SHEETS.chanda);checkOpen(ch,5,'chanda','chandaBadge','chandaStatus','chandaLockBox');document.getElementById('chandaList').innerHTML=ch.length>1?table(['नाम','मोबाइल','₹','तारीख','Status'],ch.slice(1).filter(r=>r[0])):'Sheet खाली है';
-let hb=await getSheet(SHEETS.hisab);checkOpen(hb,3,'hisab','hisabBadge','hisabStatus','hisabLockBox');document.getElementById('hisabList').innerHTML=hb.length>1?table(['तारीख','विवरण','₹'],hb.slice(1).filter(r=>r[0]||r[1])):'Sheet खाली है';
-let d=await getSheet(SHEETS.document);checkOpen(d,2,'doc','docBadge','docStatus','docLockBox');let dh='<table><tr><th>नाम</th><th>Link</th></tr>';if(d.length>1){d.slice(1).forEach(r=>{if(r[0])dh+=`<tr><td>${r[0]}</td><td><a href="${r[1]}" target="_blank">खोलें</a></td></tr>`})}else dh+='<tr><td colspan=2>Sheet खाली है</td></tr>';document.getElementById('docList').innerHTML=dh+'</table>';
-let mt=await getSheet(SHEETS.meeting);document.getElementById('meetingList').innerHTML=mt.length>1?table(['तारीख','विषय','फैसला'],mt.slice(1).filter(r=>r[0])):'Sheet खाली है';
-let sh=await getSheet(SHEETS.shikayat);document.getElementById('shikayatList').innerHTML=sh.length>1?table(['नाम','मोबाइल','शिकायत'],sh.slice(1).filter(r=>r[0])):'अभी कोई शिकायत नहीं';
-let ct=await getSheet(SHEETS.contact);document.getElementById('contactList').innerHTML=ct.length>1?table(['नाम','नंबर'],ct.slice(1).filter(r=>r[0])):'Sheet खाली है';
+var s=await getSheet(SHEETS.suchna);if(s[0]){document.getElementById('suchnaText').innerText=s[0][0]}
+var m=await getSheet(SHEETS.sadasya);if(m.length<=1){document.getElementById('memberList').innerHTML='Sheet Share nahi hai ya Sheet khali hai.'}else{document.getElementById('memberList').innerHTML=table(m[0].filter(function(c){return c}),m.slice(1).filter(function(r){return r.join('').trim()!=''}).map(function(r){return r.slice(0,m[0].filter(function(c){return c}).length)}))};
+var k=await getSheet(SHEETS.karyakarini);document.getElementById('karyaList').innerHTML=k.length>1?table(k[0].filter(function(c){return c}),k.slice(1).filter(function(r){return r.join('').trim()!=''}).map(function(r){return r.slice(0,k[0].filter(function(c){return c}).length)})):'Sheet खाली है';
+var ch=await getSheet(SHEETS.chanda);checkOpen(ch,5,'chanda','chandaBadge','chandaStatus','chandaLockBox');document.getElementById('chandaList').innerHTML=ch.length>1?table(['नाम','मोबाइल','₹','तारीख','Status'],ch.slice(1).filter(function(r){return r[0]})):'Sheet खाली है';
+var hb=await getSheet(SHEETS.hisab);checkOpen(hb,3,'hisab','hisabBadge','hisabStatus','hisabLockBox');document.getElementById('hisabList').innerHTML=hb.length>1?table(['तारीख','विवरण','₹'],hb.slice(1).filter(function(r){return r[0]||r[1]})):'Sheet खाली है';
+var d=await getSheet(SHEETS.document);checkOpen(d,2,'doc','docBadge','docStatus','docLockBox');var dh='<table><tr><th>नाम</th><th>Link</th></tr>';if(d.length>1){d.slice(1).forEach(function(r){if(r[0]){dh+='<tr><td>'+r[0]+'</td><td><a href="'+r[1]+'" target="_blank">खोलें</a></td></tr>'}})}else{dh+='<tr><td colspan=2>Sheet खाली है</td></tr>'}document.getElementById('docList').innerHTML=dh+'</table>';
+var mt=await getSheet(SHEETS.meeting);document.getElementById('meetingList').innerHTML=mt.length>1?table(['तारीख','विषय','फैसला'],mt.slice(1).filter(function(r){return r[0]})):'Sheet खाली है';
+var sh=await getSheet(SHEETS.shikayat);document.getElementById('shikayatList').innerHTML=sh.length>1?table(['नाम','मोबाइल','शिकायत'],sh.slice(1).filter(function(r){return r[0]})):'अभी कोई शिकायत नहीं';
+var ct=await getSheet(SHEETS.contact);document.getElementById('contactList').innerHTML=ct.length>1?table(['नाम','नंबर'],ct.slice(1).filter(function(r){return r[0]})):'Sheet खाली है';
 }catch(e){console.log(e)}
 }
 function sendShikayat(){
-  let n=document.getElementById('shName').value||'नाम नहीं लिखा';
-  let m=document.getElementById('shMob').value||'नंबर नहीं';
-  let t=document.getElementById('shText').value||'';
-  if(!t){ alert('शिकायत तो लिखो भाई!'); return; }
-  let msg='नई शिकायत - धामनोद फल सब्जी संगठन\nनाम: '+n+'\nमोबाइल: '+m+'\nशिकायत: '+t;
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent(msg),'_blank');
-  window.open('mailto:fs.vyaparisangthan@gmail.com?subject='+encodeURIComponent('नई शिकायत - '+n)+'&body='+encodeURIComponent(msg),'_blank');
-  alert('शिकायत भेज दी गई!');
-  document.getElementById('shText').value='';
-  goHome();
+var n=document.getElementById('shName').value||'नाम नहीं लिखा';
+var m=document.getElementById('shMob').value||'नंबर नहीं';
+var t=document.getElementById('shText').value||'';
+if(!t){alert('शिकायत तो लिखो भाई!');return}
+var msg='नई शिकायत - धामनोद फल सब्जी संगठन\nनाम: '+n+'\nमोबाइल: '+m+'\nशिकायत: '+t;
+window.open('https://wa.me/919826812988?text='+encodeURIComponent(msg),'_blank');
+alert('शिकायत भेज दी गई!');
+document.getElementById('shText').value='';
+goHome();
 }
-function sendBroadcast(){let t=document.getElementById('bhejoText').value;window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank')}
+function sendBroadcast(){var t=document.getElementById('bhejoText').value;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 loadAll();
 </script></body></html>
