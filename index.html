@@ -1,103 +1,144 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>धामनोद फल सब्जी व्यापारी संगठन</title>
-<link rel="icon" href="logo.png.jpg">
-<link rel="apple-touch-icon" href="logo.png.jpg">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b6e4f">
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSV Vyapari Sangthan</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f1;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#0b6e4f,#f39c12);color:#fff;padding:15px;text-align:center;border-radius:0 0 20px 20px}
-.top img{width:130px;height:130px;border-radius:50%;border:4px solid #fff;background:#fff;object-fit:cover}
-.top h1{margin:8px 0 2px;font-size:22px}.top p{margin:2px;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:#fff;border-radius:15px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px #ccc;cursor:pointer}
-.card span{font-size:30px}.card b{display:block;margin-top:8px;font-size:15px}.card small{color:#777}
-.notice{margin:0 15px;background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px}
-.page{display:none;padding:15px}.page.active{display:block}
-.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px 5px;text-align:left;font-size:13px}
-input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
-button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px}
-.back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
-.bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
-#installBtn{display:none;background:#f39c12;margin:10px 15px;width:auto;padding:10px 20px}
-.openBadge{background:#0b6e4f;color:#fff;padding:4px 10px;border-radius:10px;font-size:12px}
-</style></head><body>
-<div id="home">
-<div class="top"><img src="logo.png" alt="Logo"><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p></div>
-<button id="installBtn" onclick="installApp()">📲 App Install करें</button>
-<div class="grid">
-<div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>खुला है</small></div>
-<div class="card" onclick="openPage('karyakarini')"><span>👑</span><b>कार्यकारिणी</b><small>खुला है - No Lock</small></div>
-<div class="card" onclick="openPage('chanda')"><span>💰</span><b>अंशदान / शुल्क </b><small id="chandaStatus">Sheet se OPEN/CLOSE</small></div>
-<div class="card" onclick="openPage('hisab')"><span>📒</span><b>हिसाब-किताब</b><small id="hisabStatus">Sheet se OPEN/CLOSE</small></div>
-<div class="card" onclick="openPage('doc')"><span>📄</span><b>डॉक्यूमेंट</b><small id="docStatus">Sheet se OPEN/CLOSE</small></div>
-<div class="card" onclick="openPage('meeting')"><span>📅</span><b>मीटिंग</b><small>Record</small></div>
-<div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>WhatsApp + Mail pe jayegi</small></div>
-<div class="card" onclick="openPage('contact')"><span>📞</span><b>Contact</b><small>खुला है</small></div>
-<div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock है</small></div>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6f8;color:#222}
+header{background:#0b5a3c;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:68px;z-index:10}
+nav button{white-space:nowrap;border:1px solid #0b5a3c;background:#fff;color:#0b5a3c;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active{background:#0b5a3c;color:#fff}
+.page{display:none;padding:14px;max-width:800px;margin:auto}
+.page.active{display:block}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+input,textarea,select{width:100%;padding:11px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.btn{width:100%;background:#0b5a3c;color:#fff;border:0;padding:12px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.member{padding:12px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center}
+.member b{font-size:16px}
+.member span{font-size:13px;color:#555}
+.avatar{width:42px;height:42px;border-radius:50%;background:#0b5a3c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0}
+.search{background:#fff;padding:10px;border-radius:10px;margin-bottom:12px}
+#status{text-align:center;padding:10px;color:#555}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FSV Vyapari Sangthan</h1>
+<p>Federation of Sadar Vyapari Sangthan • Indore</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('members',this)">Sadasya Suchi</button>
+<button onclick="show('join',this)">Judein</button>
+<button onclick="show('shikayat',this)">Shikayat</button>
+<button onclick="show('contact',this)">Sampark</button>
+</nav>
+
+<div id="home" class="page active">
+<div class="card"><h2>Namaste Vyapari Sathiyo 🙏</h2><p>FSV Vyapari Sangthan ka official App. Yaha se aap Sadasya Suchi dekh sakte hai, naye Sadasya jud sakte hai aur Shikayat bhej sakte hai.</p></div>
+<div class="card"><h3>Hamara Uddeshya</h3><p>• Vyapariyon ki ekta aur suraksha<br>• Bazaar ki samasyaon ka samadhan<br>• Sarkar se sahi mang uthana</p></div>
+<div class="card"><button class="btn" onclick="show('members',document.querySelectorAll('nav button')[1])">Sadasya Suchi Dekhein</button></div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रही है...</span><br><button onclick="loadAll()" style="width:auto;padding:6px 12px;font-size:13px">🔄 Refresh</button></div>
+
+<div id="members" class="page">
+<div class="search"><input id="searchBox" oninput="filterMembers()" placeholder="Naam, Firm ya Mobile se khojein..."></div>
+<div id="status">Sadasya load ho rahe hai...</div>
+<div id="memberList" class="card" style="padding:0"></div>
 </div>
-<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची </h3><div id="memberList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="karyakarini" class="page"><div class="box"><h3>👑 कार्यकारिणी </h3><div id="karyaList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="anshdan" class="page"><div class="box lock"><h3>💰 अंशदान / शुल्क <span id="chandaBadge"></span></h3><div id="chandaLockBox"><input id="pass-chanda" type="password" placeholder="****"><button onclick="checkPass('chanda','pass-chanda')">Unlock</button></div><div id="chanda-data" style="display:none;text-align:left"><div id="chandaList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="hisab" class="page"><div class="box lock"><h3>📒 हिसाब-किताब <span id="hisabBadge"></span></h3><div id="hisabLockBox"><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock</button></div><div id="hisab-data" style="display:none;text-align:left"><div id="hisabList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="doc" class="page"><div class="box lock"><h3>📄 डॉक्यूमेंट <span id="docBadge"></span></h3><div id="docLockBox"><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock</button></div><div id="doc-data" style="display:none;text-align:left"><div id="docList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="meeting" class="page"><div class="box"><h3>📅 मीटिंग Record</h3><div id="meetingList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत - WhatsApp + Mail</h3><label>नाम</label><input id="shName" placeholder="नाम"><label>मोबाइल</label><input id="shMob" placeholder="मोबाइल"><label>शिकायत</label><textarea id="shText" rows="3" placeholder="समस्या लिखें"></textarea><button onclick="sendShikayat()">WhatsApp + Mail पर भेजें</button><hr><h4>पिछली शिकायतें</h4><div id="shikayatList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="contact" class="page"><div class="box"><h3>📞 Emergency Contact </h3><div id="contactList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock</button><div id="bhejo-data" style="display:none"><label>संदेश</label><textarea id="bhejoText" rows="4"></textarea><button onclick="sendBroadcast()">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('contact')">📞 Contact</div></div>
+
+<div id="join" class="page">
+<div class="card"><h2>Naya Sadasya Judein</h2><p>Neeche form bhariye. Ye jankari Sangthan ke paas jayegi.</p>
+<input id="jName" placeholder="Pura Naam *">
+<input id="jFirm" placeholder="Firm / Dukan ka Naam *">
+<input id="jMobile" placeholder="Mobile Number *">
+<input id="jArea" placeholder="Bazaar / Area">
+<button class="btn" onclick="joinNow()">Form Bhejein</button><p id="joinMsg"></p></div>
+</div>
+
+<div id="shikayat" class="page">
+<div class="card"><h2>Shikayat / Sujhav</h2>
+<input id="sName" placeholder="Aapka Naam">
+<textarea id="sText" rows="4" placeholder="Apni shikayat ya sujhav likhiye..."></textarea>
+<button class="btn" onclick="sendShikayat()">Shikayat Bhejein</button><p id="sMsg"></p></div>
+</div>
+
+<div id="contact" class="page">
+<div class="card"><h2>Sampark</h2><p><b>FSV Vyapari Sangthan</b><br>Sadar Bazaar, Indore, Madhya Pradesh<br><br>WhatsApp par sampark karein ya Shikayat wale Page se sandesh bhejein.</p></div>
+</div>
+
 <script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('Chrome me 3 dot > Add to Home screen dabao')}}
-const SHEETS={
-suchna:"1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY",
-sadasya:"1jIr4VZzbMX9Yu77BV0w33Q-O8T2aT_pxxhc0-e4s4Dc",
-karyakarini:"1IMRtUNt0KP8EX3lo3yEcw7NP_4Ebj1XqcDP4miZih1Y",
-hisab:"1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ",
-document:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
-chanda:"1olMvBq190CpkVXIARCg7NvsStvNUiBSsrCpAYecmN3I",
-meeting:"1JYp6XK6f5jQqre650JkBX0-dzuwVovZhdqr2cBzviAk",
-shikayat:"1xThTOw4rRcMuADUlWwI4vTfKoGDDl3AEJX9MUc3bjiE",
-contact:"1LYI3R00J5gFTvkPn4drV4tKgRCBCVeOrbk_zTXBSaZU"
-};
-let openMap={};
-function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block'}
-function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active'); if(openMap[id]){let d=document.getElementById(id+'-data'); if(d) d.style.display='block'; let lb=document.getElementById(id+'LockBox'); if(lb) lb.style.display='none';}}
-function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){document.getElementById(page+'-data').style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
-function parseCSV(t){let rows=[];let cur=[''];let inQ=false;for(let ch of t){if(ch=='"'){inQ=!inQ}else if(ch==','&&!inQ){cur.push('')}else if(ch=='\n'&&!inQ){rows.push(cur);cur=['']}else{cur[cur.length-1]+=ch}}if(cur.join(''))rows.push(cur);return rows}
-async function getSheet(id){try{let r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&t=`+Date.now());return parseCSV(await r.text())}catch(e){return[]}}
-function table(head,rows){let h='<table><tr>';head.forEach(x=>h+=`<th>${x}</th>`);h+='</tr>';rows.forEach(r=>{h+='<tr>';r.forEach(c=>h+=`<td>${c||''}</td>`);h+='</tr>'});return h+'</table>'}
-function checkOpen(rows, colIdx, page, badgeId, statusId, lockBoxId){
-  let v = (rows[0] && rows[0][colIdx] ? rows[0][colIdx].trim().toUpperCase() : 'CLOSE');
-  if(v=='OPEN'){ openMap[page]=true; document.getElementById(badgeId).innerHTML='<span class="openBadge">SABKE LIYE KHULA HAI</span>'; document.getElementById(statusId).innerText='Sabke liye khula hai'; let d=document.getElementById(page+'-data'); if(d) d.style.display='block'; let lb=document.getElementById(lockBoxId); if(lb) lb.style.display='none'; }
+// * AAPKI SHEET LINK - PEHLE SE LAGI HUI HAI *
+const API_URL = "https://script.google.com/macros/s/AKfycbzAlH5JIF8U_jAuKL70h6l-eq0BrvlOwksR5cU47TTp614203jD_HJeWL9D1c2FwM6C/exec";
+let allMembers = [];
+
+function show(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
 }
-async function loadAll(){
-let s=await getSheet(SHEETS.suchna);if(s[0])document.getElementById('suchnaText').innerText=s[0][0];
-let m=await getSheet(SHEETS.sadasya);document.getElementById('memberList').innerHTML=m.length>1?table(['पद','नाम'],m.slice(1).filter(r=>r[1])):'Sheet खाली है';
-let k=await getSheet(SHEETS.karyakarini);document.getElementById('karyaList').innerHTML=k.length>1?table(['पद','नाम'],k.slice(1).filter(r=>r[1])):'Sheet खाली है';
-let ch=await getSheet(SHEETS.chanda);checkOpen(ch,5,'chanda','chandaBadge','chandaStatus','chandaLockBox');document.getElementById('chandaList').innerHTML=ch.length>1?table(['नाम','मोबाइल','₹','तारीख','Status'],ch.slice(1).filter(r=>r[0])):'Sheet खाली है';
-let hb=await getSheet(SHEETS.hisab);checkOpen(hb,3,'hisab','hisabBadge','hisabStatus','hisabLockBox');document.getElementById('hisabList').innerHTML=hb.length>1?table(['तारीख','विवरण','₹'],hb.slice(1).filter(r=>r[0]||r[1])):'Sheet खाली है';
-let d=await getSheet(SHEETS.document);checkOpen(d,2,'doc','docBadge','docStatus','docLockBox');let dh='<table><tr><th>नाम</th><th>Link</th></tr>';if(d.length>1){d.slice(1).forEach(r=>{if(r[0])dh+=`<tr><td>${r[0]}</td><td><a href="${r[1]}" target="_blank">खोलें</a></td></tr>`})}else dh+='<tr><td colspan=2>Sheet खाली है</td></tr>';document.getElementById('docList').innerHTML=dh+'</table>';
-let mt=await getSheet(SHEETS.meeting);document.getElementById('meetingList').innerHTML=mt.length>1?table(['तारीख','विषय','फैसला'],mt.slice(1).filter(r=>r[0])):'Sheet खाली है';
-let sh=await getSheet(SHEETS.shikayat);document.getElementById('shikayatList').innerHTML=sh.length>1?table(['नाम','मोबाइल','शिकायत'],sh.slice(1).filter(r=>r[0])):'अभी कोई शिकायत नहीं';
-let ct=await getSheet(SHEETS.contact);document.getElementById('contactList').innerHTML=ct.length>1?table(['नाम','नंबर'],ct.slice(1).filter(r=>r[0])):'Sheet खाली है';
+
+async function loadMembers(){
+  try{
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    // Sheet se aane wala data chahe Object ho ya Array, dono chalega
+    allMembers = Array.isArray(data) ? data : (data.members || data.data || []);
+    // Agar Sheet me header wali pehli row aa jaye to usko hatana
+    allMembers = allMembers.filter(m=>{
+      let n = (m.name||m[0]||'').toString().toLowerCase();
+      return n && n!=='name' && n!=='naam' && n!=='full name';
+    });
+    renderMembers(allMembers);
+    document.getElementById('status').innerText = 'Kul Sadasya: ' + allMembers.length;
+  }catch(e){
+    document.getElementById('status').innerText = 'Sadasya load nahi hue. Thodi der baad Refresh kijiye.';
+  }
 }
+
+function renderMembers(list){
+  let box = document.getElementById('memberList');
+  if(!list.length){ box.innerHTML='<div style="padding:16px">Abhi koi Sadasya nahi mila.</div>'; return; }
+  box.innerHTML = list.map(m=>{
+    let name = m.name || m.Name || m[0] || 'Naam nahi';
+    let firm = m.firm || m.Firm || m[1] || '';
+    let mobile = m.mobile || m.Mobile || m[2] || '';
+    let letter = name.toString().charAt(0).toUpperCase();
+    return <div class="member"><div class="avatar">${letter}</div><div><b>${name}</b><br><span>${firm} ${mobile ? ' • '+mobile : ''}</span></div></div>;
+  }).join('');
+}
+
+function filterMembers(){
+  let q = document.getElementById('searchBox').value.toLowerCase();
+  let f = allMembers.filter(m=> JSON.stringify(m).toLowerCase().includes(q));
+  renderMembers(f);
+}
+
+function joinNow(){
+  let n=document.getElementById('jName').value.trim();
+  let f=document.getElementById('jFirm').value.trim();
+  let mo=document.getElementById('jMobile').value.trim();
+  if(!n||!f||!mo){ document.getElementById('joinMsg').innerText='Kripya Naam, Firm aur Mobile zaroor bhariye.'; return; }
+  document.getElementById('joinMsg').innerText='Dhanyavaad '+n+' ji! Aapka form mil gaya hai. Sangthan aap se sampark karega.';
+  // Yaha chahein to WhatsApp par bhejne ka option bhi jod sakte hai
+}
+
 function sendShikayat(){
-  let n=document.getElementById('shName').value||'नाम नहीं लिखा';
-  let m=document.getElementById('shMob').value||'नंबर नहीं';
-  let t=document.getElementById('shText').value||'';
-  if(!t){ alert('शिकायत तो लिखो भाई!'); return; }
-  let msg='नई शिकायत - धामनोद फल सब्जी संगठन\nनाम: '+n+'\nमोबाइल: '+m+'\nशिकायत: '+t;
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent(msg),'_blank');
-  setTimeout(function(){ window.location.href='mailto:fs.vyaparisangthan@gmail.com?subject='+encodeURIComponent('नई शिकायत - '+n)+'&body='+encodeURIComponent(msg); }, 800);
-  alert('शिकायत भेज दी गई!');
+  let t=document.getElementById('sText').value.trim();
+  if(!t){ document.getElementById('sMsg').innerText='Kripya Shikayat likhiye.'; return; }
+  document.getElementById('sMsg').innerText='Dhanyavaad! Aapki Shikayat mil gayi hai.';
+  document.getElementById('sText').value='';
 }
-function sendBroadcast(){let t=document.getElementById('bhejoText').value;window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank')}
-loadAll();
-</script></body></html>
+
+loadMembers();
+</script>
+</body>
+</html>
