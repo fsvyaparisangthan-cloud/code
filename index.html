@@ -17,7 +17,7 @@ body{background:#0b6e4f;padding-bottom:20px}
 .dabba{display:block;border-radius:14px;padding:16px 8px;text-align:center;color:#fff;cursor:pointer}
 .dabba span{font-size:28px;display:block}.dabba b{display:block;margin-top:6px;font-size:14px}
 .dabba img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
-.c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c11{background:#5c6bc0}.c13{background:#6a1b9a}
+.c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c11{background:#5c6bc0}.c13{background:#6a1b9a}.c14{background:#ff6f00}
 .notice{background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px;margin:0 15px;line-height:1.6}
 .page{background:#fff;margin:15px;padding:16px;border-radius:14px;display:none}
 .page h3{color:#0b6e4f;margin-bottom:10px}.page p{font-size:14px;line-height:1.7}
@@ -32,8 +32,8 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .share-btn{flex:1;text-align:center;padding:14px 6px;border-radius:12px;color:#fff;font-weight:bold;font-size:14px;border:none;cursor:pointer}
 .share-btn img{width:30px;height:30px;display:block;margin:0 auto 6px;background:#fff;border-radius:50%;padding:2px}
 .table-wrap{overflow-x:auto;margin-top:10px;border:2px solid #222;border-radius:8px}
-.member-table{width:100%;border-collapse:collapse;min-width:520px}
-.member-table th{background:#0b6e4f;color:#fff;padding:10px 8px;font-size:13px;text-align:left;border:2px solid #222}
+.member-table{width:100%;border-collapse:collapse}
+.member-table th{background:#0b6e4f;color:#fff;padding:10px 8px;font-size:13px;text-align:left;border:2px solid #222;white-space:nowrap}
 .member-table td{padding:9px 8px;font-size:13px;border:2px solid #222;vertical-align:top}
 .member-table a{color:#0b6e4f;font-weight:bold;text-decoration:none}
 .birthday-box{background:linear-gradient(135deg,#ff4081,#ff9800,#ffeb3b,#4caf50,#2196f3,#9c27b0);padding:3px;border-radius:16px;margin:0 15px}
@@ -42,6 +42,10 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .birthday-name{font-size:22px;font-weight:bold;color:#0b6e4f;margin:6px 0}
 .birthday-msg{font-size:14px;color:#555;line-height:1.6}
 .birthday-btn{background:linear-gradient(90deg,#ff4081,#ff9800);color:#fff;border:none;padding:10px 16px;border-radius:20px;width:100%;margin-top:10px;font-weight:bold}
+.vote-opt{display:block;width:100%;padding:14px;margin-top:10px;border:2px solid #0b6e4f;border-radius:12px;background:#f2f7f5;font-size:16px;font-weight:bold;cursor:pointer;text-align:left}
+.vote-opt.selected{background:#0b6e4f;color:#fff}
+.vote-bar{background:#eee;border-radius:10px;height:18px;overflow:hidden;margin:4px 0 10px}
+.vote-fill{background:#0b6e4f;height:100%}
 </style>
 </head>
 <body>
@@ -67,6 +71,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div class="dabba c9" onclick="openPage('shulk-page')"><span>💵</span><b>शुल्क / अंशदान</b></div>
 <div class="dabba c11" onclick="openPage('meeting-page')"><span>📅</span><b>मिटिंग</b></div>
 <div class="dabba c7" onclick="openPage('niyamavali')"><span>📜</span><b>नियमावली</b></div>
+<div class="dabba c14" onclick="openPage('voting-page')"><span>🗳️</span><b>Voting / चुनाव</b></div>
 <div class="dabba c8" onclick="openPage('emergency-page')"><span>🚨</span><b>Emergency Number</b></div>
 <div class="dabba c6" onclick="openPage('share-page')"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"><b>Share</b></div>
 <div class="dabba c13" onclick="openPage('avedan-page')"><span>📩</span><b>आवेदन भेजें</b></div>
@@ -83,6 +88,21 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div id="shikayat-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📝 शिकायत / सुझाव</h3><div id="shikayat-data"><p>लोड हो रहा है...</p></div><input id="sh-name" placeholder="आपका नाम"><input id="sh-mobile" placeholder="मोबाइल नंबर"><textarea id="sh-msg" rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="sendShikayat()">भेजें</button></div>
 <div id="shulk-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💵 शुल्क / अंशदान</h3><div id="shulk-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadShulk()">🔄 Refresh करें</button></div>
 <div id="meeting-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📅 मिटिंग</h3><div id="meeting-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMeeting()">🔄 Refresh करें</button></div>
+
+<div id="voting-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🗳️ Voting / चुनाव</h3>
+<div id="voting-box">
+<p id="votingQ" style="font-size:17px;font-weight:bold">लोड हो रहा है...</p>
+<p style="font-size:13px;color:#555">एक सदस्य, एक वोट। वोट देने के बाद बदल नहीं सकते।</p>
+<input id="vote-name" placeholder="आपका नाम (जैसा सदस्य सूची में है)">
+<input id="vote-mobile" placeholder="मोबाइल नंबर (10 अंक)">
+<div id="votingOpts"></div>
+<button class="btn" style="background:#ff6f00" onclick="submitVote()">✅ Vote डालें</button>
+<div id="vote-done" style="display:none;background:#e8f5e9;padding:12px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;color:#0b6e4f">✅ आपका वोट दर्ज हो गया है। धन्यवाद!</div>
+</div>
+<div style="margin-top:14px"><h3>📊 Result</h3><div id="votingResult"><p style="font-size:13px;color:#777">अभी Result Sheet से आएगा। Admin Result Sheet में Vote गिन के डालेगा।</p></div><button class="btn" onclick="loadVotingResult()">🔄 Result Refresh करें</button></div>
+<div class="admin-only" style="margin-top:14px;border:2px dashed #ff6f00;padding:12px;border-radius:10px"><b>Admin के लिए -</b><p style="font-size:13px">Voting शुरू करने के लिए उसी वाली Sheet में <b>Voting</b> नाम का Tab बनाओ।<br>A1 = सवाल, A2 से नीचे = Option (एक-एक लाइन में)<br>जैसे - A1: अध्यक्ष किसे बनाना है? | A2: सुजीत पाटीदार | A3: रोहित वर्मा<br>Result के लिए <b>Result</b> Tab में - A1: Option, B1: Vote</p><a class="btn" style="background:#4285F4" href="https://docs.google.com/spreadsheets/d/1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ/edit" target="_blank">📄 Voting Sheet खोलें</a></div>
+</div>
+
 <div id="emergency-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
 <div id="niyamavali" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><div id="niyamavali-data"><p>लोड हो रहा है...</p></div><div id="niyamavali-old"><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, धामनोद पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p></div><button class="btn" onclick="loadNiyamavali()">🔄 Refresh करें</button></div>
 <div id="avedan-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📩 आवेदन भेजें</h3><input id="av-name" placeholder="आपका नाम"><input id="av-mobile" placeholder="मोबाइल नंबर"><select id="av-type"><option>आवेदन</option><option>संदेश</option><option>शिकायत</option><option>सुझाव</option></select><textarea id="av-msg" rows="5" placeholder="अपना आवेदन / संदेश यहाँ लिखें..."></textarea><input type="file" id="av-file" accept="image/*,.pdf"><p id="av-file-name" style="font-size:12px;color:#0b6e4f"></p><button class="btn" style="background:#25D366" onclick="sendAvedan()">📤 Photo / PDF के साथ भेजें</button></div>
@@ -111,6 +131,7 @@ function openPage(id){
   if(id=='shulk-page') loadShulk();
   if(id=='meeting-page') loadMeeting();
   if(id=='niyamavali') loadNiyamavali();
+  if(id=='voting-page'){ loadVoting(); loadVotingResult(); }
 }
 function goHome(){
   var pages=document.querySelectorAll('.page');
@@ -151,11 +172,12 @@ function parseCSV(text){
   return rows;
 }
 function tableHTML(rows){
-  var maxCol=0;
-  for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
+  var firstCol=999, maxCol=0;
+  for(var i=0;i<rows.length;i++){ for(var j=0;j<rows[i].length;j++){ if(rows[i][j].trim()!==''){ if(j<firstCol) firstCol=j; if(j+1>maxCol) maxCol=j+1; } } }
+  if(firstCol==999) firstCol=0;
   var html='<div class="table-wrap"><table class="member-table">';
   for(var i=0;i<rows.length;i++){
-    var r=rows[i].slice(0,maxCol);
+    var r=rows[i].slice(firstCol,maxCol);
     var allEmpty=true; for(var k=0;k<r.length;k++){ if(r[k].trim()!=='') allEmpty=false; }
     if(allEmpty) continue;
     if(i==0){ html+='<tr>'; for(var j=0;j<r.length;j++){ html+='<th>'+(r[j].trim()==''?'-':r[j].trim())+'</th>'; } html+='</tr>'; }
@@ -174,7 +196,7 @@ function loadSheet(id, elId, onRows, sheetName){
   urls.push('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&t='+Date.now());
   tryOne(0);
   function tryOne(i){
-    if(i>=urls.length){ el.innerHTML='<p>Sheet नहीं खुल रही है।</p>'; return; }
+    if(i>=urls.length){ el.innerHTML='<p>Sheet नहीं खुल रही है।<br><span style="font-size:12px;color:#888">Share - Anyone with link - Viewer नहीं है।</span></p>'; return; }
     fetch(urls[i]).then(function(r){ if(!r.ok) throw new Error('fail'); return r.text(); }).then(function(t){
       if(!t || t.trim().length<3 || t.indexOf('<HTML')>=0 || t.indexOf('<html')>=0) throw new Error('html');
       var rows=parseCSV(t);
@@ -213,6 +235,71 @@ function loadShikayat(){ loadSheet(SHEETS.shikayat,'shikayat-data',null); }
 function loadShulk(){ loadSheet(SHEETS.shulk,'shulk-data',null); }
 function loadMeeting(){ loadSheet(SHEETS.meeting,'meeting-data',null); }
 function loadNiyamavali(){ loadSheet(SHEETS.niyamavali,'niyamavali-data',null,'Niyamavali'); }
+
+// --- VOTING ---
+var selectedVote='';
+var votingQText='';
+function loadVoting(){
+  var qEl=document.getElementById('votingQ');
+  var optsEl=document.getElementById('votingOpts');
+  var voted=localStorage.getItem('voted_voting');
+  if(voted){ document.getElementById('vote-done').style.display='block'; }
+  var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet=Voting&t='+Date.now();
+  fetch(url).then(function(r){ return r.text(); }).then(function(t){
+    if(!t || t.indexOf('<HTML')>=0){ throw new Error('no'); }
+    var rows=parseCSV(t);
+    var q=rows[0] && rows[0][0] ? rows[0][0].trim() : '';
+    if(!q || q.toLowerCase()=='voting' || q.toLowerCase()=='sawal' || q=='सवाल'){ if(rows[1]) q=rows[1][0].trim(); }
+    votingQText=q;
+    qEl.innerText=q || 'अभी कोई Voting चालू नहीं है।';
+    var html='';
+    for(var i=1;i<rows.length;i++){
+      var opt=rows[i][0] ? rows[i][0].trim() : '';
+      if(opt && opt.toLowerCase()!='option' && opt!='विकल्प'){ html+='<button class="vote-opt" onclick="selectVote(this,\''+opt.replace(/'/g,'')+'\')">🗳️ '+opt+'</button>'; }
+    }
+    if(!html){ html='<button class="vote-opt" onclick="selectVote(this,\'हाँ\')">✅ हाँ</button><button class="vote-opt" onclick="selectVote(this,\'ना\')">❌ ना</button>'; }
+    optsEl.innerHTML=html;
+  }).catch(function(e){
+    votingQText='क्या आप इस प्रस्ताव से सहमत हैं?';
+    qEl.innerText=votingQText;
+    optsEl.innerHTML='<button class="vote-opt" onclick="selectVote(this,\'हाँ\')">✅ हाँ</button><button class="vote-opt" onclick="selectVote(this,\'ना\')">❌ ना</button>';
+  });
+}
+function selectVote(btn, val){
+  selectedVote=val;
+  var all=document.querySelectorAll('.vote-opt');
+  for(var i=0;i<all.length;i++){ all[i].classList.remove('selected'); }
+  btn.classList.add('selected');
+}
+function submitVote(){
+  if(localStorage.getItem('voted_voting')){ alert('आप पहले ही वोट दे चुके हैं! एक सदस्य, एक वोट।'); return; }
+  var n=document.getElementById('vote-name').value.trim();
+  var m=document.getElementById('vote-mobile').value.trim();
+  if(!n){ alert('कृपया अपना नाम लिखें'); return; }
+  if(!m || m.length!=10){ alert('कृपया सही 10 अंक का मोबाइल नंबर लिखें'); return; }
+  if(!selectedVote){ alert('कृपया कोई एक Option चुनें'); return; }
+  localStorage.setItem('voted_voting', selectedVote+'|'+m);
+  document.getElementById('vote-done').style.display='block';
+  var txt='🗳️ VOTING - धामनोद फल सब्जी व्यापारी संगठन\nसवाल: '+votingQText+'\nनाम: '+n+'\nमोबाइल: '+m+'\nवोट: '+selectedVote;
+  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt),'_blank');
+  alert('✅ आपका वोट दर्ज हो गया! धन्यवाद!');
+}
+function loadVotingResult(){
+  var el=document.getElementById('votingResult');
+  var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet=Result&t='+Date.now();
+  fetch(url).then(function(r){ return r.text(); }).then(function(t){
+    if(!t || t.indexOf('<HTML')>=0) throw new Error('no');
+    var rows=parseCSV(t);
+    var total=0; var data=[];
+    for(var i=1;i<rows.length;i++){ var opt=rows[i][0]?rows[i][0].trim():''; var v=parseInt(rows[i][1]||'0'); if(opt){ data.push([opt,v]); total+=v; } }
+    if(data.length==0) throw new Error('empty');
+    var html='';
+    for(var j=0;j<data.length;j++){ var per=total>0?Math.round(data[j][1]/total*100):0; html+='<div><b>'+data[j][0]+' - '+data[j][1]+' वोट ('+per+'%)</b><div class="vote-bar"><div class="vote-fill" style="width:'+per+'%"></div></div></div>'; }
+    html+='<p style="font-size:13px;color:#555">कुल वोट: '+total+'</p>';
+    el.innerHTML=html;
+  }).catch(function(e){ el.innerHTML='<p style="font-size:13px;color:#777">Result अभी Admin ने Sheet में नहीं डाला है। Vote WhatsApp पर सचिव के पास जा रहे हैं, वहीं से गिनती होगी।</p>'; });
+}
+
 loadMemberSheet();
 loadSingleCell('Suchna','suchnaText','अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।');
 loadSingleCell('Sandesh','aajSandeshText','अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई।');
