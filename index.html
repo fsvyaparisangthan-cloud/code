@@ -17,7 +17,7 @@ body{background:#0b6e4f;padding-bottom:20px}
 .dabba{display:block;text-decoration:none;border-radius:14px;padding:16px 8px;text-align:center;color:#fff;cursor:pointer}
 .dabba span{font-size:28px;display:block}.dabba b{display:block;margin-top:6px;font-size:14px}
 .dabba img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
-.c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c11{background:#5c6bc0}
+.c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c11{background:#5c6bc0}.c13{background:#6a1b9a}
 .notice{background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px;margin:0 15px;line-height:1.6}
 .page{display:none;background:#fff;margin:15px;padding:16px;border-radius:14px}
 .page h3{color:#0b6e4f;margin-bottom:10px}.page p{font-size:14px;line-height:1.7}
@@ -25,7 +25,7 @@ body{background:#0b6e4f;padding-bottom:20px}
 .btn{background:#0b6e4f;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;margin-top:10px;text-decoration:none;text-align:center;display:block;cursor:pointer}
 .sub-box{display:block;text-decoration:none;background:#f2f7f5;border:1px solid #ddd;padding:14px;border-radius:12px;margin-bottom:10px;color:#222;cursor:pointer}
 .sub-box b{color:#0b6e4f;font-size:15px}.sub-box small{color:#666;font-size:12px}
-input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
 .em-row{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:10px;border-radius:10px;margin-bottom:8px}
 .call-btn{background:#0b6e4f;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:13px}
 .share-row{display:flex;gap:10px;margin-top:10px}
@@ -61,6 +61,7 @@ input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;bord
 <div class="dabba c7" onclick="openPage('niyamavali')"><span>📜</span><b>नियमावली</b></div>
 <div class="dabba c8" onclick="openPage('emergency-page')"><span>🚨</span><b>Emergency Number</b></div>
 <div class="dabba c6" onclick="openPage('share-page')"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"><b>Share</b></div>
+<div class="dabba c13" onclick="openPage('avedan-page')"><span>📩</span><b>आवेदन भेजें</b></div>
 </div>
 </div>
 <div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</span><br><button class="btn" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
@@ -87,6 +88,20 @@ input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;bord
 <div id="meeting-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📅 मिटिंग</h3><p>अगली मिटिंग की जानकारी Sheet से आएगी।<br>साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।</p></div>
 <div id="emergency-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
 <div id="niyamavali" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुक्तानंद परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p><p style="text-align:center;font-weight:bold">॥ जय संगठन ॥</p></div>
+
+<!-- NAYA DIBBA - AVEDAN BHEJE -->
+<div id="avedan-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📩 आवेदन भेजें</h3><p>कोई भी सदस्य यहाँ से आवेदन / संदेश लिखकर सीधे भेज सकता है।</p>
+<input id="av-name" placeholder="आपका नाम">
+<input id="av-mobile" placeholder="मोबाइल नंबर">
+<select id="av-type"><option>आवेदन</option><option>संदेश</option><option>शिकायत</option><option>सुझाव</option></select>
+<textarea id="av-msg" rows="5" placeholder="अपना आवेदन / संदेश यहाँ लिखें..."></textarea>
+<p style="margin-top:8px">PDF / Photo लगाएं (अगर हो तो)</p>
+<input type="file" id="av-file" accept="image/*,.pdf">
+<p id="av-file-name" style="font-size:12px;color:#0b6e4f"></p>
+<button class="btn" style="background:#25D366" onclick="sendAvedanWhatsApp()">🟢 WhatsApp पर भेजें</button>
+<button class="btn" style="background:#D44638" onclick="sendAvedanEmail()">📧 Email पर भेजें</button>
+<p style="font-size:12px;color:#777;margin-top:8px">WhatsApp दबाते ही सचिव - दीपक पाटीदार (9826812988) को मैसेज खुल जाएगा। PDF / Photo को WhatsApp में Attach करके भेजना है।</p>
+</div>
 
 <div id="suchna-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ सूचना बदलें</h3><p>नीचे नई सूचना लिखें और Save दबाएं -</p><textarea id="suchnaInput" rows="5"></textarea><button class="btn" onclick="saveSuchna()">Save करें</button></div>
 
@@ -145,7 +160,6 @@ function loadMemberSheet(){
   }).catch(function(e){});
 }
 loadMemberSheet();
-// सूचना - नीचे से बदलने वाला
 var savedSuchna=localStorage.getItem('sangathan_suchna');
 if(savedSuchna){ document.getElementById('suchnaText').innerText=savedSuchna; }
 function saveSuchna(){
@@ -157,6 +171,28 @@ function saveSuchna(){
   goHome();
 }
 document.getElementById('suchnaInput').value=document.getElementById('suchnaText').innerText;
+document.getElementById('av-file').onchange=function(){
+  var f=this.files[0];
+  if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; }
+};
+function getAvedanText(){
+  var n=document.getElementById('av-name').value;
+  var m=document.getElementById('av-mobile').value;
+  var t=document.getElementById('av-type').value;
+  var msg=document.getElementById('av-msg').value;
+  if(!n || !msg){ alert('कृपया नाम और आवेदन / संदेश लिखें'); return ''; }
+  var f=document.getElementById('av-file').files[0];
+  var fileTxt=f ? '\nफाइल लगाई है: '+f.name+' (WhatsApp में Attach करके भेजें)' : '\nफाइल: नहीं लगाई';
+  return 'धामनोद फल सब्जी व्यापारी संगठन - नया '+t+'\nनाम: '+n+'\nमोबाइल: '+m+'\n'+t+': '+msg+fileTxt;
+}
+function sendAvedanWhatsApp(){
+  var txt=getAvedanText(); if(!txt) return;
+  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt),'_blank');
+}
+function sendAvedanEmail(){
+  var txt=getAvedanText(); if(!txt) return;
+  window.location.href='mailto:?subject='+encodeURIComponent('नया आवेदन - धामनोद फल सब्जी व्यापारी संगठन')+'&body='+encodeURIComponent(txt);
+}
 </script>
 </body>
 </html>
