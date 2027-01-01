@@ -205,4 +205,45 @@ loadMemberSheet();
 function wishBirthday(){
   if(todayBirthdayNames.length==0) return;
   var txt='🎂🎉 जन्मदिन की हार्दिक शुभकामनाएं! 🎉🎂\n\n'+todayBirthdayNames.join(', ')+' जी को\nधामनोद फल सब्जी व्यापारी संगठन की ओर से\nजन्मदिन की बहुत-बहुत बधाई! 🎈🎁\nआपका नया साल खुशियों, सेहत और बरकत से भरा हो।';
-  window.open('https://wa.me
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+var savedSuchna=localStorage.getItem('sangathan_suchna');
+if(savedSuchna){ document.getElementById('suchnaText').innerText=savedSuchna; }
+function saveSuchna(){
+  var v=document.getElementById('suchnaInput').value;
+  if(!v){ alert('पहले सूचना लिखें'); return; }
+  localStorage.setItem('sangathan_suchna',v);
+  document.getElementById('suchnaText').innerText=v;
+  alert('सूचना बदल गई!');
+  goHome();
+}
+document.getElementById('suchnaInput').value=document.getElementById('suchnaText').innerText;
+document.getElementById('av-file').onchange=function(){
+  var f=this.files[0];
+  if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; }
+};
+async function sendAvedan(){
+  var n=document.getElementById('av-name').value;
+  var m=document.getElementById('av-mobile').value;
+  var tt=document.getElementById('av-type').value;
+  var msg=document.getElementById('av-msg').value;
+  if(!n || !msg){ alert('कृपया नाम और आवेदन / संदेश लिखें'); return; }
+  var txt='धामनोद फल सब्जी व्यापारी संगठन - नया '+tt+'\nनाम: '+n+'\nमोबाइल: '+m+'\n'+tt+': '+msg;
+  var file=document.getElementById('av-file').files[0];
+  try{
+    if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({title:'नया '+tt, text:txt, files:[file]});
+      alert('भेज दिया गया!');
+      return;
+    }
+    if(file && navigator.share){
+      await navigator.share({title:'नया '+tt, text:txt});
+      alert('लिखा हुआ भेज दिया है। Photo / PDF को Share में Attach करके भेजें।');
+      return;
+    }
+  }catch(e){}
+  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt+'\n(Photo / PDF को WhatsApp में Attach करके भेजें)'),'_blank');
+}
+</script>
+</body>
+</html>
