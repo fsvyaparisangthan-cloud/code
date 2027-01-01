@@ -37,7 +37,13 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .member-table td{padding:9px 8px;font-size:13px;border:2px solid #222;vertical-align:top;word-break:break-word}
 .member-table tr:nth-child(even) td{background:#f2f7f5}
 .member-table a{color:#0b6e4f;font-weight:bold;text-decoration:none}
-.birthday-box{background:#fff3cd;border:2px solid #ff9800;padding:12px;border-radius:12px;margin:0 15px;line-height:1.6}
+/* 👇 BIRTHDAY WALA DIBBA - COLORFUL SAJA DIYA */
+.birthday-box{background:linear-gradient(135deg,#ff4081,#ff9800,#ffeb3b,#4caf50,#2196f3,#9c27b0);padding:3px;border-radius:16px;margin:0 15px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.birthday-inner{background:linear-gradient(180deg,#fff8e1,#fff);border-radius:13px;padding:14px;text-align:center}
+.birthday-title{font-size:18px;font-weight:bold;color:#d81b60}
+.birthday-name{font-size:22px;font-weight:bold;color:#0b6e4f;margin:6px 0}
+.birthday-msg{font-size:14px;color:#555;line-height:1.6}
+.birthday-btn{background:linear-gradient(90deg,#ff4081,#ff9800);color:#fff;border:none;padding:10px 16px;border-radius:20px;width:100%;margin-top:10px;font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
@@ -48,8 +54,8 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 </div>
 
 <div id="home-wrap">
-<!-- BIRTHDAY - AAJ JINKA BIRTHDAY HAI WO YAHAN AAYEGA -->
-<div id="birthdayBox" class="birthday-box" style="display:none;margin-top:15px"><b>🎂 आज का जन्मदिन 🎂</b><br><span id="birthdayNames"></span><br><button class="btn" style="width:auto;padding:6px 14px;background:#ff9800" onclick="wishBirthday()">🎉 WhatsApp पर Wish करें</button></div>
+<!-- BIRTHDAY - COLORFUL SAJA HUA -->
+<div id="birthdayBox" class="birthday-box" style="display:none;margin-top:15px"><div class="birthday-inner"><div>🎈 🎊 🎈 🎊 🎈</div><div class="birthday-title">🎂 आज का जन्मदिन 🎂</div><div class="birthday-name" id="birthdayNames"></div><div class="birthday-msg">धामनोद फल सब्जी व्यापारी संगठन की ओर से<br>जन्मदिन की हार्दिक शुभकामनाएं! 🎉<br>आपका नया साल खुशियों, सेहत और बरकत से भरा हो।</div><button class="birthday-btn" onclick="wishBirthday()">🎉 WhatsApp पर Wish करें 🎉</button><div style="margin-top:6px">🎈 🎁 🎈 🎁 🎈</div></div></div>
 
 <div class="card">
 <h3 style="color:#0b6e4f">आज का संदेश</h3>
@@ -149,10 +155,23 @@ function loadMemberSheet(){
     var rows=parseCSV(t);
     var maxCol=0;
     for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
-    // BIRTHDAY - Header me Janm / Birth / DOB wala column dhoondho
     var header=rows[0]||[];
     var dobCol=-1; var nameCol=0;
-    for(var h=0;h<header.length;h++){ var hh=header[h].toLowerCase(); if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0 || hh.indexOf('तारीख')>=0){ dobCol=h; } if(hh.indexOf('नाम')>=0 || hh.indexOf('name')>=0){ nameCol=h; } }
+    // 👇 नाम वाला कॉलम - पहले "नाम" / "सदस्य का नाम" देखो, "फर्म का नाम" को छोड़ दो
+    for(var h=0;h<header.length;h++){
+      var hh=header[h].trim().toLowerCase();
+      if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0){ dobCol=h; }
+    }
+    for(var h=0;h<header.length;h++){
+      var hh2=header[h].trim().toLowerCase();
+      if(hh2=='नाम' || hh2=='सदस्य का नाम' || hh2=='सदस्य नाम' || hh2=='member name'){ nameCol=h; break; }
+    }
+    if(nameCol==0){
+      for(var h=0;h<header.length;h++){
+        var hh3=header[h].trim().toLowerCase();
+        if(hh3.indexOf('नाम')>=0 && hh3.indexOf('फर्म')<0 && hh3.indexOf('firm')<0){ nameCol=h; break; }
+      }
+    }
     var today=new Date(); var td=today.getDate(); var tm=today.getMonth()+1;
     todayBirthdayNames=[];
     for(var i=1;i<rows.length;i++){
@@ -167,7 +186,7 @@ function loadMemberSheet(){
     }
     if(todayBirthdayNames.length>0){
       document.getElementById('birthdayBox').style.display='block';
-      document.getElementById('birthdayNames').innerText=todayBirthdayNames.join(', ')+' को धामनोद फल सब्जी व्यापारी संगठन की ओर से जन्मदिन की हार्दिक शुभकामनाएं! 🎉';
+      document.getElementById('birthdayNames').innerText='🎂 '+todayBirthdayNames.join(' , ')+' 🎂';
     }
     var html='<div class="table-wrap"><table class="member-table">';
     for(var i=0;i<rows.length;i++){
@@ -185,47 +204,5 @@ function loadMemberSheet(){
 loadMemberSheet();
 function wishBirthday(){
   if(todayBirthdayNames.length==0) return;
-  var txt='🎂 जन्मदिन की हार्दिक शुभकामनाएं! 🎂\n'+todayBirthdayNames.join(', ')+' को धामनोद फल सब्जी व्यापारी संगठन की ओर से जन्मदिन की बहुत-बहुत बधाई! 🎉';
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-}
-var savedSuchna=localStorage.getItem('sangathan_suchna');
-if(savedSuchna){ document.getElementById('suchnaText').innerText=savedSuchna; }
-function saveSuchna(){
-  var v=document.getElementById('suchnaInput').value;
-  if(!v){ alert('पहले सूचना लिखें'); return; }
-  localStorage.setItem('sangathan_suchna',v);
-  document.getElementById('suchnaText').innerText=v;
-  alert('सूचना बदल गई!');
-  goHome();
-}
-document.getElementById('suchnaInput').value=document.getElementById('suchnaText').innerText;
-document.getElementById('av-file').onchange=function(){
-  var f=this.files[0];
-  if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; }
-};
-// AVEDAN - FILE SIDHA ATTACH HOKAR JAYEGI
-async function sendAvedan(){
-  var n=document.getElementById('av-name').value;
-  var m=document.getElementById('av-mobile').value;
-  var tt=document.getElementById('av-type').value;
-  var msg=document.getElementById('av-msg').value;
-  if(!n || !msg){ alert('कृपया नाम और आवेदन / संदेश लिखें'); return; }
-  var txt='धामनोद फल सब्जी व्यापारी संगठन - नया '+tt+'\nनाम: '+n+'\nमोबाइल: '+m+'\n'+tt+': '+msg;
-  var file=document.getElementById('av-file').files[0];
-  try{
-    if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({title:'नया '+tt, text:txt, files:[file]});
-      alert('भेज दिया गया!');
-      return;
-    }
-    if(file && navigator.share){
-      await navigator.share({title:'नया '+tt, text:txt});
-      alert('लिखा हुआ भेज दिया है। Photo / PDF को Share में Attach करके भेजें।');
-      return;
-    }
-  }catch(e){}
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt+'\n(Photo / PDF को WhatsApp में Attach करके भेजें)'),'_blank');
-}
-</script>
-</body>
-</html>
+  var txt='🎂🎉 जन्मदिन की हार्दिक शुभकामनाएं! 🎉🎂\n\n'+todayBirthdayNames.join(', ')+' जी को\nधामनोद फल सब्जी व्यापारी संगठन की ओर से\nजन्मदिन की बहुत-बहुत बधाई! 🎈🎁\nआपका नया साल खुशियों, सेहत और बरकत से भरा हो।';
+  window.open('https://wa.me
