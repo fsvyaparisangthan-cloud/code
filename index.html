@@ -1,111 +1,194 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>धामनोद फल सब्जी व्यापारी संगठन</title>
+<link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f1;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#0b6e4f,#f39c12);color:#fff;padding:20px 15px;text-align:center;border-radius:0 0 20px 20px}
-.top h1{margin:5px 0;font-size:22px}.top p{margin:2px;font-size:13px;opacity:.95}
-.dp-wrap{position:relative;width:70px;height:70px;margin:0 auto 5px}
-.dp-wrap img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
-.dp-wrap button{position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;border:none;background:#fff;color:#0b6e4f;font-weight:bold;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:#fff;border-radius:15px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px #ccc;cursor:pointer}
-.card span{font-size:30px}.card b{display:block;margin-top:8px;font-size:15px}.card small{color:#777}
-.notice{margin:0 15px;background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px}
-.page{display:none;padding:15px}.page.active{display:block}
-.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px 5px;text-align:left;font-size:14px}
-input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
-button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px}
-.back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
-.bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
-.refresh{width:auto !important;padding:6px 12px !important;font-size:13px !important;background:#0b6e4f !important;margin-top:8px !important}
-</style></head><body>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{min-height:100vh;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b6e4f;}
+  /* HEADER - DP + SANGATHAN KE PEECHE NEW YEAR GREETING BACKGROUND */
+  #header{background:linear-gradient(rgba(11,110,79,0.85),rgba(11,110,79,0.85)),url('https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80');background-size:cover;background-position:center;color:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;}
+  #dp-box{position:relative;width:55px;height:55px;flex-shrink:0;}
+  #dp-img{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid white;background:white;display:block;}
+  #dp-btn{position:absolute;bottom:0px;right:0px;background:white;color:#0b6e4f;border:none;border-radius:50%;width:22px;height:22px;font-weight:bold;cursor:pointer;line-height:22px;}
+  #heading-text{font-size:16px;font-weight:bold;line-height:1.4;}
+  #app-name{font-size:13px;opacity:0.9;}
+  #newyear-tag{background:#ffcc00;color:#000;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:3px;}
+  .card{background:rgba(255,255,255,0.95);margin:15px;padding:16px;border-radius:14px;}
+  .card h3{margin-bottom:8px;color:#0b6e4f}
+  .btn{background:#0b6e4f;color:white;border:none;padding:10px 15px;border-radius:8px;width:100%;margin-top:10px;font-size:15px;}
+  #dp-input{display:none}
+  /* SABHI DIBBE - COLOR WALE */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+  .dabba{border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15);color:#fff;}
+  .dabba span{font-size:28px;display:block}
+  .dabba b{display:block;margin-top:6px;font-size:14px}
+  .dabba small{font-size:11px;opacity:0.9}
+  .c1{background:linear-gradient(135deg,#0b6e4f,#1abc9c)}
+  .c2{background:linear-gradient(135deg,#e67e22,#f39c12)}
+  .c3{background:linear-gradient(135deg,#2980b9,#3498db)}
+  .c4{background:linear-gradient(135deg,#8e44ad,#9b59b6)}
+  .c5{background:linear-gradient(135deg,#c0392b,#e74c3c)}
+  .c6{background:linear-gradient(135deg,#25D366,#128C7E)}
+  .c7{background:linear-gradient(135deg,#2c3e50,#34495e)}
+  .c8{background:linear-gradient(135deg,#d32f2f,#ff5252)}
+  /* नियमावली वाला COLUMN - WAISA HI HAI */
+  #niyamavali{display:none;background:white;margin:15px;padding:16px;border-radius:14px;}
+  #niyamavali h2{color:#0b6e4f;text-align:center;margin-bottom:12px;font-size:18px;}
+  #niyamavali h4{color:#0b6e4f;margin-top:14px;margin-bottom:4px;}
+  #niyamavali p{font-size:14px;line-height:1.6;margin-bottom:6px;}
+  .close-btn{background:#d32f2f;color:white;border:none;padding:8px 14px;border-radius:8px;margin-bottom:10px;}
+  .page{display:none;background:white;margin:15px;padding:16px;border-radius:14px;}
+  .page h3{color:#0b6e4f;margin-bottom:10px}
+  .page p,.page li{font-size:14px;line-height:1.7}
+  input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+</style>
+</head>
+<body>
 
-<div id="home">
-<div class="top">
-<div class="dp-wrap">
-<img id="dp-img" src="logo.png" onerror="this.src='https://via.placeholder.com/70x70?text=Logo'">
-<button onclick="document.getElementById('dp-input').click()">+</button>
-<input type="file" id="dp-input" accept="image/*" style="display:none" onchange="changeDP(event)">
+<!-- HEADER - PURANA WALA HI HAI, BAS PEECHE GREETING LAGAYA HAI -->
+<div id="header">
+  <div id="dp-box">
+    <img id="dp-img" src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/55x55?text=Logo'" alt="DP">
+    <button id="dp-btn" onclick="document.getElementById('dp-input').click()">+</button>
+    <input type="file" id="dp-input" accept="image/*" onchange="changeDP(event)">
+  </div>
+  <div>
+    <div id="app-name">धामनोद फल सब्जी व्यापारी संगठन</div>
+    <div id="heading-text">नमस्कार व्यापारी भाईयों</div>
+    <div id="newyear-tag">🎉 अंग्रेजी नववर्ष 2027 की शुभकामनाएं 🎉</div>
+  </div>
 </div>
-<div style="font-size:40px">🥦🍅</div><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p>
+
+<!-- HOME WALA CARD -->
+<div class="card" id="home-card">
+  <h3>आज का संदेश</h3>
+  <p id="message-text">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई। नया साल आपके व्यापार में खूब बरकत, खुशहाली और सफलता लेकर आए।</p>
+
+  <!-- SABHI DIBBE - COLOR WALE, LOCK HATA DIYA, PADADHIKARI HATA DIYA -->
+  <div class="grid">
+    <div class="dabba c1" onclick="alert('सदस्य सूची वाला पेज यहाँ जुड़ेगा')"><span>👥</span><b>सदस्य सूची</b><small>सभी सदस्य</small></div>
+    <div class="dabba c2" onclick="openPage('karyakarini-page')"><span>👑</span><b>कार्यकारिणी</b><small>टीम देखें</small></div>
+    <div class="dabba c3" onclick="openPage('doc-page')"><span>📄</span><b>डॉक्यूमेंट</b><small>कागज देखें</small></div>
+    <div class="dabba c4" onclick="openPage('hisab-page')"><span>💰</span><b>हिसाब-किताब</b><small>जमा-खर्च</small></div>
+    <div class="dabba c5" onclick="openPage('shikayat-page')"><span>📝</span><b>शिकायत / सुझाव</b><small>यहाँ लिखें</small></div>
+    <div class="dabba c6" onclick="shareApp()"><span>🟢</span><b>Share</b><small>WhatsApp पर भेजें</small></div>
+    <div class="dabba c7" onclick="showNiyamavali()"><span>📜</span><b>नियमावली</b><small>संगठन के नियम</small></div>
+    <div class="dabba c8" onclick="openPage('emergency-page')"><span>🚨</span><b>Emergency Number</b><small>जरूरी नंबर</small></div>
+  </div>
 </div>
 
-<div class="grid">
-<div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>सभी सदस्य</small></div>
-<div class="card" onclick="openPage('karyakarini')"><span>🔒 👑</span><b>कार्यकारिणी</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('doc')"><span>🔒 📄</span><b>डॉक्यूमेंट</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('hisab')"><span>🔒 💰</span><b>हिसाब-किताब</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत</b><small>खुला है</small></div>
-<div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock - Password</small></div>
-<div class="card" onclick="openPage('niyamavali')"><span>📜</span><b>नियमावली</b><small>संगठन के नियम</small></div>
-<div class="card" onclick="openPage('member')"><span>👤</span><b>पदाधिकारी</b><small>सभी पदाधिकारी</small></div>
+<!-- KARYAKARINI PAGE - LOCK HATA DIYA -->
+<div id="karyakarini-page" class="page">
+  <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
+  <h3>👑 कार्यकारिणी टीम</h3>
+  <p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</p>
 </div>
 
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई। नया साल आपके व्यापार में खूब बरकत, खुशहाली और सफलता लेकर आए।</span><br><button class="refresh" onclick="loadSuchna()">🔄 Refresh करें</button><br><small style="color:#888">सूचना Google Sheet से आ रही है - सबको एक साथ दिखेगी</small></div>
+<!-- DOCUMENT PAGE - LOCK HATA DIYA -->
+<div id="doc-page" class="page">
+  <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
+  <h3>📄 डॉक्यूमेंट</h3>
+  <p>1. सदस्य सूची PDF<br>2. मीटिंग फोटो<br>3. रसीद / कागज</p>
+  <input type="file"><button class="btn">Document Upload करें</button>
 </div>
 
-<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची</h3><table>
-<tr><th>पद</th><th>नाम</th></tr>
-<tr><td>अध्यक्ष</td><td>सुजीत पाटीदार</td></tr>
-<tr><td>उपाध्यक्ष</td><td>रोहित वर्मा</td></tr>
-<tr><td>सचिव</td><td>दीपक पाटीदार</td></tr>
-<tr><td>कोषाध्यक्ष</td><td>प्रतीक माली</td></tr>
-<tr><td>उपसचिव</td><td>नितिन पटेल</td></tr>
-<tr><td>सदस्य</td><td>संतोष वर्मा</td></tr>
-<tr><td>सदस्य</td><td>गोपाल बैरागी</td></tr>
-<tr><td>सदस्य</td><td>हेमंत पाटीदार</td></tr>
-<tr><td>सदस्य</td><td>चाँद मंसूरी</td></tr>
-<tr><td>सदस्य</td><td>पवन पाटीदार</td></tr>
-<tr><td>सदस्य</td><td>संतोष पटेल</td></tr>
-</table><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<!-- HISAB PAGE - LOCK HATA DIYA -->
+<div id="hisab-page" class="page">
+  <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
+  <h3>💰 हिसाब-किताब</h3>
+  <p>तारीख</p><input type="date"><p>विवरण</p><input placeholder="किस काम का पैसा"><p>राशि</p><input type="number" placeholder="₹"><button class="btn">Entry Save करें</button><p>कुल जमा: ₹ 0 | कुल खर्च: ₹ 0</p>
+</div>
 
-<div id="karyakarini" class="page"><div class="box lock"><h3>🔒 कार्यकारिणी - Lock है</h3><p>खोलने के लिए Password डालें</p><input id="pass-karyakarini" type="password" placeholder="****"><button onclick="checkPass('karyakarini','pass-karyakarini')">Unlock करें</button><div id="karyakarini-data" style="display:none;text-align:left;margin-top:15px"><b>कार्यकारिणी टीम:</b><br><br>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<!-- SHIKAYAT / SUJHAAV PAGE -->
+<div id="shikayat-page" class="page">
+  <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
+  <h3>📝 शिकायत / सुझाव</h3>
+  <p>कोई भी सदस्य अपनी शिकायत या सुझाव यहाँ लिख सकता है।</p>
+  <input placeholder="आपका नाम"><input placeholder="मोबाइल नंबर"><textarea rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="alert('शिकायत / सुझाव दर्ज हो गया!')">भेजें</button>
+</div>
 
-<div id="doc" class="page"><div class="box lock"><h3>🔒 डॉक्यूमेंट - Lock है</h3><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock करें</button><div id="doc-data" style="display:none;text-align:left;margin-top:15px"><b>Document List:</b><br><br>1. सदस्य सूची PDF<br>2. मीटिंग फोटो<br>3. रसीद / कागज<br><br><input type="file"><button>Document Upload करें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
+<!-- EMERGENCY NUMBER - WAPAS JOD DIYA -->
+<div id="emergency-page" class="page">
+  <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
+  <h3>🚨 Emergency Number</h3>
+  <p><b>एम्बुलेंस -</b> <a href="tel:108">108</a><br><b>पुलिस -</b> <a href="tel:100">100</a><br><b>फायर ब्रिगेड -</b> <a href="tel:101">101</a><br><b>महिला हेल्पलाइन -</b> <a href="tel:1091">1091</a><br><b>मंडी समिति धामनोद -</b> <a href="tel:07292400000">कार्यालय नंबर</a><br><b>अध्यक्ष - सुजीत पाटीदार -</b> <a href="tel:9000000000">कॉल करें</a></p>
+  <p style="font-size:12px;color:#777">नंबर पर दबाते ही कॉल लग जाएगा।</p>
+</div>
 
-<div id="hisab" class="page"><div class="box lock"><h3>🔒 हिसाब-किताब - Lock है</h3><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock करें</button><div id="hisab-data" style="display:none;text-align:left;margin-top:15px"><label>तारीख</label><input type="date"><label>विवरण</label><input placeholder="किस काम का पैसा"><label>राशि</label><input type="number" placeholder="₹"><button>Entry Save करें</button><p>कुल जमा: ₹ 0 | कुल खर्च: ₹ 0</p></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत दर्ज करें</h3><p>कोई भी सदस्य अपनी शिकायत यहाँ लिख सकता है।</p><label>आपका नाम</label><input placeholder="नाम लिखें"><label>मोबाइल</label><input placeholder="मोबाइल नंबर"><label>शिकायत</label><textarea rows="4" placeholder="अपनी समस्या लिखें"></textarea><button onclick="alert('शिकायत दर्ज हो गई! कार्यकारिणी जल्द संपर्क करेगी।')">शिकायत भेजें</button><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो - Lock है</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock करें</button><div id="bhejo-data" style="display:none;text-align:left;margin-top:15px"><label>संदेश लिखें</label><textarea rows="4" placeholder="सभी सदस्यों को क्या भेजना है?"></textarea><button onclick="alert('ये संदेश WhatsApp Broadcast से सबको चला जाएगा (Demo)')">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div id="niyamavali" class="page"><div class="box"><h3 style="text-align:center">📜 फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3>
-<p><b>1. संगठन का नाम -</b> इस संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।</p>
-<p><b>2. मुख्य कार्यालय -</b> मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुसलमान परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।</p>
-<p><b>3. कार्यक्षेत्र -</b> मुख्य कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण रहेगा।</p>
-<p><b>4. संगठन का स्वरूप -</b> यह संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।</p>
-<p><b>5. सदस्यता शुल्क -</b> संरक्षक सदस्य - 1000/- एक बार, आजीवन सदस्य - 500/- एक बार, साधारण सदस्य - 10/- माह / 120/- साल।</p>
-<p><b>6. प्रबंध समिति -</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव और अन्य सदस्य होंगे। कार्यकाल 3 साल का होगा।</p>
-<p><b>7. बैठक -</b> साधारण सम्मेलन साल में 1 बार, प्रबंध समिति की बैठक हर माह 1 बार होगी।</p>
-<p><b>8. बैंक खाता -</b> खाता अध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।</p>
-<p><b>9. आपसी विवाद -</b> व्यापारियों के बीच विवाद कोर्ट जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।</p>
-<p><b>10. उद्देश्य -</b> व्यापारियों को एकजुट करना, उनके हितों की रक्षा करना, मंडी में सुविधाओं के लिए प्रयास करना और विपत्ति में मदद करना।</p>
-<p style="text-align:center;font-weight:bold">॥ जय संगठन ॥</p>
-<button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-
-<div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('member')">👤 Profile</div></div>
+<!-- 👇 YAHI NAYA WALA नियमावली COLUMN HAI - WAISA HI HAI -->
+<div id="niyamavali">
+  <button class="close-btn" onclick="hideNiyamavali()">← वापस जाएं</button>
+  <h2>फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h2>
+  <h4>1. संगठन का नाम</h4><p>इस संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।</p>
+  <h4>2. मुख्य कार्यालय</h4><p>मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुसलमान परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।</p>
+  <h4>3. कार्यक्षेत्र</h4><p>मुख्य कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण रहेगा।</p>
+  <h4>4. संगठन का स्वरूप</h4><p>यह संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।</p>
+  <h4>5. सदस्यता शुल्क</h4><p>संरक्षक सदस्य - 1000/- एक बार, आजीवन सदस्य - 500/- एक बार, साधारण सदस्य - 10/- माह / 120/- साल।</p>
+  <h4>6. प्रबंध समिति</h4><p>समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव और अन्य सदस्य होंगे। कार्यकाल 3 साल का होगा।</p>
+  <h4>7. बैठक</h4><p>साधारण सम्मेलन साल में 1 बार, प्रबंध समिति की बैठक हर माह 1 बार होगी।</p>
+  <h4>8. बैंक खाता</h4><p>खाता अध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।</p>
+  <h4>9. आपसी विवाद</h4><p>व्यापारियों के बीच विवाद कोर्ट जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।</p>
+  <h4>10. उद्देश्य</h4><p>व्यापारियों को एकजुट करना, उनके हितों की रक्षा करना, मंडी में सुविधाओं के लिए प्रयास करना और विपत्ति में मदद करना।</p>
+  <p style="text-align:center;margin-top:15px;font-weight:bold;">॥ जय संगठन ॥</p>
+</div>
 
 <script>
-function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function checkPass(page,inputId){let v=document.getElementById(inputId).value;if(v=='1234'){document.getElementById(page+'-data').style.display='block';alert('Unlock हो गया!')}else{alert('गलत Password!')}}
-let savedDP = localStorage.getItem('sangathan_dp');
-if(savedDP){ document.getElementById('dp-img').src = savedDP; }
-function changeDP(event){
-  let file = event.target.files[0]; if(!file) return;
-  let reader = new FileReader();
-  reader.onload = function(e){ document.getElementById('dp-img').src = e.target.result; localStorage.setItem('sangathan_dp', e.target.result); };
-  reader.readAsDataURL(file);
-}
-async function loadSuchna(){
-  try{
-    let url = "https://docs.google.com/spreadsheets/d/1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY/gviz/tq?tqx=out:csv&sheet=Sheet1&t="+Date.now();
-    let res = await fetch(url); let text = await res.text();
-    let clean = text.trim().replace(/^"/,'').replace(/"$/,'').replace(/""/g,'"').split('\n')[0];
-    if(clean && clean.length>1 && clean!="लोड हो रही है..."){ document.getElementById('suchnaText').innerText = clean; }
-  }catch(e){}
-}
-</script></body></html>
+  fetch('config.json')
+    .then(res => res.json())
+    .then(data => {
+      if(data.heading_message){ document.getElementById('message-text').innerText = data.heading_message; }
+      if(data.app_name){ document.getElementById('app-name').innerText = data.app_name; }
+      let hour = new Date().getHours();
+      let bg = data.day_bg;
+      if(hour < 11){ bg = data.morning_bg; }
+      else if(hour >= 17){ bg = data.evening_bg; }
+      if(bg){ document.body.style.backgroundImage = "url(" + bg + ")"; }
+    })
+    .catch(err => { });
+
+  let savedDP = localStorage.getItem('sangathan_dp');
+  if(savedDP){ document.getElementById('dp-img').src = savedDP; }
+  function changeDP(event){
+    let file = event.target.files[0];
+    if(!file) return;
+    let reader = new FileReader();
+    reader.onload = function(e){
+      document.getElementById('dp-img').src = e.target.result;
+      localStorage.setItem('sangathan_dp', e.target.result);
+      alert("DP बदल गई!");
+    };
+    reader.readAsDataURL(file);
+  }
+  function showNiyamavali(){
+    document.getElementById('niyamavali').style.display = 'block';
+    document.getElementById('home-card').style.display = 'none';
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    window.scrollTo(0,0);
+  }
+  function hideNiyamavali(){
+    document.getElementById('niyamavali').style.display = 'none';
+    document.getElementById('home-card').style.display = 'block';
+  }
+  function openPage(id){
+    document.getElementById('home-card').style.display='none';
+    document.getElementById('niyamavali').style.display='none';
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById(id).style.display='block';
+    window.scrollTo(0,0);
+  }
+  function goHome(){
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById('niyamavali').style.display='none';
+    document.getElementById('home-card').style.display='block';
+    window.scrollTo(0,0);
+  }
+  function shareApp(){
+    let text = "धामनोद फल सब्जी व्यापारी संगठन App - अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं! " + window.location.href;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+</script>
+</body>
+</html>
