@@ -25,13 +25,20 @@ body{background:#0b6e4f;padding-bottom:20px}
 .btn{background:#0b6e4f;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;margin-top:10px;text-decoration:none;text-align:center;display:block}
 .sub-box{display:block;text-decoration:none;background:#f2f7f5;border:1px solid #ddd;padding:14px;border-radius:12px;margin-bottom:10px;color:#222}
 .sub-box b{color:#0b6e4f;font-size:15px}.sub-box small{color:#666;font-size:12px}
-.sub-box img{width:32px;height:32px;vertical-align:middle;margin-right:8px;border-radius:6px;background:#fff}
 input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
 .em-row{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:10px;border-radius:10px;margin-bottom:8px}
 .call-btn{background:#0b6e4f;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:13px}
 .share-row{display:flex;gap:10px;margin-top:10px}
 .share-btn{flex:1;text-decoration:none;text-align:center;padding:14px 6px;border-radius:12px;color:#fff;font-weight:bold;font-size:14px}
 .share-btn img{width:30px;height:30px;display:block;margin:0 auto 6px;background:#fff;border-radius:50%;padding:2px}
+/* 👇 सदस्य सूची - COLUMN WISE TABLE - DARK LINE WALI */
+.table-wrap{overflow-x:auto;margin-top:10px;border:2px solid #222;border-radius:8px}
+.member-table{width:100%;border-collapse:collapse;min-width:520px}
+.member-table th{background:#0b6e4f;color:#fff;padding:10px 8px;font-size:13px;text-align:left;border:2px solid #222;white-space:nowrap}
+.member-table td{padding:9px 8px;font-size:13px;border:2px solid #222;vertical-align:top;word-break:break-word}
+.member-table tr:nth-child(even) td{background:#f2f7f5}
+.member-table tr:first-child td{font-weight:bold;background:#e8f5e9}
+.member-table a{color:#0b6e4f;font-weight:bold;text-decoration:none}
 .page:target{display:block}
 body:has(.page:target) #home-wrap{display:none}
 </style>
@@ -57,34 +64,27 @@ body:has(.page:target) #home-wrap{display:none}
 <a class="dabba c11" href="#meeting-page"><span>📅</span><b>मिटिंग</b><br><small>Sheet से</small></a>
 <a class="dabba c7" href="#niyamavali"><span>📜</span><b>नियमावली</b><br><small>नियम</small></a>
 <a class="dabba c8" href="#emergency-page"><span>🚨</span><b>Emergency Number</b><br><small>जरूरी नंबर</small></a>
-<!-- SHARE WALA DIBBA - AB ISME WHATSAPP + EMAIL DONO LOGO DIKHENGE -->
 <a class="dabba c6" href="#share-page"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"><b>Share</b><br><small>WhatsApp • Email</small></a>
 </div>
 </div>
 <div class="notice"><b>📢 संगठन सूचना:</b><br>अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</div>
 </div>
 
-<div id="member-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>👥 सदस्य सूची</h3><p style="font-size:12px;color:#777">ये सूची "सदस्य सूची" वाली Sheet से Live आ रही है।</p><div id="member-data"><p>लोड हो रहा है... Sheet से नाम आ रहे है...</p></div><a class="btn" href="#" onclick="loadMemberSheet();return false;">🔄 Sheet से Refresh करें</a></div>
+<div id="member-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>👥 सदस्य सूची</h3><p style="font-size:12px;color:#777">ये सूची "सदस्य सूची" वाली Sheet से Live आ रही है। 👉 दाएं-बाएं खिसका के पूरा देख सकते हो।</p><div id="member-data"><p>लोड हो रहा है... Sheet से नाम आ रहे है...</p></div><a class="btn" href="#" onclick="loadMemberSheet();return false;">🔄 Sheet से Refresh करें</a></div>
 <div id="karyakarini-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>👑 कार्यकारिणी</h3><p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</p></div>
-
-<!-- SHARE PAGE - WHATSAPP + EMAIL DONO LOGO KE SAATH -->
 <div id="share-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📤 Share करें</h3><p>App को किस पर भेजना है, चुनें -</p>
 <div class="share-row">
 <a class="share-btn" style="background:#25D366" href="https://wa.me/?text=धामनोद फल सब्जी व्यापारी संगठन App - अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं! " target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">WhatsApp<br><small style="font-weight:normal">WhatsApp पर भेजें</small></a>
 <a class="share-btn" style="background:#D44638" href="mailto:?subject=धामनोद फल सब्जी व्यापारी संगठन App&body=अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं! App यहाँ से खोलें - "><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" alt="Email">Email<br><small style="font-weight:normal">Email पर भेजें</small></a>
-</div>
-<p style="font-size:12px;color:#777;margin-top:10px">WhatsApp दबाते ही WhatsApp खुलेगा, Email दबाते ही Email खुलेगा।</p>
-</div>
-
+</div></div>
 <div id="doc-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📄 Documents</h3><p style="font-size:13px;color:#666;margin-bottom:10px">किसी भी एक पर दबाएं, वो अलग से खुलेगा -</p>
 <a class="sub-box" href="#doc-sadasya"><b>👥 1. सदस्य सूची PDF</b><br><small>सभी सदस्यों की पूरी सूची वाली PDF देखें</small></a>
 <a class="sub-box" href="#doc-meeting"><b>📸 2. मीटिंग फोटो</b><br><small>मीटिंग की सभी फोटो देखें</small></a>
 <a class="sub-box" href="#doc-raseed"><b>🧾 3. रसीद / कागज</b><br><small>रसीद, पावती और जरूरी कागज देखें</small></a>
 </div>
-<div id="doc-sadasya" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>👥 सदस्य सूची PDF</h3><p>सदस्य सूची वाली Sheet से नाम आ रहे है -</p><div id="member-data-2">लोड हो रहा है...</div></div>
+<div id="doc-sadasya" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>👥 सदस्य सूची PDF</h3><div id="member-data-2">लोड हो रहा है...</div></div>
 <div id="doc-meeting" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>📸 मीटिंग फोटो</h3><p>📸 फोटो 1 - नववर्ष मीटिंग<br>📸 फोटो 2 - साधारण सम्मेलन<br>📸 फोटो 3 - कार्यकारिणी बैठक</p></div>
 <div id="doc-raseed" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>🧾 रसीद / कागज</h3><p>🧾 रसीद - सदस्यता शुल्क<br>🧾 रसीद - अंशदान<br>🧾 कागज - संगठन रजिस्ट्रेशन</p></div>
-
 <div id="hisab-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>💰 हिसाब किताब</h3><p>Sheet से हिसाब यहाँ आएगा।<br>तारीख - विवरण - राशि</p></div>
 <div id="shikayat-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📝 शिकायत / सुझाव</h3><input placeholder="आपका नाम"><input placeholder="मोबाइल नंबर"><textarea rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="alert('शिकायत / सुझाव दर्ज हो गया!')">भेजें</button></div>
 <div id="shulk-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>💵 शुल्क / अंशदान</h3><p>संरक्षक - 2100/- एक बार<br>सदस्यता - 1100/- एक बार<br>प्रति माह - 500/- माह / 6000/- साल</p></div>
@@ -101,20 +101,50 @@ function changeDP(event){
 }
 var savedDP = localStorage.getItem('sangathan_dp');
 if(savedDP){ document.getElementById('dp-img').src = savedDP; }
-// 👇 सदस्य सूची वाली Sheet - TERA BHEJA HUA LINK JOD DIYA HAI
 var MEMBER_SHEET_ID = "1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ";
+// 👇 CSV KO SAHI SE PADHNE WALA - " " WALE NAAM BHI NAHI TUTENGE
+function parseCSV(text){
+  var rows=[]; var row=[]; var cur=''; var inQ=false;
+  for(var i=0;i<text.length;i++){
+    var c=text[i];
+    if(c=='"'){ if(inQ && text[i+1]=='"'){ cur+='"'; i++; } else { inQ=!inQ; } }
+    else if(c==',' && !inQ){ row.push(cur); cur=''; }
+    else if((c=='\n' || c=='\r') && !inQ){ if(c=='\r' && text[i+1]=='\n'){ i++; } row.push(cur); rows.push(row); row=[]; cur=''; }
+    else { cur+=c; }
+  }
+  if(cur.length>0 || row.length>0){ row.push(cur); rows.push(row); }
+  return rows;
+}
 function loadMemberSheet(){
   var url = 'https://docs.google.com/spreadsheets/d/' + MEMBER_SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=Sheet1&t=' + Date.now();
   fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    var rows = t.trim().split('\n');
-    var html = '';
+    var rows = parseCSV(t);
+    // Khali column hataye, sirf bhare hue column rakhe
+    var maxCol = 0;
+    for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
+    var html = '<div class="table-wrap"><table class="member-table">';
     for(var i=0;i<rows.length;i++){
-      var cols = rows[i].split(',');
-      var line = '';
-      for(var j=0;j<cols.length;j++){ line += cols[j].replace(/"/g,'').trim() + ' | '; }
-      if(line.trim().length > 2){ html += '<p style="border-bottom:1px solid #eee;padding:8px 0">' + line + '</p>'; }
+      var r = rows[i].slice(0,maxCol);
+      var allEmpty = true; for(var k=0;k<r.length;k++){ if(r[k].trim()!=='') allEmpty=false; }
+      if(allEmpty) continue;
+      if(i==0){
+        html += '<tr>';
+        for(var j=0;j<r.length;j++){ html += '<th>' + (r[j].trim()=='' ? '-' : r[j].trim()) + '</th>'; }
+        html += '</tr>';
+      } else {
+        html += '<tr>';
+        for(var j=0;j<r.length;j++){
+          var val = r[j].trim().replace(/^\*/,'');
+          // Mobile number pe dabate hi call lagega
+          if(j==2 && /^[0-9]{10}$/.test(val)){ val = '<a href="tel:'+val+'">'+val+' 📞</a>'; }
+          html += '<td>' + (val=='' ? '-' : val) + '</td>';
+        }
+        html += '</tr>';
+      }
     }
-    if(html){ document.getElementById('member-data').innerHTML = html; document.getElementById('member-data-2').innerHTML = html; }
+    html += '</table></div>';
+    document.getElementById('member-data').innerHTML = html;
+    document.getElementById('member-data-2').innerHTML = html;
   }).catch(function(e){});
 }
 loadMemberSheet();
