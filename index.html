@@ -37,6 +37,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .member-table td{padding:9px 8px;font-size:13px;border:2px solid #222;vertical-align:top;word-break:break-word}
 .member-table tr:nth-child(even) td{background:#f2f7f5}
 .member-table a{color:#0b6e4f;font-weight:bold;text-decoration:none}
+.birthday-box{background:#fff3cd;border:2px solid #ff9800;padding:12px;border-radius:12px;margin:0 15px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -47,6 +48,9 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 </div>
 
 <div id="home-wrap">
+<!-- BIRTHDAY - AAJ JINKA BIRTHDAY HAI WO YAHAN AAYEGA -->
+<div id="birthdayBox" class="birthday-box" style="display:none;margin-top:15px"><b>🎂 आज का जन्मदिन 🎂</b><br><span id="birthdayNames"></span><br><button class="btn" style="width:auto;padding:6px 14px;background:#ff9800" onclick="wishBirthday()">🎉 WhatsApp पर Wish करें</button></div>
+
 <div class="card">
 <h3 style="color:#0b6e4f">आज का संदेश</h3>
 <p>अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई।</p>
@@ -89,7 +93,6 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div id="emergency-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
 <div id="niyamavali" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुक्तानंद परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p><p style="text-align:center;font-weight:bold">॥ जय संगठन ॥</p></div>
 
-<!-- NAYA DIBBA - AVEDAN BHEJE -->
 <div id="avedan-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📩 आवेदन भेजें</h3><p>कोई भी सदस्य यहाँ से आवेदन / संदेश लिखकर सीधे भेज सकता है।</p>
 <input id="av-name" placeholder="आपका नाम">
 <input id="av-mobile" placeholder="मोबाइल नंबर">
@@ -98,9 +101,8 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <p style="margin-top:8px">PDF / Photo लगाएं (अगर हो तो)</p>
 <input type="file" id="av-file" accept="image/*,.pdf">
 <p id="av-file-name" style="font-size:12px;color:#0b6e4f"></p>
-<button class="btn" style="background:#25D366" onclick="sendAvedanWhatsApp()">🟢 WhatsApp पर भेजें</button>
-<button class="btn" style="background:#D44638" onclick="sendAvedanEmail()">📧 Email पर भेजें</button>
-<p style="font-size:12px;color:#777;margin-top:8px">WhatsApp दबाते ही सचिव - दीपक पाटीदार (9826812988) को मैसेज खुल जाएगा। PDF / Photo को WhatsApp में Attach करके भेजना है।</p>
+<button class="btn" style="background:#25D366" onclick="sendAvedan()">📤 Photo / PDF के साथ भेजें</button>
+<p style="font-size:12px;color:#777;margin-top:8px">दबाते ही Share खुलेगा - वहाँ WhatsApp / Email चुनो, Photo / PDF अपने आप Attach होकर चला जाएगा।</p>
 </div>
 
 <div id="suchna-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ सूचना बदलें</h3><p>नीचे नई सूचना लिखें और Save दबाएं -</p><textarea id="suchnaInput" rows="5"></textarea><button class="btn" onclick="saveSuchna()">Save करें</button></div>
@@ -128,6 +130,7 @@ function changeDP(event){
 var savedDP=localStorage.getItem('sangathan_dp');
 if(savedDP){ document.getElementById('dp-img').src=savedDP; }
 var MEMBER_SHEET_ID="1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ";
+var todayBirthdayNames=[];
 function parseCSV(text){
   var rows=[]; var row=[]; var cur=''; var inQ=false;
   for(var i=0;i<text.length;i++){
@@ -146,6 +149,26 @@ function loadMemberSheet(){
     var rows=parseCSV(t);
     var maxCol=0;
     for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
+    // BIRTHDAY - Header me Janm / Birth / DOB wala column dhoondho
+    var header=rows[0]||[];
+    var dobCol=-1; var nameCol=0;
+    for(var h=0;h<header.length;h++){ var hh=header[h].toLowerCase(); if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0 || hh.indexOf('तारीख')>=0){ dobCol=h; } if(hh.indexOf('नाम')>=0 || hh.indexOf('name')>=0){ nameCol=h; } }
+    var today=new Date(); var td=today.getDate(); var tm=today.getMonth()+1;
+    todayBirthdayNames=[];
+    for(var i=1;i<rows.length;i++){
+      if(dobCol>=0 && rows[i][dobCol]){
+        var d=rows[i][dobCol].trim();
+        var parts=d.split(/[\/\-\.]/);
+        if(parts.length>=2){
+          var dd=parseInt(parts[0]); var mm=parseInt(parts[1]);
+          if(dd==td && mm==tm){ var nm=rows[i][nameCol] ? rows[i][nameCol].trim() : 'सदस्य'; todayBirthdayNames.push(nm); }
+        }
+      }
+    }
+    if(todayBirthdayNames.length>0){
+      document.getElementById('birthdayBox').style.display='block';
+      document.getElementById('birthdayNames').innerText=todayBirthdayNames.join(', ')+' को धामनोद फल सब्जी व्यापारी संगठन की ओर से जन्मदिन की हार्दिक शुभकामनाएं! 🎉';
+    }
     var html='<div class="table-wrap"><table class="member-table">';
     for(var i=0;i<rows.length;i++){
       var r=rows[i].slice(0,maxCol);
@@ -160,6 +183,11 @@ function loadMemberSheet(){
   }).catch(function(e){});
 }
 loadMemberSheet();
+function wishBirthday(){
+  if(todayBirthdayNames.length==0) return;
+  var txt='🎂 जन्मदिन की हार्दिक शुभकामनाएं! 🎂\n'+todayBirthdayNames.join(', ')+' को धामनोद फल सब्जी व्यापारी संगठन की ओर से जन्मदिन की बहुत-बहुत बधाई! 🎉';
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
 var savedSuchna=localStorage.getItem('sangathan_suchna');
 if(savedSuchna){ document.getElementById('suchnaText').innerText=savedSuchna; }
 function saveSuchna(){
@@ -175,23 +203,28 @@ document.getElementById('av-file').onchange=function(){
   var f=this.files[0];
   if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; }
 };
-function getAvedanText(){
+// AVEDAN - FILE SIDHA ATTACH HOKAR JAYEGI
+async function sendAvedan(){
   var n=document.getElementById('av-name').value;
   var m=document.getElementById('av-mobile').value;
-  var t=document.getElementById('av-type').value;
+  var tt=document.getElementById('av-type').value;
   var msg=document.getElementById('av-msg').value;
-  if(!n || !msg){ alert('कृपया नाम और आवेदन / संदेश लिखें'); return ''; }
-  var f=document.getElementById('av-file').files[0];
-  var fileTxt=f ? '\nफाइल लगाई है: '+f.name+' (WhatsApp में Attach करके भेजें)' : '\nफाइल: नहीं लगाई';
-  return 'धामनोद फल सब्जी व्यापारी संगठन - नया '+t+'\nनाम: '+n+'\nमोबाइल: '+m+'\n'+t+': '+msg+fileTxt;
-}
-function sendAvedanWhatsApp(){
-  var txt=getAvedanText(); if(!txt) return;
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt),'_blank');
-}
-function sendAvedanEmail(){
-  var txt=getAvedanText(); if(!txt) return;
-  window.location.href='mailto:?subject='+encodeURIComponent('नया आवेदन - धामनोद फल सब्जी व्यापारी संगठन')+'&body='+encodeURIComponent(txt);
+  if(!n || !msg){ alert('कृपया नाम और आवेदन / संदेश लिखें'); return; }
+  var txt='धामनोद फल सब्जी व्यापारी संगठन - नया '+tt+'\nनाम: '+n+'\nमोबाइल: '+m+'\n'+tt+': '+msg;
+  var file=document.getElementById('av-file').files[0];
+  try{
+    if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({title:'नया '+tt, text:txt, files:[file]});
+      alert('भेज दिया गया!');
+      return;
+    }
+    if(file && navigator.share){
+      await navigator.share({title:'नया '+tt, text:txt});
+      alert('लिखा हुआ भेज दिया है। Photo / PDF को Share में Attach करके भेजें।');
+      return;
+    }
+  }catch(e){}
+  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt+'\n(Photo / PDF को WhatsApp में Attach करके भेजें)'),'_blank');
 }
 </script>
 </body>
