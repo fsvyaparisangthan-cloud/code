@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{min-height:100vh;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b6e4f;}
+  body{min-height:100vh;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b6e4f;padding-bottom:20px;}
   #header{background:linear-gradient(rgba(11,110,79,0.85),rgba(11,110,79,0.85)),url('https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80');background-size:cover;background-position:center;color:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;}
   #dp-box{position:relative;width:55px;height:55px;flex-shrink:0;}
   #dp-img{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid white;background:white;display:block;}
@@ -32,11 +32,15 @@
   .c6{background:linear-gradient(135deg,#25D366,#128C7E)}
   .c7{background:linear-gradient(135deg,#2c3e50,#34495e)}
   .c8{background:linear-gradient(135deg,#d32f2f,#ff5252)}
+  /* SUCHNA WALA DIBBA - WAPAS JOD DIYA */
+  .notice{background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px;margin:0 15px;line-height:1.6;}
+  .notice b{color:#856404}
+  .refresh{width:auto !important;padding:6px 14px !important;font-size:13px !important;background:#0b6e4f !important;margin-top:8px !important}
   #niyamavali{display:none;background:white;margin:15px;padding:16px;border-radius:14px;}
   #niyamavali h2{color:#0b6e4f;text-align:center;margin-bottom:12px;font-size:18px;}
   #niyamavali h4{color:#0b6e4f;margin-top:14px;margin-bottom:4px;}
   #niyamavali p{font-size:14px;line-height:1.6;margin-bottom:6px;}
-  .close-btn{background:#d32f2f;color:white;border:none;padding:8px 14px;border-radius:8px;margin-bottom:10px;}
+  .close-btn{background:#d32f2f;color:white;border:none;padding:8px 14px;border-radius:8px;margin-bottom:10px;width:100%;}
   .page{display:none;background:white;margin:15px;padding:16px;border-radius:14px;}
   .page h3{color:#0b6e4f;margin-bottom:10px}
   .page p,.page li{font-size:14px;line-height:1.7}
@@ -63,11 +67,13 @@
   </div>
 </div>
 
+<!-- HOME WALA HISSA - ISKO EK DIV ME BAND KIYA HAI TAAKI DIBBE SAHI SE KHULE -->
+<div id="home-wrap">
 <div class="card" id="home-card">
   <h3>आज का संदेश</h3>
   <p id="message-text">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई। नया साल आपके व्यापार में खूब बरकत, खुशहाली और सफलता लेकर आए।</p>
   <div class="grid">
-    <div class="dabba c1" onclick="alert('सदस्य सूची वाला पेज यहाँ जुड़ेगा')"><span>👥</span><b>सदस्य सूची</b><small>सभी सदस्य</small></div>
+    <div class="dabba c1" onclick="openPage('member-page')"><span>👥</span><b>सदस्य सूची</b><small>सभी सदस्य</small></div>
     <div class="dabba c2" onclick="openPage('karyakarini-page')"><span>👑</span><b>कार्यकारिणी</b><small>टीम देखें</small></div>
     <div class="dabba c3" onclick="openPage('doc-page')"><span>📄</span><b>डॉक्यूमेंट</b><small>कागज देखें</small></div>
     <div class="dabba c4" onclick="openPage('hisab-page')"><span>💰</span><b>हिसाब-किताब</b><small>जमा-खर्च</small></div>
@@ -76,6 +82,16 @@
     <div class="dabba c7" onclick="showNiyamavali()"><span>📜</span><b>नियमावली</b><small>संगठन के नियम</small></div>
     <div class="dabba c8" onclick="openPage('emergency-page')"><span>🚨</span><b>Emergency Number</b><small>जरूरी नंबर</small></div>
   </div>
+</div>
+
+<!-- SUCHNA WALA DIBBA - WAPAS AA GAYA HAI -->
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</span><br><button class="btn refresh" onclick="loadSuchna()">🔄 Refresh करें</button><br><small style="color:#888">सूचना Google Sheet से आ रही है - सबको एक साथ दिखेगी</small></div>
+</div>
+
+<div id="member-page" class="page">
+  <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
+  <h3>👥 सदस्य सूची</h3>
+  <p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल<br>सदस्य - संतोष वर्मा<br>सदस्य - गोपाल बैरागी<br>सदस्य - हेमंत पाटीदार<br>सदस्य - चाँद मंसूरी<br>सदस्य - पवन पाटीदार<br>सदस्य - संतोष पटेल</p>
 </div>
 
 <div id="karyakarini-page" class="page">
@@ -104,26 +120,89 @@
   <input placeholder="आपका नाम"><input placeholder="मोबाइल नंबर"><textarea rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="alert('शिकायत / सुझाव दर्ज हो गया!')">भेजें</button>
 </div>
 
-<!-- EMERGENCY NUMBER - TERE WALE NUMBER DAAL DIYE HAI -->
 <div id="emergency-page" class="page">
   <button class="close-btn" onclick="goHome()">← वापस जाएं</button>
   <h3>🚨 Emergency Number</h3>
-
   <p style="font-weight:bold;color:#d32f2f;margin:8px 0 6px;">🚑 सरकारी आपातकालीन नंबर</p>
   <div class="em-row"><div><b>एम्बुलेंस</b><br><small>108</small></div><a class="call-btn red" href="tel:108">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>पुलिस</b><br><small>100</small></div><a class="call-btn red" href="tel:100">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>फायर ब्रिगेड</b><br><small>101</small></div><a class="call-btn red" href="tel:101">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>महिला हेल्पलाइन</b><br><small>1091</small></div><a class="call-btn red" href="tel:1091">📞 कॉल करें</a></div>
-
   <p style="font-weight:bold;color:#0b6e4f;margin:14px 0 6px;">👑 संगठन पदाधिकारी</p>
   <div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार</b><br><small>9926367686</small></div><a class="call-btn" href="tel:9926367686">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा</b><br><small>9009310500</small></div><a class="call-btn" href="tel:9009310500">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>सचिव - दीपक पाटीदार</b><br><small>9826812988</small></div><a class="call-btn" href="tel:9826812988">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली</b><br><small>9893327778</small></div><a class="call-btn" href="tel:9893327778">📞 कॉल करें</a></div>
   <div class="em-row"><div><b>उपसचिव - नितिन पटेल</b><br><small>7241142222</small></div><a class="call-btn" href="tel:7241142222">📞 कॉल करें</a></div>
-
   <p style="font-size:12px;color:#777;margin-top:10px;">नंबर पर दबाते ही कॉल लग जाएगा।</p>
 </div>
 
 <div id="niyamavali">
-  
+  <button class="close-btn" onclick="hideNiyamavali()">← वापस जाएं</button>
+  <h2>फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h2>
+  <h4>1. संगठन का नाम</h4><p>इस संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।</p>
+  <h4>2. मुख्य कार्यालय</h4><p>मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुक्तानंद परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।</p>
+  <h4>3. कार्यक्षेत्र</h4><p>मुख्य कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।</p>
+  <h4>4. संगठन का स्वरूप</h4><p>यह संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।</p>
+  <h4>5. सदस्यता शुल्क</h4><p>संरक्षक सदस्य - 2100/- एक बार, सदस्यता शुल्क 1100- /- एक बार, प्रति माह सदस्य - 500/- माह / 6000/- साल।</p>
+  <h4>6. प्रबंध समिति</h4><p>समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव और अन्य सदस्य होंगे। कार्यकाल 3 साल का होगा।</p>
+  <h4>7. बैठक</h4><p>साधारण सम्मेलन साल में 1 बार, प्रबंध समिति की बैठक हर माह 1 बार होगी।</p>
+  <h4>8. बैंक खाता</h4><p>खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।</p>
+  <h4>9. आपसी विवाद</h4><p>व्यापारियों के बीच मतभेद या कोई विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।</p>
+  <h4>10. उद्देश्य</h4><p>व्यापारियों को एकजुट करना, उनके हितों की रक्षा करना, मंडी में सुविधाओं के लिए प्रयास करना और विपत्ति में मदद करना।</p>
+  <p style="text-align:center;margin-top:15px;font-weight:bold;">॥ जय संगठन ॥</p>
+</div>
+
+<script>
+  // Config - agar na mile to bhi New Year wala sandesh rahega
+  fetch('config.json').then(r=>r.json()).then(data=>{
+    if(data.heading_message){ document.getElementById('message-text').innerText = data.heading_message; }
+    if(data.app_name){ document.getElementById('app-name').innerText = data.app_name; }
+  }).catch(e=>{});
+
+  let savedDP = localStorage.getItem('sangathan_dp');
+  if(savedDP){ document.getElementById('dp-img').src = savedDP; }
+  function changeDP(event){
+    let file = event.target.files[0]; if(!file) return;
+    let reader = new FileReader();
+    reader.onload = function(e){ document.getElementById('dp-img').src = e.target.result; localStorage.setItem('sangathan_dp', e.target.result); alert("DP बदल गई!"); };
+    reader.readAsDataURL(file);
+  }
+
+  // AB DIBBE KHULNE WALA KAAM SAHI KIYA HAI
+  function openPage(id){
+    document.getElementById('home-wrap').style.display='none';
+    document.getElementById('niyamavali').style.display='none';
+    var all = document.querySelectorAll('.page');
+    for(var i=0;i<all.length;i++){ all[i].style.display='none'; }
+    document.getElementById(id).style.display='block';
+    window.scrollTo(0,0);
+  }
+  function showNiyamavali(){
+    document.getElementById('home-wrap').style.display='none';
+    var all = document.querySelectorAll('.page');
+    for(var i=0;i<all.length;i++){ all[i].style.display='none'; }
+    document.getElementById('niyamavali').style.display='block';
+    window.scrollTo(0,0);
+  }
+  function hideNiyamavali(){ goHome(); }
+  function goHome(){
+    var all = document.querySelectorAll('.page');
+    for(var i=0;i<all.length;i++){ all[i].style.display='none'; }
+    document.getElementById('niyamavali').style.display='none';
+    document.getElementById('home-wrap').style.display='block';
+    window.scrollTo(0,0);
+  }
+  function shareApp(){ let text = "धामनोद फल सब्जी व्यापारी संगठन App - अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं! " + window.location.href; window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }
+
+  async function loadSuchna(){
+    try{
+      let url = "https://docs.google.com/spreadsheets/d/1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY/gviz/tq?tqx=out:csv&sheet=Sheet1&t="+Date.now();
+      let res = await fetch(url); let text = await res.text();
+      let clean = text.trim().replace(/^"/,'').replace(/"$/,'').replace(/""/g,'"').split('\n')[0];
+      if(clean && clean.length>1){ document.getElementById('suchnaText').innerText = clean; }
+    }catch(e){}
+  }
+</script>
+</body>
+</html>
