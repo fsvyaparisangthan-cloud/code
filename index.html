@@ -16,19 +16,19 @@ body{background:#0b6e4f;padding-bottom:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .dabba{display:block;text-decoration:none;border-radius:14px;padding:16px 8px;text-align:center;color:#fff}
 .dabba span{font-size:28px;display:block}.dabba b{display:block;margin-top:6px;font-size:14px}.dabba small{font-size:11px}
-.c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c10{background:#ff6f00}.c11{background:#5c6bc0}.c12{background:#00897b}
+.c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c11{background:#5c6bc0}
 .notice{background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px;margin:0 15px;line-height:1.6}
 .page{display:none;background:#fff;margin:15px;padding:16px;border-radius:14px}
 .page h3{color:#0b6e4f;margin-bottom:10px}.page p{font-size:14px;line-height:1.7}
 .close-btn{display:block;background:#d32f2f;color:#fff;text-decoration:none;text-align:center;padding:10px;border-radius:8px;width:100%;margin-bottom:10px}
 .btn{background:#0b6e4f;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;margin-top:10px;text-decoration:none;text-align:center;display:block}
+.sub-box{display:block;text-decoration:none;background:#f2f7f5;border:1px solid #ddd;padding:14px;border-radius:12px;margin-bottom:10px;color:#222}
+.sub-box b{color:#0b6e4f;font-size:15px}.sub-box small{color:#666;font-size:12px}
 input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
 .em-row{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:10px;border-radius:10px;margin-bottom:8px}
 .call-btn{background:#0b6e4f;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:13px}
-/* 👇 YAHI JAADU HAI - BINA JS KE DIBBA KHULEGA */
 .page:target{display:block}
 body:has(.page:target) #home-wrap{display:none}
-body:has(.page:target){background:#0b6e4f}
 </style>
 </head>
 <body>
@@ -43,32 +43,41 @@ body:has(.page:target){background:#0b6e4f}
 <h3 style="color:#0b6e4f">आज का संदेश</h3>
 <p>अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई।</p>
 <div class="grid">
+<!-- SUCHNA AUR CONTACT WALA DIBBA HATA DIYA HAI -->
 <a class="dabba c1" href="#member-page"><span>👥</span><b>सदस्य सूची</b><br><small>Sheet से</small></a>
 <a class="dabba c2" href="#karyakarini-page"><span>👑</span><b>कार्यकारिणी</b><br><small>Sheet से</small></a>
-<a class="dabba c3" href="#doc-page"><span>📄</span><b>Documents</b><br><small>Sheet से</small></a>
+<a class="dabba c3" href="#doc-page"><span>📄</span><b>Documents</b><br><small>अंदर 3 option</small></a>
 <a class="dabba c4" href="#hisab-page"><span>💰</span><b>हिसाब किताब</b><br><small>Sheet से</small></a>
 <a class="dabba c5" href="#shikayat-page"><span>📝</span><b>शिकायत / सुझाव</b><br><small>Sheet से</small></a>
 <a class="dabba c9" href="#shulk-page"><span>💵</span><b>शुल्क / अंशदान</b><br><small>Sheet से</small></a>
-<a class="dabba c10" href="#contact-page"><span>📞</span><b>Contact</b><br><small>Sheet से</small></a>
 <a class="dabba c11" href="#meeting-page"><span>📅</span><b>मिटिंग</b><br><small>Sheet से</small></a>
 <a class="dabba c7" href="#niyamavali"><span>📜</span><b>नियमावली</b><br><small>नियम</small></a>
 <a class="dabba c8" href="#emergency-page"><span>🚨</span><b>Emergency Number</b><br><small>जरूरी नंबर</small></a>
 <a class="dabba c6" href="https://wa.me/?text=धामनोद फल सब्जी व्यापारी संगठन App - अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं!" target="_blank"><span>🟢</span><b>Share</b><br><small>WhatsApp</small></a>
-<a class="dabba c12" href="#suchna-page"><span>📢</span><b>सूचना</b><br><small>सभी सूचना</small></a>
 </div>
 </div>
 <div class="notice"><b>📢 संगठन सूचना:</b><br>अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</div>
 </div>
 
-<div id="member-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>👥 सदस्य सूची</h3><p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</p></div>
+<!-- 👇 सदस्य सूची - AB ISME KARYAKARINI NAHI, SIRF SADASYA HAI -->
+<div id="member-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>👥 सदस्य सूची</h3><p style="font-size:12px;color:#777">ये सूची "सदस्य सूची" वाली Sheet से आती है, कार्यकारिणी वाली Sheet से नहीं।</p><div id="member-data"><p>1. संतोष वर्मा<br>2. गोपाल बैरागी<br>3. हेमंत पाटीदार<br>4. चाँद मंसूरी<br>5. पवन पाटीदार<br>6. संतोष पटेल<br>7. राकेश पाटीदार<br>8. विकास वर्मा<br>9. अजय माली<br>10. सुनील पटेल</p></div><a class="btn" href="#" onclick="loadMemberSheet();return false;">🔄 Sheet से Refresh करें</a></div>
+
 <div id="karyakarini-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>👑 कार्यकारिणी</h3><p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</p></div>
-<div id="doc-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📄 Documents</h3><p>1. सदस्य सूची PDF<br>2. मीटिंग फोटो<br>3. रसीद / कागज</p></div>
+
+<!-- 👇 DOCUMENTS - ANDAR KE 3 OPTION AB ALAG-ALAG KHULENGE -->
+<div id="doc-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📄 Documents</h3><p style="font-size:13px;color:#666;margin-bottom:10px">किसी भी एक पर दबाएं, वो अलग से खुलेगा -</p>
+<a class="sub-box" href="#doc-sadasya"><b>👥 1. सदस्य सूची PDF</b><br><small>सभी सदस्यों की पूरी सूची वाली PDF देखें</small></a>
+<a class="sub-box" href="#doc-meeting"><b>📸 2. मीटिंग फोटो</b><br><small>मीटिंग की सभी फोटो देखें</small></a>
+<a class="sub-box" href="#doc-raseed"><b>🧾 3. रसीद / कागज</b><br><small>रसीद, पावती और जरूरी कागज देखें</small></a>
+</div>
+<div id="doc-sadasya" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>👥 सदस्य सूची PDF</h3><p>यहाँ सदस्य सूची वाली PDF / Sheet दिखेगी।<br><br>👉 PDF का लिंक यहाँ डालना है।<br>फिलहाल सदस्य सूची नीचे है -</p><p>1. संतोष वर्मा<br>2. गोपाल बैरागी<br>3. हेमंत पाटीदार<br>4. चाँद मंसूरी<br>5. पवन पाटीदार</p><a class="btn" href="#">📄 PDF खोलें</a></div>
+<div id="doc-meeting" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>📸 मीटिंग फोटो</h3><p>मीटिंग की फोटो यहाँ दिखेगी।<br><br>📸 फोटो 1 - नववर्ष मीटिंग<br>📸 फोटो 2 - साधारण सम्मेलन<br>📸 फोटो 3 - कार्यकारिणी बैठक</p><p style="font-size:12px;color:#777">Google Drive / Sheet से फोटो का लिंक यहाँ जुड़ेगा।</p></div>
+<div id="doc-raseed" class="page"><a class="close-btn" href="#doc-page">← Documents में वापस जाएं</a><h3>🧾 रसीद / कागज</h3><p>रसीद और जरूरी कागज यहाँ दिखेंगे।<br><br>🧾 रसीद - सदस्यता शुल्क<br>🧾 रसीद - अंशदान<br>🧾 कागज - संगठन रजिस्ट्रेशन</p></div>
+
 <div id="hisab-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>💰 हिसाब किताब</h3><p>Sheet से हिसाब यहाँ आएगा।<br>तारीख - विवरण - राशि</p></div>
 <div id="shikayat-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📝 शिकायत / सुझाव</h3><input placeholder="आपका नाम"><input placeholder="मोबाइल नंबर"><textarea rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="alert('शिकायत / सुझाव दर्ज हो गया!')">भेजें</button></div>
 <div id="shulk-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>💵 शुल्क / अंशदान</h3><p>संरक्षक - 2100/- एक बार<br>सदस्यता - 1100/- एक बार<br>प्रति माह - 500/- माह / 6000/- साल</p></div>
-<div id="contact-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📞 Contact</h3><p>अध्यक्ष - सुजीत पाटीदार - 9926367686<br>उपाध्यक्ष - रोहित वर्मा - 9009310500<br>सचिव - दीपक पाटीदार - 9826812988<br>कोषाध्यक्ष - प्रतीक माली - 9893327778<br>उपसचिव - नितिन पटेल - 7241142222</p></div>
 <div id="meeting-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📅 मिटिंग</h3><p>अगली मिटिंग की जानकारी Sheet से आएगी।<br>साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।</p></div>
-<div id="suchna-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>📢 सूचना</h3><p>अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</p></div>
 <div id="emergency-page" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
 <div id="niyamavali" class="page"><a class="close-btn" href="#">← वापस जाएं</a><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुक्तानंद परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p><p style="text-align:center;font-weight:bold">॥ जय संगठन ॥</p></div>
 
@@ -81,6 +90,18 @@ function changeDP(event){
 }
 var savedDP = localStorage.getItem('sangathan_dp');
 if(savedDP){ document.getElementById('dp-img').src = savedDP; }
+// 👇 सदस्य सूची वाली Sheet की ID यहाँ डालनी है - अभी खाली है, इसलिए नीचे वाले नाम दिख रहे है
+var MEMBER_SHEET_ID = "";
+function loadMemberSheet(){
+  if(!MEMBER_SHEET_ID){ alert('सदस्य सूची वाली Sheet का लिंक अभी जुड़ा नहीं है। वो लिंक भेज दो, मैं जोड़ दूंगा।'); return; }
+  var url = 'https://docs.google.com/spreadsheets/d/' + MEMBER_SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=Sheet1&t=' + Date.now();
+  fetch(url).then(function(r){ return r.text(); }).then(function(t){
+    var rows = t.trim().split('\n');
+    var html = '';
+    for(var i=0;i<rows.length;i++){ html += '<p>' + rows[i].replace(/"/g,'') + '</p>'; }
+    document.getElementById('member-data').innerHTML = html;
+  });
+}
 </script>
 </body>
 </html>
