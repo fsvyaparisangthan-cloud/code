@@ -1,106 +1,132 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>धामनोद फल सब्जी व्यापारी संगठन</title>
-<link rel="icon" href="logo.png.jpg">
-<link rel="apple-touch-icon" href="logo.png.jpg">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b6e4f">
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f1;padding-bottom:80px}
-.top{background:linear-gradient(135deg,#0b6e4f,#f39c12);color:#fff;padding:15px;text-align:center;border-radius:0 0 20px 20px}
-.top img{width:130px;height:130px;border-radius:50%;border:4px solid #fff;background:#fff;object-fit:cover}
-.top h1{margin:8px 0 2px;font-size:22px}.top p{margin:2px;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:#fff;border-radius:15px;padding:18px 10px;text-align:center;box-shadow:0 2px 8px #ccc;cursor:pointer}
-.card span{font-size:30px}.card b{display:block;margin-top:8px;font-size:15px}.card small{color:#777}
-.notice{margin:0 15px;background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px}
-.page{display:none;padding:15px}.page.active{display:block}
-.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px 5px;text-align:left;font-size:13px}
-input,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
-button{width:100%;padding:12px;background:#0b6e4f;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px}
-.back{background:#555}.lock{text-align:center;padding:20px}.lock input{text-align:center;font-size:20px;letter-spacing:5px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #ccc}
-.bottom div{flex:1;text-align:center;padding:12px 0;font-size:13px;cursor:pointer}
-#installBtn{display:none;background:#f39c12;margin:10px 15px;width:auto;padding:10px 20px}
-.openBadge{background:#0b6e4f;color:#fff;padding:4px 10px;border-radius:10px;font-size:12px}
-.upBtn{background:#f39c12}
-</style></head><body>
-<div id="home">
-<div class="top"><img src="logo.png" alt="Logo"><h1>धामनोद फल सब्जी व्यापारी संगठन</h1><p>कृषि उपज मंडी समिति, धामनोद</p><p>जिला धार (म.प्र.)</p></div>
-<button id="installBtn" onclick="installApp()">📲 App Install करें</button>
-<div class="grid">
-<div class="card" onclick="openPage('member')"><span>👥</span><b>सदस्य सूची</b><small>खुला है</small></div>
-<div class="card" onclick="openPage('karyakarini')"><span>👑</span><b>कार्यकारिणी</b><small>खुला है - No Lock</small></div>
-<div class="card" onclick="openPage('chanda')"><span>💰</span><b>शुल्क / अंशदान</b><small id="chandaStatus">Sheet se OPEN/CLOSE</small></div>
-<div class="card" onclick="openPage('hisab')"><span>📒</span><b>हिसाब-किताब</b><small id="hisabStatus">Sheet se OPEN/CLOSE</small></div>
-<div class="card" onclick="openPage('doc')"><span>📄</span><b>डॉक्यूमेंट</b><small id="docStatus">Sheet se OPEN/CLOSE</small></div>
-<div class="card" onclick="openPage('meeting')"><span>📅</span><b>मीटिंग</b><small>Record</small></div>
-<div class="card" onclick="openPage('shikayat')"><span>📝</span><b>शिकायत-सुझाव</b><small>WhatsApp + Mail pe jayegi</small></div>
-<div class="card" onclick="openPage('contact')"><span>📞</span><b>Contact</b><small>खुला है</small></div>
-<div class="card" onclick="openPage('bhejo')"><span>🔒 📤</span><b>सबको भेजो</b><small>Lock है</small></div>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{min-height:100vh;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b6e4f;}
+  #header{background:#0b6e4f;color:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;}
+  #dp-box{position:relative;width:55px;height:55px;flex-shrink:0;}
+  #dp-img{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid white;background:white;}
+  #dp-btn{position:absolute;bottom:-2px;right:-2px;background:white;color:#0b6e4f;border:none;border-radius:50%;width:22px;height:22px;font-weight:bold;cursor:pointer;}
+  #heading-text{font-size:16px;font-weight:bold;line-height:1.4;}
+  #app-name{font-size:13px;opacity:0.9;}
+  .card{background:rgba(255,255,255,0.92);margin:15px;padding:16px;border-radius:14px;}
+  .card h3{margin-bottom:8px;color:#0b6e4f}
+  .btn{background:#0b6e4f;color:white;border:none;padding:10px 15px;border-radius:8px;width:100%;margin-top:10px;font-size:15px;}
+  #dp-input{display:none}
+  /* नियमावली वाला नया COLUMN */
+  #niyamavali{display:none;background:white;margin:15px;padding:16px;border-radius:14px;}
+  #niyamavali h2{color:#0b6e4f;text-align:center;margin-bottom:12px;font-size:18px;}
+  #niyamavali h4{color:#0b6e4f;margin-top:14px;margin-bottom:4px;}
+  #niyamavali p{font-size:14px;line-height:1.6;margin-bottom:6px;}
+  .close-btn{background:#d32f2f;color:white;border:none;padding:8px 14px;border-radius:8px;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER - PURANA WALA HI HAI -->
+<div id="header">
+  <div id="dp-box">
+    <img id="dp-img" src="logo.png" alt="DP">
+    <button id="dp-btn" onclick="document.getElementById('dp-input').click()">+</button>
+    <input type="file" id="dp-input" accept="image/*" onchange="changeDP(event)">
+  </div>
+  <div>
+    <div id="app-name">धामनोद फल सब्जी व्यापारी संगठन</div>
+    <div id="heading-text">नमस्कार व्यापारी भाईयों</div>
+  </div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रही है...</span><br><button onclick="loadAll()" style="width:auto;padding:6px 12px;font-size:13px">🔄 Refresh</button></div>
+
+<!-- HOME WALA CARD -->
+<div class="card" id="home-card">
+  <h3>आज का संदेश</h3>
+  <p id="message-text">App खोलने के लिए धन्यवाद।</p>
+  <button class="btn" onclick="showNiyamavali()">नियमावली देखें</button>
+  <button class="btn" onclick="alert('सदस्य सूची वाला पेज यहाँ जुड़ेगा')">सदस्य सूची</button>
 </div>
-<div id="member" class="page"><div class="box"><h3>👥 सदस्य सूची </h3><div id="memberList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="karyakarini" class="page"><div class="box"><h3>👑 कार्यकारिणी </h3><div id="karyaList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="chanda" class="page"><div class="box lock"><h3>💰 शुल्क / अंशदान <span id="chandaBadge"></span></h3><div id="chandaLockBox"><input id="pass-chanda" type="password" placeholder="****"><button onclick="checkPass('chanda','pass-chanda')">Unlock</button></div><div id="chanda-data" style="display:none;text-align:left"><div id="chandaList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="hisab" class="page"><div class="box lock"><h3>📒 हिसाब-किताब <span id="hisabBadge"></span></h3><div id="hisabLockBox"><input id="pass-hisab" type="password" placeholder="****"><button onclick="checkPass('hisab','pass-hisab')">Unlock</button></div><div id="hisab-data" style="display:none;text-align:left"><div id="hisabList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="doc" class="page"><div class="box lock"><h3>📄 डॉक्यूमेंट <span id="docBadge"></span></h3><div id="docLockBox"><input id="pass-doc" type="password" placeholder="****"><button onclick="checkPass('doc','pass-doc')">Unlock</button></div><div id="doc-data" style="display:none;text-align:left"><button class="upBtn" onclick="uploadDoc()">📤 PDF / Document Upload Karo</button><p style="font-size:13px;color:#555">1. Button dabao > Drive khulega > PDF select karo > Upload karo<br>2. Us File ka Link Copy karke neeche Sheet me daal do, sabko dikhne lagega.</p><label>Document ka Naam</label><input id="docName" placeholder="Ex: नियम पुस्तिका"><label>Document ka Drive Link (Upload ke baad yaha Paste karo)</label><input id="docLink" placeholder="https://drive.google.com/..."><button onclick="saveDocLink()">✅ List me Jodo</button><hr><div id="docList"></div></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="meeting" class="page"><div class="box"><h3>📅 मीटिंग Record</h3><div id="meetingList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="shikayat" class="page"><div class="box"><h3>📝 शिकायत-सुझाव - WhatsApp + Mail</h3><label>नाम</label><input id="shName" placeholder="नाम"><label>मोबाइल</label><input id="shMob" placeholder="मोबाइल"><label>शिकायत</label><textarea id="shText" rows="3" placeholder="समस्या लिखें"></textarea><button onclick="sendShikayat()">WhatsApp + Mail पर भेजें</button><hr><h4>पिछली शिकायतें</h4><div id="shikayatList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="contact" class="page"><div class="box"><h3>📞 Emergency Contact - खुला है</h3><div id="contactList">लोड...</div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div id="bhejo" class="page"><div class="box lock"><h3>🔒 सबको भेजो</h3><input id="pass-bhejo" type="password" placeholder="****"><button onclick="checkPass('bhejo','pass-bhejo')">Unlock</button><div id="bhejo-data" style="display:none"><label>संदेश</label><textarea id="bhejoText" rows="4"></textarea><button onclick="sendBroadcast()">WhatsApp पर सबको भेजें</button></div><button class="back" onclick="goHome()">⬅ वापस</button></div></div>
-<div class="bottom"><div onclick="goHome()">🏠 Home</div><div onclick="openPage('member')">👥 सदस्य</div><div onclick="openPage('shikayat')">📝 शिकायत</div><div onclick="openPage('contact')">📞 Contact</div></div>
+
+<!-- 👇 YAHI NAYA WALA नियमावली COLUMN HAI -->
+<div id="niyamavali">
+  <button class="close-btn" onclick="hideNiyamavali()">← वापस जाएं</button>
+  <h2>फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h2>
+
+  <h4>1. संगठन का नाम</h4>
+  <p>इस संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।</p>
+
+  <h4>2. मुख्य कार्यालय</h4>
+  <p>मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुसलमान परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।</p>
+
+  <h4>3. कार्यक्षेत्र</h4>
+  <p>मुख्य कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण रहेगा।</p>
+
+  <h4>4. संगठन का स्वरूप</h4>
+  <p>यह संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।</p>
+
+  <h4>5. सदस्यता शुल्क</h4>
+  <p>संरक्षक सदस्य - 1000/- एक बार, आजीवन सदस्य - 500/- एक बार, साधारण सदस्य - 10/- माह / 120/- साल।</p>
+
+  <h4>6. प्रबंध समिति</h4>
+  <p>समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव और अन्य सदस्य होंगे। कार्यकाल 3 साल का होगा।</p>
+
+  <h4>7. बैठक</h4>
+  <p>साधारण सम्मेलन साल में 1 बार, प्रबंध समिति की बैठक हर माह 1 बार होगी।</p>
+
+  <h4>8. बैंक खाता</h4>
+  <p>खाता अध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।</p>
+
+  <h4>9. आपसी विवाद</h4>
+  <p>व्यापारियों के बीच विवाद कोर्ट जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।</p>
+
+  <h4>10. उद्देश्य</h4>
+  <p>व्यापारियों को एकजुट करना, उनके हितों की रक्षा करना, मंडी में सुविधाओं के लिए प्रयास करना और विपत्ति में मदद करना।</p>
+
+  <p style="text-align:center;margin-top:15px;font-weight:bold;">॥ जय संगठन ॥</p>
+</div>
+
 <script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('Chrome me 3 dot > Add to Home screen dabao')}}
-const SHEETS={
-suchna:"1ypSfxys99UvQXpqY4HriKTq_vc37ODHq-looZLiyNuY",
-sadasya:"1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ",
-karyakarini:"1IMRtUNt0KP8EX3lo3yEcw7NP_4Ebj1XqcDP4miZih1Y",
-hisab:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
-document:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
-chanda:"1olMvBq190CpkVXIARCg7NvsStvNUiBSsrCpAYecmN3I",
-meeting:"1JYp6XK6f5jQqre650JkBX0-dzuwVovZhdqr2cBzviAk",
-shikayat:"1xThTOw4rRcMuADUlWwI4vTfKoGDDl3AEJX9MUc3bjiE",
-contact:"1LYI3R00J5gFTvkPn4drV4tKgRCBCVeOrbk_zTXBSaZU"
-};
-let openMap={};
-function goHome(){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function openPage(id){if(id=='anshdan'){id='chanda'}var el=document.getElementById(id);if(!el){return}document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});el.classList.add('active');window.scrollTo(0,0);if(openMap[id]){var d=document.getElementById(id+'-data');if(d){d.style.display='block'}var lb=document.getElementById(id+'LockBox');if(lb){lb.style.display='none'}}}
-function checkPass(page,inputId){var v=document.getElementById(inputId).value;if(v=='1234'){var d=document.getElementById(page+'-data');if(d){d.style.display='block'}alert('Unlock हो गया!')}else{alert('गलत Password!')}}
-function parseCSV(t){var rows=[];var cur=[''];var inQ=false;for(var i=0;i<t.length;i++){var ch=t[i];if(ch=='"'){inQ=!inQ}else if(ch==','&&!inQ){cur.push('')}else if(ch=='\n'&&!inQ){rows.push(cur);cur=['']}else{cur[cur.length-1]+=ch}}if(cur.join('')){rows.push(cur)}return rows}
-async function getSheet(id){try{var r=await fetch('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&t='+Date.now());if(!r.ok){return[]}return parseCSV(await r.text())}catch(e){return[]}}
-function table(head,rows){var h='<table><tr>';head.forEach(function(x){h+='<th>'+x+'</th>'});h+='</tr>';rows.forEach(function(r){h+='<tr>';r.forEach(function(c){h+='<td>'+(c||'')+'</td>'});h+='</tr>'});return h+'</table>'}
-function checkOpen(rows,colIdx,page,badgeId,statusId,lockBoxId){var v=(rows[0]&&rows[0][colIdx]?rows[0][colIdx].trim().toUpperCase():'CLOSE');if(v=='OPEN'){openMap[page]=true;document.getElementById(badgeId).innerHTML='<span class="openBadge">SABKE LIYE KHULA HAI</span>';document.getElementById(statusId).innerText='Sabke liye khula hai';var d=document.getElementById(page+'-data');if(d){d.style.display='block'}var lb=document.getElementById(lockBoxId);if(lb){lb.style.display='none'}}}
-function uploadDoc(){window.open('https://drive.google.com/drive/u/0/my-drive','_blank')}
-function saveDocLink(){var n=document.getElementById('docName').value;var l=document.getElementById('docLink').value;if(!n||!l){alert('Naam aur Link dono daalo bhai!');return}alert('Link mil gaya! Ab isko Document wali Sheet me A=Naam, B=Link likh do, fir sabko dikhega.');window.open('https://docs.google.com/spreadsheets/d/'+SHEETS.document,'_blank')}
-async function loadAll(){
-try{
-var s=await getSheet(SHEETS.suchna);if(s[0]){document.getElementById('suchnaText').innerText=s[0][0]}
-var m=await getSheet(SHEETS.sadasya);if(m.length<=1){document.getElementById('memberList').innerHTML='Sheet Share nahi hai ya Sheet khali hai.'}else{document.getElementById('memberList').innerHTML=table(m[0].filter(function(c){return c}),m.slice(1).filter(function(r){return r.join('').trim()!=''}).map(function(r){return r.slice(0,m[0].filter(function(c){return c}).length)}))};
-var k=await getSheet(SHEETS.karyakarini);document.getElementById('karyaList').innerHTML=k.length>1?table(k[0].filter(function(c){return c}),k.slice(1).filter(function(r){return r.join('').trim()!=''}).map(function(r){return r.slice(0,k[0].filter(function(c){return c}).length)})):'Sheet खाली है';
-var ch=await getSheet(SHEETS.chanda);checkOpen(ch,5,'chanda','chandaBadge','chandaStatus','chandaLockBox');document.getElementById('chandaList').innerHTML=ch.length>1?table(['नाम','मोबाइल','₹','तारीख','Status'],ch.slice(1).filter(function(r){return r[0]})):'Sheet खाली है';
-var hb=await getSheet(SHEETS.hisab);checkOpen(hb,3,'hisab','hisabBadge','hisabStatus','hisabLockBox');document.getElementById('hisabList').innerHTML=hb.length>1?table(['तारीख','विवरण','₹'],hb.slice(1).filter(function(r){return r[0]||r[1]})):'Sheet खाली है';
-var d=await getSheet(SHEETS.document);checkOpen(d,2,'doc','docBadge','docStatus','docLockBox');var dh='<table><tr><th>नाम</th><th>Link</th></tr>';if(d.length>1){d.slice(1).forEach(function(r){if(r[0]){dh+='<tr><td>'+r[0]+'</td><td><a href="'+r[1]+'" target="_blank">खोलें</a></td></tr>'}})}else{dh+='<tr><td colspan=2>Sheet खाली है</td></tr>'}document.getElementById('docList').innerHTML=dh+'</table>';
-var mt=await getSheet(SHEETS.meeting);document.getElementById('meetingList').innerHTML=mt.length>1?table(['तारीख','विषय','फैसला'],mt.slice(1).filter(function(r){return r[0]})):'Sheet खाली है';
-var sh=await getSheet(SHEETS.shikayat);document.getElementById('shikayatList').innerHTML=sh.length>1?table(['नाम','मोबाइल','शिकायत'],sh.slice(1).filter(function(r){return r[0]})):'अभी कोई शिकायत नहीं';
-var ct=await getSheet(SHEETS.contact);document.getElementById('contactList').innerHTML=ct.length>1?table(['नाम','नंबर'],ct.slice(1).filter(function(r){return r[0]})):'Sheet खाली है';
-}catch(e){console.log(e)}
-}
-function sendShikayat(){
-var n=document.getElementById('shName').value||'नाम नहीं लिखा';
-var m=document.getElementById('shMob').value||'नंबर नहीं';
-var t=document.getElementById('shText').value||'';
-if(!t){alert('शिकायत तो लिखो भाई!');return}
-var msg='नई शिकायत - धामनोद फल सब्जी संगठन\nनाम: '+n+'\nमोबाइल: '+m+'\nशिकायत: '+t;
-window.open('https://wa.me/919826812988?text='+encodeURIComponent(msg),'_blank');
-alert('शिकायत भेज दी गई!');
-document.getElementById('shText').value='';
-goHome();
-}
-function sendBroadcast(){var t=document.getElementById('bhejoText').value;window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
-loadAll();
-</script></body></html>
+  fetch('config.json')
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('heading-text').innerText = data.heading_message;
+      document.getElementById('app-name').innerText = data.app_name;
+      document.getElementById('message-text').innerText = data.heading_message;
+      document.getElementById('header').style.background = data.heading_bg;
+      let hour = new Date().getHours();
+      let bg = data.day_bg;
+      if(hour < 11){ bg = data.morning_bg; }
+      else if(hour >= 17){ bg = data.evening_bg; }
+      document.body.style.backgroundImage = "url(" + bg + ")";
+    })
+    .catch(err => { document.body.style.backgroundImage = "url(mandi.jpg)"; });
+
+  let savedDP = localStorage.getItem('sangathan_dp');
+  if(savedDP){ document.getElementById('dp-img').src = savedDP; }
+  function changeDP(event){
+    let file = event.target.files[0];
+    if(!file) return;
+    let reader = new FileReader();
+    reader.onload = function(e){
+      document.getElementById('dp-img').src = e.target.result;
+      localStorage.setItem('sangathan_dp', e.target.result);
+      alert("DP बदल गई!");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // नियमावली खोलना / बंद करना
+  function showNiyamavali(){
+    document.getElementById('niyamavali').style.display = 'block';
+    document.getElementById('home-card').style.display = 'none';
+    window.scrollTo(0,0);
+  }
+  function hideNiyamavali(){
+    document.getElementById('niyamavali').style.display = 'none';
+    document.getElementById('home-card').style.display = 'block';
+  }
+</script>
+</body>
+</html>
