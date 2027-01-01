@@ -19,7 +19,7 @@ body{background:#0b6e4f;padding-bottom:20px}
 .dabba img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
 .c1{background:#0b6e4f}.c2{background:#e67e22}.c3{background:#2980b9}.c4{background:#8e44ad}.c5{background:#c0392b}.c6{background:#25D366}.c7{background:#2c3e50}.c8{background:#d32f2f}.c9{background:#009688}.c11{background:#5c6bc0}.c13{background:#6a1b9a}
 .notice{background:#fff3cd;border:1px solid #ffdf7e;padding:12px;border-radius:12px;font-size:14px;margin:0 15px;line-height:1.6}
-.page{display:none;background:#fff;margin:15px;padding:16px;border-radius:14px}
+.page{background:#fff;margin:15px;padding:16px;border-radius:14px}
 .page h3{color:#0b6e4f;margin-bottom:10px}.page p{font-size:14px;line-height:1.7}
 .close-btn{display:block;background:#d32f2f;color:#fff;text-decoration:none;text-align:center;padding:10px;border-radius:8px;width:100%;margin-bottom:10px;border:none;cursor:pointer}
 .btn{background:#0b6e4f;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;margin-top:10px;text-decoration:none;text-align:center;display:block;cursor:pointer}
@@ -37,7 +37,6 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .member-table td{padding:9px 8px;font-size:13px;border:2px solid #222;vertical-align:top;word-break:break-word}
 .member-table tr:nth-child(even) td{background:#f2f7f5}
 .member-table a{color:#0b6e4f;font-weight:bold;text-decoration:none}
-/* 👇 BIRTHDAY WALA DIBBA - COLORFUL SAJA DIYA */
 .birthday-box{background:linear-gradient(135deg,#ff4081,#ff9800,#ffeb3b,#4caf50,#2196f3,#9c27b0);padding:3px;border-radius:16px;margin:0 15px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
 .birthday-inner{background:linear-gradient(180deg,#fff8e1,#fff);border-radius:13px;padding:14px;text-align:center}
 .birthday-title{font-size:18px;font-weight:bold;color:#d81b60}
@@ -45,6 +44,29 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .birthday-msg{font-size:14px;color:#555;line-height:1.6}
 .birthday-btn{background:linear-gradient(90deg,#ff4081,#ff9800);color:#fff;border:none;padding:10px 16px;border-radius:20px;width:100%;margin-top:10px;font-weight:bold;font-size:14px}
 </style>
+<script>
+// 👇 DIBBA KHOLNE WALA KAAM SABSE UPAR, TA KI KABHI RUKE NAHI
+function openPage(id){
+  try{
+    var home=document.getElementById('home-wrap');
+    if(home) home.style.display='none';
+    var pages=document.querySelectorAll('.page');
+    for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
+    var p=document.getElementById(id);
+    if(p) p.style.display='block';
+    window.scrollTo(0,0);
+  }catch(e){}
+}
+function goHome(){
+  try{
+    var pages=document.querySelectorAll('.page');
+    for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
+    var home=document.getElementById('home-wrap');
+    if(home) home.style.display='block';
+    window.scrollTo(0,0);
+  }catch(e){}
+}
+</script>
 </head>
 <body>
 
@@ -54,7 +76,6 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 </div>
 
 <div id="home-wrap">
-<!-- BIRTHDAY - COLORFUL SAJA HUA -->
 <div id="birthdayBox" class="birthday-box" style="display:none;margin-top:15px"><div class="birthday-inner"><div>🎈 🎊 🎈 🎊 🎈</div><div class="birthday-title">🎂 आज का जन्मदिन 🎂</div><div class="birthday-name" id="birthdayNames"></div><div class="birthday-msg">धामनोद फल सब्जी व्यापारी संगठन की ओर से<br>जन्मदिन की हार्दिक शुभकामनाएं! 🎉<br>आपका नया साल खुशियों, सेहत और बरकत से भरा हो।</div><button class="birthday-btn" onclick="wishBirthday()">🎉 WhatsApp पर Wish करें 🎉</button><div style="margin-top:6px">🎈 🎁 🎈 🎁 🎈</div></div></div>
 
 <div class="card">
@@ -77,29 +98,29 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</span><br><button class="btn" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
 </div>
 
-<div id="member-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👥 सदस्य सूची</h3><div id="member-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMemberSheet()">🔄 Refresh करें</button></div>
-<div id="karyakarini-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👑 कार्यकारिणी</h3><p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</p></div>
-<div id="share-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📤 Share करें</h3><p>App को किस पर भेजना है, चुनें -</p>
+<div id="member-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👥 सदस्य सूची</h3><div id="member-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMemberSheet()">🔄 Refresh करें</button></div>
+<div id="karyakarini-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👑 कार्यकारिणी</h3><p>अध्यक्ष - सुजीत पाटीदार<br>उपाध्यक्ष - रोहित वर्मा<br>सचिव - दीपक पाटीदार<br>कोषाध्यक्ष - प्रतीक माली<br>उपसचिव - नितिन पटेल</p></div>
+<div id="share-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📤 Share करें</h3><p>App को किस पर भेजना है, चुनें -</p>
 <div class="share-row">
 <a class="share-btn" style="background:#25D366" href="https://wa.me/?text=धामनोद फल सब्जी व्यापारी संगठन App - अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं! " target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">WhatsApp</a>
 <a class="share-btn" style="background:#D44638" href="mailto:?subject=धामनोद फल सब्जी व्यापारी संगठन App&body=अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं!"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" alt="Email">Email</a>
 </div></div>
-<div id="doc-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📄 Documents</h3>
+<div id="doc-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📄 Documents</h3>
 <div class="sub-box" onclick="openPage('doc-sadasya')"><b>👥 1. सदस्य सूची PDF</b><br><small>सभी सदस्यों की पूरी सूची वाली PDF देखें</small></div>
 <div class="sub-box" onclick="openPage('doc-meeting')"><b>📸 2. मीटिंग फोटो</b><br><small>मीटिंग की सभी फोटो देखें</small></div>
 <div class="sub-box" onclick="openPage('doc-raseed')"><b>🧾 3. रसीद / कागज</b><br><small>रसीद, पावती और जरूरी कागज देखें</small></div>
 </div>
-<div id="doc-sadasya" class="page"><button class="close-btn" onclick="openPage('doc-page')">← Documents में वापस जाएं</button><h3>👥 सदस्य सूची PDF</h3><div id="member-data-2">लोड हो रहा है...</div></div>
-<div id="doc-meeting" class="page"><button class="close-btn" onclick="openPage('doc-page')">← Documents में वापस जाएं</button><h3>📸 मीटिंग फोटो</h3><p>📸 फोटो 1 - नववर्ष मीटिंग<br>📸 फोटो 2 - साधारण सम्मेलन<br>📸 फोटो 3 - कार्यकारिणी बैठक</p></div>
-<div id="doc-raseed" class="page"><button class="close-btn" onclick="openPage('doc-page')">← Documents में वापस जाएं</button><h3>🧾 रसीद / कागज</h3><p>🧾 रसीद - सदस्यता शुल्क<br>🧾 रसीद - अंशदान<br>🧾 कागज - संगठन रजिस्ट्रेशन</p></div>
-<div id="hisab-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💰 हिसाब किताब</h3><p>तारीख - विवरण - राशि</p></div>
-<div id="shikayat-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📝 शिकायत / सुझाव</h3><input placeholder="आपका नाम"><input placeholder="मोबाइल नंबर"><textarea rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="alert('शिकायत / सुझाव दर्ज हो गया!')">भेजें</button></div>
-<div id="shulk-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💵 शुल्क / अंशदान</h3><p>संरक्षक - 2100/- एक बार<br>सदस्यता - 1100/- एक बार<br>प्रति माह - 500/- माह / 6000/- साल</p></div>
-<div id="meeting-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📅 मिटिंग</h3><p>अगली मिटिंग की जानकारी Sheet से आएगी।<br>साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।</p></div>
-<div id="emergency-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
-<div id="niyamavali" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुक्तानंद परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p><p style="text-align:center;font-weight:bold">॥ जय संगठन ॥</p></div>
+<div id="doc-sadasya" class="page" style="display:none"><button class="close-btn" onclick="openPage('doc-page')">← Documents में वापस जाएं</button><h3>👥 सदस्य सूची PDF</h3><div id="member-data-2">लोड हो रहा है...</div></div>
+<div id="doc-meeting" class="page" style="display:none"><button class="close-btn" onclick="openPage('doc-page')">← Documents में वापस जाएं</button><h3>📸 मीटिंग फोटो</h3><p>📸 फोटो 1 - नववर्ष मीटिंग<br>📸 फोटो 2 - साधारण सम्मेलन<br>📸 फोटो 3 - कार्यकारिणी बैठक</p></div>
+<div id="doc-raseed" class="page" style="display:none"><button class="close-btn" onclick="openPage('doc-page')">← Documents में वापस जाएं</button><h3>🧾 रसीद / कागज</h3><p>🧾 रसीद - सदस्यता शुल्क<br>🧾 रसीद - अंशदान<br>🧾 कागज - संगठन रजिस्ट्रेशन</p></div>
+<div id="hisab-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💰 हिसाब किताब</h3><p>तारीख - विवरण - राशि</p></div>
+<div id="shikayat-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📝 शिकायत / सुझाव</h3><input placeholder="आपका नाम"><input placeholder="मोबाइल नंबर"><textarea rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="alert('शिकायत / सुझाव दर्ज हो गया!')">भेजें</button></div>
+<div id="shulk-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💵 शुल्क / अंशदान</h3><p>संरक्षक - 2100/- एक बार<br>सदस्यता - 1100/- एक बार<br>प्रति माह - 500/- माह / 6000/- साल</p></div>
+<div id="meeting-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📅 मिटिंग</h3><p>अगली मिटिंग की जानकारी Sheet से आएगी।<br>साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।</p></div>
+<div id="emergency-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
+<div id="niyamavali" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, मोहल्ला मुक्तानंद परिसर, धामनोद, तहसील धरमपुरी, जिला धार - 454552 पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p><p style="text-align:center;font-weight:bold">॥ जय संगठन ॥</p></div>
 
-<div id="avedan-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📩 आवेदन भेजें</h3><p>कोई भी सदस्य यहाँ से आवेदन / संदेश लिखकर सीधे भेज सकता है।</p>
+<div id="avedan-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📩 आवेदन भेजें</h3><p>कोई भी सदस्य यहाँ से आवेदन / संदेश लिखकर सीधे भेज सकता है।</p>
 <input id="av-name" placeholder="आपका नाम">
 <input id="av-mobile" placeholder="मोबाइल नंबर">
 <select id="av-type"><option>आवेदन</option><option>संदेश</option><option>शिकायत</option><option>सुझाव</option></select>
@@ -111,22 +132,10 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <p style="font-size:12px;color:#777;margin-top:8px">दबाते ही Share खुलेगा - वहाँ WhatsApp / Email चुनो, Photo / PDF अपने आप Attach होकर चला जाएगा।</p>
 </div>
 
-<div id="suchna-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ सूचना बदलें</h3><p>नीचे नई सूचना लिखें और Save दबाएं -</p><textarea id="suchnaInput" rows="5"></textarea><button class="btn" onclick="saveSuchna()">Save करें</button></div>
+<div id="suchna-edit-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ सूचना बदलें</h3><p>नीचे नई सूचना लिखें और Save दबाएं -</p><textarea id="suchnaInput" rows="5"></textarea><button class="btn" onclick="saveSuchna()">Save करें</button></div>
 
 <script>
-function openPage(id){
-  document.getElementById('home-wrap').style.display='none';
-  var pages=document.getElementsByClassName('page');
-  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
-  document.getElementById(id).style.display='block';
-  window.scrollTo(0,0);
-}
-function goHome(){
-  var pages=document.getElementsByClassName('page');
-  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
-  document.getElementById('home-wrap').style.display='block';
-  window.scrollTo(0,0);
-}
+try{
 function changeDP(event){
   var file=event.target.files[0]; if(!file) return;
   var reader=new FileReader();
@@ -157,7 +166,6 @@ function loadMemberSheet(){
     for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
     var header=rows[0]||[];
     var dobCol=-1; var nameCol=0;
-    // 👇 नाम वाला कॉलम - पहले "नाम" / "सदस्य का नाम" देखो, "फर्म का नाम" को छोड़ दो
     for(var h=0;h<header.length;h++){
       var hh=header[h].trim().toLowerCase();
       if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0){ dobCol=h; }
@@ -217,11 +225,9 @@ function saveSuchna(){
   alert('सूचना बदल गई!');
   goHome();
 }
-document.getElementById('suchnaInput').value=document.getElementById('suchnaText').innerText;
-document.getElementById('av-file').onchange=function(){
-  var f=this.files[0];
-  if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; }
-};
+var si=document.getElementById('suchnaInput'); if(si){ si.value=document.getElementById('suchnaText').innerText; }
+var af=document.getElementById('av-file');
+if(af){ af.onchange=function(){ var f=this.files[0]; if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; } }; }
 async function sendAvedan(){
   var n=document.getElementById('av-name').value;
   var m=document.getElementById('av-mobile').value;
@@ -244,6 +250,7 @@ async function sendAvedan(){
   }catch(e){}
   window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt+'\n(Photo / PDF को WhatsApp में Attach करके भेजें)'),'_blank');
 }
+}catch(e){}
 </script>
 </body>
 </html>
