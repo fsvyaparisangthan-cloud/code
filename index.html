@@ -45,7 +45,6 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .birthday-btn{background:linear-gradient(90deg,#ff4081,#ff9800);color:#fff;border:none;padding:10px 16px;border-radius:20px;width:100%;margin-top:10px;font-weight:bold;font-size:14px}
 </style>
 <script>
-// 👇 DIBBA KHOLNE WALA KAAM SABSE UPAR, TA KI KABHI RUKE NAHI
 function openPage(id){
   try{
     var home=document.getElementById('home-wrap');
@@ -95,7 +94,7 @@ function goHome(){
 <div class="dabba c13" onclick="openPage('avedan-page')"><span>📩</span><b>आवेदन भेजें</b></div>
 </div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक हार्दिक बधाई शुभकामनाएं।।</span><br><button class="btn" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</span><br><button class="btn" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
 </div>
 
 <div id="member-page" class="page" style="display:none"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👥 सदस्य सूची</h3><div id="member-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMemberSheet()">🔄 Refresh करें</button></div>
@@ -136,6 +135,11 @@ function goHome(){
 
 <script>
 try{
+// 👇 TERI BHEJI HUI LINK - ISISE ID NIKALI HAI
+var MEMBER_SHEET_LINK = "https://docs.google.com/spreadsheets/d/1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ/edit?usp=drivesdk";
+var MEMBER_SHEET_ID = "1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ";
+var m = MEMBER_SHEET_LINK.match(/\/d\/([a-zA-Z0-9-_]+)/);
+if(m){ MEMBER_SHEET_ID = m[1]; }
 function changeDP(event){
   var file=event.target.files[0]; if(!file) return;
   var reader=new FileReader();
@@ -144,7 +148,6 @@ function changeDP(event){
 }
 var savedDP=localStorage.getItem('sangathan_dp');
 if(savedDP){ document.getElementById('dp-img').src=savedDP; }
-var MEMBER_SHEET_ID="1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ";
 var todayBirthdayNames=[];
 function parseCSV(text){
   var rows=[]; var row=[]; var cur=''; var inQ=false;
@@ -158,56 +161,72 @@ function parseCSV(text){
   if(cur.length>0 || row.length>0){ row.push(cur); rows.push(row); }
   return rows;
 }
+function showMembers(t){
+  var rows=parseCSV(t);
+  var maxCol=0;
+  for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
+  var header=rows[0]||[];
+  var dobCol=-1; var nameCol=0;
+  for(var h=0;h<header.length;h++){
+    var hh=header[h].trim().toLowerCase();
+    if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0){ dobCol=h; }
+  }
+  for(var h=0;h<header.length;h++){
+    var hh2=header[h].trim().toLowerCase();
+    if(hh2=='नाम' || hh2=='सदस्य का नाम' || hh2=='सदस्य नाम' || hh2=='member name'){ nameCol=h; break; }
+  }
+  if(nameCol==0){
+    for(var h=0;h<header.length;h++){
+      var hh3=header[h].trim().toLowerCase();
+      if(hh3.indexOf('नाम')>=0 && hh3.indexOf('फर्म')<0 && hh3.indexOf('firm')<0){ nameCol=h; break; }
+    }
+  }
+  var today=new Date(); var td=today.getDate(); var tm=today.getMonth()+1;
+  todayBirthdayNames=[];
+  for(var i=1;i<rows.length;i++){
+    if(dobCol>=0 && rows[i][dobCol]){
+      var d=rows[i][dobCol].trim();
+      var parts=d.split(/[\/\-\.]/);
+      if(parts.length>=2){
+        var dd=parseInt(parts[0]); var mm=parseInt(parts[1]);
+        if(dd==td && mm==tm){ var nm=rows[i][nameCol] ? rows[i][nameCol].trim() : 'सदस्य'; todayBirthdayNames.push(nm); }
+      }
+    }
+  }
+  if(todayBirthdayNames.length>0){
+    document.getElementById('birthdayBox').style.display='block';
+    document.getElementById('birthdayNames').innerText='🎂 '+todayBirthdayNames.join(' , ')+' 🎂';
+  }
+  var html='<div class="table-wrap"><table class="member-table">';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i].slice(0,maxCol);
+    var allEmpty=true; for(var k=0;k<r.length;k++){ if(r[k].trim()!=='') allEmpty=false; }
+    if(allEmpty) continue;
+    if(i==0){ html+='<tr>'; for(var j=0;j<r.length;j++){ html+='<th>'+(r[j].trim()==''?'-':r[j].trim())+'</th>'; } html+='</tr>'; }
+    else { html+='<tr>'; for(var j=0;j<r.length;j++){ var val=r[j].trim().replace(/^\*/,''); if(j==2 && /^[0-9]{10}$/.test(val)){ val='<a href="tel:'+val+'">'+val+' 📞</a>'; } html+='<td>'+(val==''?'-':val)+'</td>'; } html+='</tr>'; }
+  }
+  html+='</table></div>';
+  document.getElementById('member-data').innerHTML=html;
+  document.getElementById('member-data-2').innerHTML=html;
+}
 function loadMemberSheet(){
-  var url='https://docs.google.com/spreadsheets/d/'+MEMBER_SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=Sheet1&t='+Date.now();
-  fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    var rows=parseCSV(t);
-    var maxCol=0;
-    for(var i=0;i<rows.length;i++){ for(var j=rows[i].length-1;j>=0;j--){ if(rows[i][j].trim()!==''){ if(j+1>maxCol) maxCol=j+1; break; } } }
-    var header=rows[0]||[];
-    var dobCol=-1; var nameCol=0;
-    for(var h=0;h<header.length;h++){
-      var hh=header[h].trim().toLowerCase();
-      if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0){ dobCol=h; }
+  var id=MEMBER_SHEET_ID;
+  var urls=[
+    'https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&sheet=Sheet1&t='+Date.now(),
+    'https://docs.google.com/spreadsheets/d/'+id+'/export?format=csv&t='+Date.now(),
+    'https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&t='+Date.now()
+  ];
+  tryOne(0);
+  function tryOne(i){
+    if(i>=urls.length){
+      document.getElementById('member-data').innerHTML='<p>Sheet nahi padh rahi hai. Sheet me Share > Anyone with link > Viewer karo.</p>';
+      return;
     }
-    for(var h=0;h<header.length;h++){
-      var hh2=header[h].trim().toLowerCase();
-      if(hh2=='नाम' || hh2=='सदस्य का नाम' || hh2=='सदस्य नाम' || hh2=='member name'){ nameCol=h; break; }
-    }
-    if(nameCol==0){
-      for(var h=0;h<header.length;h++){
-        var hh3=header[h].trim().toLowerCase();
-        if(hh3.indexOf('नाम')>=0 && hh3.indexOf('फर्म')<0 && hh3.indexOf('firm')<0){ nameCol=h; break; }
-      }
-    }
-    var today=new Date(); var td=today.getDate(); var tm=today.getMonth()+1;
-    todayBirthdayNames=[];
-    for(var i=1;i<rows.length;i++){
-      if(dobCol>=0 && rows[i][dobCol]){
-        var d=rows[i][dobCol].trim();
-        var parts=d.split(/[\/\-\.]/);
-        if(parts.length>=2){
-          var dd=parseInt(parts[0]); var mm=parseInt(parts[1]);
-          if(dd==td && mm==tm){ var nm=rows[i][nameCol] ? rows[i][nameCol].trim() : 'सदस्य'; todayBirthdayNames.push(nm); }
-        }
-      }
-    }
-    if(todayBirthdayNames.length>0){
-      document.getElementById('birthdayBox').style.display='block';
-      document.getElementById('birthdayNames').innerText='🎂 '+todayBirthdayNames.join(' , ')+' 🎂';
-    }
-    var html='<div class="table-wrap"><table class="member-table">';
-    for(var i=0;i<rows.length;i++){
-      var r=rows[i].slice(0,maxCol);
-      var allEmpty=true; for(var k=0;k<r.length;k++){ if(r[k].trim()!=='') allEmpty=false; }
-      if(allEmpty) continue;
-      if(i==0){ html+='<tr>'; for(var j=0;j<r.length;j++){ html+='<th>'+(r[j].trim()==''?'-':r[j].trim())+'</th>'; } html+='</tr>'; }
-      else { html+='<tr>'; for(var j=0;j<r.length;j++){ var val=r[j].trim().replace(/^\*/,''); if(j==2 && /^[0-9]{10}$/.test(val)){ val='<a href="tel:'+val+'">'+val+' 📞</a>'; } html+='<td>'+(val==''?'-':val)+'</td>'; } html+='</tr>'; }
-    }
-    html+='</table></div>';
-    document.getElementById('member-data').innerHTML=html;
-    document.getElementById('member-data-2').innerHTML=html;
-  }).catch(function(e){});
+    fetch(urls[i]).then(function(r){ if(!r.ok) throw new Error('fail'); return r.text(); }).then(function(t){
+      if(!t || t.indexOf('<HTML')>=0 || t.indexOf('<html')>=0) throw new Error('html');
+      showMembers(t);
+    }).catch(function(e){ tryOne(i+1); });
+  }
 }
 loadMemberSheet();
 function wishBirthday(){
