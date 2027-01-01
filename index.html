@@ -10,8 +10,8 @@
   body{min-height:100vh;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#0b6e4f;}
   #header{background:#0b6e4f;color:white;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;}
   #dp-box{position:relative;width:55px;height:55px;flex-shrink:0;}
-  #dp-img{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid white;background:white;}
-  #dp-btn{position:absolute;bottom:-2px;right:-2px;background:white;color:#0b6e4f;border:none;border-radius:50%;width:22px;height:22px;font-weight:bold;cursor:pointer;}
+  #dp-img{width:55px;height:55px;border-radius:50%;object-fit:cover;border:2px solid white;background:white;display:block;}
+  #dp-btn{position:absolute;bottom:0px;right:0px;background:white;color:#0b6e4f;border:none;border-radius:50%;width:22px;height:22px;font-weight:bold;cursor:pointer;line-height:22px;}
   #heading-text{font-size:16px;font-weight:bold;line-height:1.4;}
   #app-name{font-size:13px;opacity:0.9;}
   .card{background:rgba(255,255,255,0.92);margin:15px;padding:16px;border-radius:14px;}
@@ -31,7 +31,7 @@
 <!-- HEADER - PURANA WALA HI HAI -->
 <div id="header">
   <div id="dp-box">
-    <img id="dp-img" src="logo.png" alt="DP">
+    <img id="dp-img" src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/55x55?text=Logo'" alt="DP">
     <button id="dp-btn" onclick="document.getElementById('dp-input').click()">+</button>
     <input type="file" id="dp-input" accept="image/*" onchange="changeDP(event)">
   </div>
@@ -44,7 +44,7 @@
 <!-- HOME WALA CARD -->
 <div class="card" id="home-card">
   <h3>आज का संदेश</h3>
-  <p id="message-text">App खोलने के लिए धन्यवाद।</p>
+  <p id="message-text">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई। नया साल आपके व्यापार में खूब बरकत, खुशहाली और सफलता लेकर आए।</p>
   <button class="btn" onclick="showNiyamavali()">नियमावली देखें</button>
   <button class="btn" onclick="alert('सदस्य सूची वाला पेज यहाँ जुड़ेगा')">सदस्य सूची</button>
 </div>
@@ -91,17 +91,16 @@
   fetch('config.json')
     .then(res => res.json())
     .then(data => {
-      document.getElementById('heading-text').innerText = data.heading_message;
-      document.getElementById('app-name').innerText = data.app_name;
-      document.getElementById('message-text').innerText = data.heading_message;
-      document.getElementById('header').style.background = data.heading_bg;
+      if(data.heading_message){ document.getElementById('heading-text').innerText = data.heading_message; document.getElementById('message-text').innerText = data.heading_message; }
+      if(data.app_name){ document.getElementById('app-name').innerText = data.app_name; }
+      if(data.heading_bg){ document.getElementById('header').style.background = data.heading_bg; }
       let hour = new Date().getHours();
       let bg = data.day_bg;
       if(hour < 11){ bg = data.morning_bg; }
       else if(hour >= 17){ bg = data.evening_bg; }
-      document.body.style.backgroundImage = "url(" + bg + ")";
+      if(bg){ document.body.style.backgroundImage = "url(" + bg + ")"; }
     })
-    .catch(err => { document.body.style.backgroundImage = "url(mandi.jpg)"; });
+    .catch(err => { });
 
   let savedDP = localStorage.getItem('sangathan_dp');
   if(savedDP){ document.getElementById('dp-img').src = savedDP; }
