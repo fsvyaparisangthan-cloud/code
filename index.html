@@ -24,7 +24,6 @@ body{background:#0b6e4f;padding-bottom:20px}
 .close-btn{display:block;background:#d32f2f;color:#fff;text-align:center;padding:10px;border-radius:8px;width:100%;margin-bottom:10px;border:none;cursor:pointer}
 .btn{background:#0b6e4f;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;margin-top:10px;text-align:center;display:block;cursor:pointer}
 .admin-only{display:none}
-body.admin .admin-only{display:inline-block}
 input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
 .em-row{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:10px;border-radius:10px;margin-bottom:8px}
 .call-btn{background:#0b6e4f;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:13px}
@@ -46,14 +45,14 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .vote-opt.selected{background:#0b6e4f;color:#fff}
 .vote-bar{background:#eee;border-radius:10px;height:18px;overflow:hidden;margin:4px 0 10px}
 .vote-fill{background:#0b6e4f;height:100%}
-#aajSandeshText,#suchnaText{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;display:block;line-height:1.7}
+#aajSandeshText,#suchnaText{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;display:block;line-height:1.7;max-height:none;overflow:visible}
 </style>
 </head>
 <body>
 
 <div id="header">
-<div id="dp-box"><img id="dp-img" src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/55x55?text=Logo'"><button id="dp-btn" class="admin-only" onclick="document.getElementById('dp-input').click()">+</button><input type="file" id="dp-input" accept="image/*" style="display:none" onchange="changeDP(event)"></div>
-<div onclick="adminTap()"><div style="font-size:13px">धामनोद फल सब्जी व्यापारी संगठन</div><div style="font-size:16px;font-weight:bold">जय सियाराम साथियों</div><div id="newyear-tag">🎉 अंग्रेजी नववर्ष 2027 की शुभकामनाएं 🎉</div></div>
+<div id="dp-box"><img id="dp-img" src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/55x55?text=Logo'"><button id="dp-btn" onclick="document.getElementById('dp-input').click()">+</button><input type="file" id="dp-input" accept="image/*" style="display:none" onchange="changeDP(event)"></div>
+<div><div style="font-size:13px">धामनोद फल सब्जी व्यापारी संगठन</div><div style="font-size:16px;font-weight:bold">जय सियाराम साथियों</div><div id="newyear-tag">🎉 अंग्रेजी नववर्ष 2027 की शुभकामनाएं 🎉</div></div>
 </div>
 
 <div id="home-wrap" style="display:block">
@@ -111,13 +110,6 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div id="sandesh-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ आज का संदेश बदलें</h3><textarea id="sandeshInput" rows="5"></textarea><button class="btn" onclick="saveSandesh()">Save करें</button><a class="btn" style="background:#4285F4" href="https://docs.google.com/spreadsheets/d/1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ/edit" target="_blank">📄 Sheet खोल के बदलो (सबको दिखेगा)</a></div>
 
 <script>
-var tapCount=0, lastTap=0;
-function adminTap(){
-  var now=Date.now();
-  if(now-lastTap>1000){ tapCount=0; }
-  lastTap=now; tapCount++;
-  if(tapCount>=5){ document.body.classList.add('admin'); alert('Admin Mode ON हो गया भाई!'); tapCount=0; }
-}
 function openPage(id){
   document.getElementById('home-wrap').style.display='none';
   var pages=document.querySelectorAll('.page');
@@ -211,14 +203,21 @@ function loadSingleCell(tabName, elId, fallback){
   var el=document.getElementById(elId); if(!el) return;
   var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(tabName)+'&t='+Date.now();
   fetch(url).then(function(r){ return r.text(); }).then(function(t){
+    if(!t || t.indexOf('<HTML')>=0 || t.indexOf('<html')>=0) throw new Error('html');
     var rows=parseCSV(t);
-    var vals=[];
-    for(var i=0;i<rows.length;i++){ if(rows[i][0]){ var vv=rows[i][0].trim(); if(vv!=='') vals.push(vv); } }
+    var valsA=[];
+    var valsB=[];
+    for(var i=0;i<rows.length;i++){
+      if(rows[i][0]){ var a=rows[i][0].trim(); if(a!=='') valsA.push(a); }
+      if(rows[i][1]){ var b=rows[i][1].trim(); if(b!=='') valsB.push(b); }
+    }
+    var vals=valsA;
     if(vals.length>0){
-      var h=vals[0].toLowerCase();
-      if(h=='suchna' || h=='sandesh' || vals[0]=='सूचना' || vals[0]=='संदेश'){ vals.shift(); }
+      var h0=vals[0].toLowerCase();
+      if(h0=='suchna' || h0=='sandesh' || h0=='suchna / sandesh' || vals[0]=='सूचना' || vals[0]=='संदेश' || vals[0].length<=8){ vals.shift(); }
     }
     var val=vals.join("\n");
+    if((!val || val.length<=2) && valsB.length>0){ val=valsB.join("\n"); }
     if(val && val.length>2){ el.innerText=val; }
     else { el.innerText=fallback; }
   }).catch(function(e){ el.innerText=fallback; });
@@ -239,8 +238,6 @@ function loadShikayat(){ loadSheet(SHEETS.shikayat,'shikayat-data',null); }
 function loadShulk(){ loadSheet(SHEETS.shulk,'shulk-data',null); }
 function loadMeeting(){ loadSheet(SHEETS.meeting,'meeting-data',null); }
 function loadNiyamavali(){ loadSheet(SHEETS.niyamavali,'niyamavali-data',null,'Niyamavali'); }
-
-// --- VOTING ---
 var selectedVote='';
 var votingQText='';
 function loadVoting(){
@@ -303,7 +300,6 @@ function loadVotingResult(){
     el.innerHTML=html;
   }).catch(function(e){ el.innerHTML='<p style="font-size:13px;color:#777">Result अभी Admin ने Sheet में नहीं डाला है। Vote WhatsApp पर सचिव के पास जा रहे हैं, वहीं से गिनती होगी।</p>'; });
 }
-
 loadMemberSheet();
 loadSingleCell('Suchna','suchnaText','अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।');
 loadSingleCell('Sandesh','aajSandeshText','अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई।');
