@@ -60,7 +60,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 
 <div class="card">
 <h3 style="color:#0b6e4f">आज का संदेश</h3>
-
+<p id="aajSandeshText">लोड हो रहा है...</p>
 <button class="btn admin-only" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('sandesh-edit-page')">✏️ संदेश बदलें</button>
 <div class="grid">
 <div class="dabba c1" onclick="openPage('member-page')"><span>👥</span><b>सदस्य सूची</b></div>
@@ -77,7 +77,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div class="dabba c13" onclick="openPage('avedan-page')"><span>📩</span><b>आवेदन भेजें</b></div>
 </div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।</span><br><button class="btn admin-only" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रहा है...</span><br><button class="btn admin-only" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
 </div>
 
 <div id="member-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👥 सदस्य सूची</h3><div id="member-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMemberSheet()">🔄 Refresh करें</button></div>
@@ -110,11 +110,12 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div id="sandesh-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ आज का संदेश बदलें</h3><textarea id="sandeshInput" rows="5"></textarea><button class="btn" onclick="saveSandesh()">Save करें</button><a class="btn" style="background:#4285F4" href="https://docs.google.com/spreadsheets/d/1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ/edit" target="_blank">📄 Sheet खोल के बदलो (सबको दिखेगा)</a></div>
 
 <script>
-function openPage(id){
+var isGoingBack=false;
+function showPageOnly(id){
   document.getElementById('home-wrap').style.display='none';
   var pages=document.querySelectorAll('.page');
   for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
-  document.getElementById(id).style.display='block';
+  if(id){ document.getElementById(id).style.display='block'; }
   window.scrollTo(0,0);
   if(id=='member-page') loadMemberSheet();
   if(id=='karyakarini-page') loadKaryakarini();
@@ -126,12 +127,32 @@ function openPage(id){
   if(id=='niyamavali') loadNiyamavali();
   if(id=='voting-page'){ loadVoting(); loadVotingResult(); }
 }
-function goHome(){
+function showHomeOnly(){
   var pages=document.querySelectorAll('.page');
   for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
   document.getElementById('home-wrap').style.display='block';
   window.scrollTo(0,0);
 }
+function openPage(id){
+  if(!isGoingBack){
+    try{ history.pushState({page:id},''); }catch(e){}
+  }
+  showPageOnly(id);
+}
+function goHome(){
+  if(history.state && history.state.page){
+    isGoingBack=true;
+    history.back();
+    setTimeout(function(){ isGoingBack=false; },100);
+  } else {
+    showHomeOnly();
+  }
+}
+window.onpopstate=function(e){
+  if(e.state && e.state.page){ showPageOnly(e.state.page); }
+  else { showHomeOnly(); }
+};
+try{ history.replaceState({page:null},''); }catch(e){}
 function changeDP(event){
   var file=event.target.files[0]; if(!file) return;
   var reader=new FileReader();
@@ -205,19 +226,13 @@ function loadSingleCell(tabName, elId, fallback){
   fetch(url).then(function(r){ return r.text(); }).then(function(t){
     if(!t || t.indexOf('<HTML')>=0 || t.indexOf('<html')>=0) throw new Error('html');
     var rows=parseCSV(t);
-    var valsA=[];
-    var valsB=[];
-    for(var i=0;i<rows.length;i++){
-      if(rows[i][0]){ var a=rows[i][0].trim(); if(a!=='') valsA.push(a); }
-      if(rows[i][1]){ var b=rows[i][1].trim(); if(b!=='') valsB.push(b); }
-    }
-    var vals=valsA;
-    if(vals.length>0){
-      var h0=vals[0].toLowerCase();
-      if(h0=='suchna' || h0=='sandesh' || h0=='suchna / sandesh' || vals[0]=='सूचना' || vals[0]=='संदेश' || vals[0].length<=8){ vals.shift(); }
+    var vals=[];
+    for(var i=0;i<rows.length;i++){ if(rows[i][0]){ var vv=rows[i][0].trim(); if(vv!=='') vals.push(vv); } }
+    if(vals.length>1){
+      var h=vals[0].toLowerCase();
+      if(h=='suchna' || h=='sandesh' || vals[0]=='सूचना' || vals[0]=='संदेश'){ vals.shift(); }
     }
     var val=vals.join("\n");
-    if((!val || val.length<=2) && valsB.length>0){ val=valsB.join("\n"); }
     if(val && val.length>2){ el.innerText=val; }
     else { el.innerText=fallback; }
   }).catch(function(e){ el.innerText=fallback; });
@@ -228,132 +243,4 @@ function loadMemberSheet(){ loadSheet(SHEETS.member,'member-data',function(rows)
   for(var h=0;h<header.length;h++){ var hh2=header[h].trim().toLowerCase(); if(hh2=='नाम' || hh2=='सदस्य का नाम' || hh2=='सदस्य नाम'){ nameCol=h; break; } }
   if(nameCol==0){ for(var h=0;h<header.length;h++){ var hh3=header[h].trim().toLowerCase(); if(hh3.indexOf('नाम')>=0 && hh3.indexOf('फर्म')<0){ nameCol=h; break; } } }
   var today=new Date(); var td=today.getDate(); var tm=today.getMonth()+1; todayBirthdayNames=[];
-  for(var i=1;i<rows.length;i++){ if(dobCol>=0 && rows[i][dobCol]){ var d=rows[i][dobCol].trim(); var parts=d.split(/[\/\-\.]/); if(parts.length>=2){ var dd=parseInt(parts[0]); var mm=parseInt(parts[1]); if(dd==td && mm==tm){ todayBirthdayNames.push(rows[i][nameCol] ? rows[i][nameCol].trim() : 'सदस्य'); } } } }
-  if(todayBirthdayNames.length>0){ document.getElementById('birthdayBox').style.display='block'; document.getElementById('birthdayNames').innerText='🎂 '+todayBirthdayNames.join(' , ')+' 🎂'; }
-}); }
-function loadKaryakarini(){ loadSheet(SHEETS.karyakarini,'karyakarini-data',null); }
-function loadDocSheet(){ loadSheet(SHEETS.doc,'doc-data',null); }
-function loadHisab(){ loadSheet(SHEETS.hisab,'hisab-data',null); }
-function loadShikayat(){ loadSheet(SHEETS.shikayat,'shikayat-data',null); }
-function loadShulk(){ loadSheet(SHEETS.shulk,'shulk-data',null); }
-function loadMeeting(){ loadSheet(SHEETS.meeting,'meeting-data',null); }
-function loadNiyamavali(){ loadSheet(SHEETS.niyamavali,'niyamavali-data',null,'Niyamavali'); }
-var selectedVote='';
-var votingQText='';
-function loadVoting(){
-  var qEl=document.getElementById('votingQ');
-  var optsEl=document.getElementById('votingOpts');
-  var voted=localStorage.getItem('voted_voting');
-  if(voted){ document.getElementById('vote-done').style.display='block'; }
-  var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet=Voting&t='+Date.now();
-  fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    if(!t || t.indexOf('<HTML')>=0){ throw new Error('no'); }
-    var rows=parseCSV(t);
-    var q=rows[0] && rows[0][0] ? rows[0][0].trim() : '';
-    if(!q || q.toLowerCase()=='voting' || q.toLowerCase()=='sawal' || q=='सवाल'){ if(rows[1]) q=rows[1][0].trim(); }
-    votingQText=q;
-    qEl.innerText=q || 'अभी कोई Voting चालू नहीं है।';
-    var html='';
-    for(var i=1;i<rows.length;i++){
-      var opt=rows[i][0] ? rows[i][0].trim() : '';
-      if(opt && opt.toLowerCase()!='option' && opt!='विकल्प'){ html+='<button class="vote-opt" onclick="selectVote(this,\''+opt.replace(/'/g,'')+'\')">🗳️ '+opt+'</button>'; }
-    }
-    if(!html){ html='<button class="vote-opt" onclick="selectVote(this,\'हाँ\')">✅ हाँ</button><button class="vote-opt" onclick="selectVote(this,\'ना\')">❌ ना</button>'; }
-    optsEl.innerHTML=html;
-  }).catch(function(e){
-    votingQText='क्या आप इस प्रस्ताव से सहमत हैं?';
-    qEl.innerText=votingQText;
-    optsEl.innerHTML='<button class="vote-opt" onclick="selectVote(this,\'हाँ\')">✅ हाँ</button><button class="vote-opt" onclick="selectVote(this,\'ना\')">❌ ना</button>';
-  });
-}
-function selectVote(btn, val){
-  selectedVote=val;
-  var all=document.querySelectorAll('.vote-opt');
-  for(var i=0;i<all.length;i++){ all[i].classList.remove('selected'); }
-  btn.classList.add('selected');
-}
-function submitVote(){
-  if(localStorage.getItem('voted_voting')){ alert('आप पहले ही वोट दे चुके हैं! एक सदस्य, एक वोट।'); return; }
-  var n=document.getElementById('vote-name').value.trim();
-  var m=document.getElementById('vote-mobile').value.trim();
-  if(!n){ alert('कृपया अपना नाम लिखें'); return; }
-  if(!m || m.length!=10){ alert('कृपया सही 10 अंक का मोबाइल नंबर लिखें'); return; }
-  if(!selectedVote){ alert('कृपया कोई एक Option चुनें'); return; }
-  localStorage.setItem('voted_voting', selectedVote+'|'+m);
-  document.getElementById('vote-done').style.display='block';
-  var txt='🗳️ VOTING - धामनोद फल सब्जी व्यापारी संगठन\nसवाल: '+votingQText+'\nनाम: '+n+'\nमोबाइल: '+m+'\nवोट: '+selectedVote;
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt),'_blank');
-  alert('✅ आपका वोट दर्ज हो गया! धन्यवाद!');
-}
-function loadVotingResult(){
-  var el=document.getElementById('votingResult');
-  var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet=Result&t='+Date.now();
-  fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    if(!t || t.indexOf('<HTML')>=0) throw new Error('no');
-    var rows=parseCSV(t);
-    var total=0; var data=[];
-    for(var i=1;i<rows.length;i++){ var opt=rows[i][0]?rows[i][0].trim():''; var v=parseInt(rows[i][1]||'0'); if(opt){ data.push([opt,v]); total+=v; } }
-    if(data.length==0) throw new Error('empty');
-    var html='';
-    for(var j=0;j<data.length;j++){ var per=total>0?Math.round(data[j][1]/total*100):0; html+='<div><b>'+data[j][0]+' - '+data[j][1]+' वोट ('+per+'%)</b><div class="vote-bar"><div class="vote-fill" style="width:'+per+'%"></div></div></div>'; }
-    html+='<p style="font-size:13px;color:#555">कुल वोट: '+total+'</p>';
-    el.innerHTML=html;
-  }).catch(function(e){ el.innerHTML='<p style="font-size:13px;color:#777">Result अभी Admin ने Sheet में नहीं डाला है। Vote WhatsApp पर सचिव के पास जा रहे हैं, वहीं से गिनती होगी।</p>'; });
-}
-loadMemberSheet();
-loadSingleCell('Suchna','suchnaText','अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। सभी सदस्य समय पर मंडी में उपस्थित रहें।');
-loadSingleCell('Sandesh','aajSandeshText','अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं। धामनोद फल सब्जी व्यापारी संगठन की ओर से सभी व्यापारी भाईयों को नववर्ष की बहुत-बहुत बधाई।');
-function wishBirthday(){
-  if(todayBirthdayNames.length==0) return;
-  var txt='🎂🎉 जन्मदिन की हार्दिक शुभकामनाएं! 🎉🎂\n\n'+todayBirthdayNames.join(', ')+' जी को\nधामनोद फल सब्जी व्यापारी संगठन की ओर से\nजन्मदिन की बहुत-बहुत बधाई! 🎈🎁';
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-}
-function sendShikayat(){
-  var n=document.getElementById('sh-name').value; var m=document.getElementById('sh-mobile').value; var msg=document.getElementById('sh-msg').value;
-  if(!n || !msg){ alert('कृपया नाम और शिकायत / सुझाव लिखें'); return; }
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent('शिकायत / सुझाव\nनाम: '+n+'\nमोबाइल: '+m+'\n'+msg),'_blank');
-}
-function saveSuchna(){
-  var v=document.getElementById('suchnaInput').value;
-  if(!v){ alert('पहले सूचना लिखें'); return; }
-  document.getElementById('suchnaText').innerText=v;
-  alert('Save हो गया! सबको दिखाने के लिए Sheet के Suchna Tab के A1 में भी यही लिख दे।');
-  goHome();
-}
-function saveSandesh(){
-  var v=document.getElementById('sandeshInput').value;
-  if(!v){ alert('पहले संदेश लिखें'); return; }
-  document.getElementById('aajSandeshText').innerText=v;
-  alert('Save हो गया! सबको दिखाने के लिए Sheet के Sandesh Tab के A1 में भी यही लिख दे।');
-  goHome();
-}
-async function shareApp(type){
-  var txt='धामनोद फल सब्जी व्यापारी संगठन App - अंग्रेजी नववर्ष 2027 की हार्दिक शुभकामनाएं! जय सियाराम साथियों';
-  try{
-    if(navigator.share){ await navigator.share({title:'धामनोद फल सब्जी व्यापारी संगठन', text:txt, url:location.href}); return; }
-  }catch(e){}
-  if(type=='whatsapp'){ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); return; }
-  if(type=='email'){ window.location.href='mailto:?subject='+encodeURIComponent('धामनोद फल सब्जी व्यापारी संगठन App')+'&body='+encodeURIComponent(txt); return; }
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-}
-var af=document.getElementById('av-file');
-if(af){ af.onchange=function(){ var f=this.files[0]; if(f){ document.getElementById('av-file-name').innerText='चुनी हुई फाइल: '+f.name; } }; }
-async function sendAvedan(){
-  var n=document.getElementById('av-name').value;
-  var m=document.getElementById('av-mobile').value;
-  var tt=document.getElementById('av-type').value;
-  var msg=document.getElementById('av-msg').value;
-  if(!n || !msg){ alert('कृपया नाम और आवेदन / संदेश लिखें'); return; }
-  var txt='धामनोद फल सब्जी व्यापारी संगठन - नया '+tt+'\nनाम: '+n+'\nमोबाइल: '+m+'\n'+tt+': '+msg;
-  var file=document.getElementById('av-file').files[0];
-  try{
-    if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({title:'नया '+tt, text:txt, files:[file]});
-      alert('भेज दिया गया!'); return;
-    }
-  }catch(e){}
-  window.open('https://wa.me/919826812988?text='+encodeURIComponent(txt),'_blank');
-}
-</script>
-</body>
-</html>
+  for(var i=1;i<rows.length;i++){ if(dobCol>=0 && rows[i][dobCol]){ var d=rows[i][dobCol].trim(); var parts=d.split(/[\/\-\.]/); if(parts.length>=2){ var dd=parseInt(parts[0]); var mm
