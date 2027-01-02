@@ -45,7 +45,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .vote-opt.selected{background:#0b6e4f;color:#fff}
 .vote-bar{background:#eee;border-radius:10px;height:18px;overflow:hidden;margin:4px 0 10px}
 .vote-fill{background:#0b6e4f;height:100%}
-#aajSandeshText,#suchnaText{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;display:block;line-height:1.7;max-height:none;overflow:visible}
+#aajSandeshText,#suchnaText{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;display:block;line-height:1.7}
 </style>
 </head>
 <body>
@@ -61,7 +61,6 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div class="card">
 <h3 style="color:#0b6e4f">आज का संदेश</h3>
 <p id="aajSandeshText">लोड हो रहा है...</p>
-<button class="btn admin-only" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('sandesh-edit-page')">✏️ संदेश बदलें</button>
 <div class="grid">
 <div class="dabba c1" onclick="openPage('member-page')"><span>👥</span><b>सदस्य सूची</b></div>
 <div class="dabba c2" onclick="openPage('karyakarini-page')"><span>👑</span><b>कार्यकारिणी</b></div>
@@ -77,7 +76,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div class="dabba c13" onclick="openPage('avedan-page')"><span>📩</span><b>आवेदन भेजें</b></div>
 </div>
 </div>
-<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रहा है...</span><br><button class="btn admin-only" style="width:auto;padding:6px 14px;background:#e67e22" onclick="openPage('suchna-edit-page')">✏️ सूचना बदलें</button></div>
+<div class="notice"><b>📢 संगठन सूचना:</b><br><span id="suchnaText">लोड हो रहा है...</span></div>
 </div>
 
 <div id="member-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>👥 सदस्य सूची</h3><div id="member-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMemberSheet()">🔄 Refresh करें</button></div>
@@ -85,162 +84,4 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 <div id="share-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📤 Share करें</h3><div class="share-row"><button class="share-btn" style="background:#25D366" onclick="shareApp('whatsapp')">WhatsApp</button><button class="share-btn" style="background:#D44638" onclick="shareApp('email')">Email</button></div><button class="btn" onclick="shareApp('any')">📤 और भी जगह Share करें</button></div>
 <div id="doc-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📄 Documents</h3><div id="doc-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadDocSheet()">🔄 Refresh करें</button></div>
 <div id="hisab-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💰 हिसाब किताब</h3><div id="hisab-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadHisab()">🔄 Refresh करें</button></div>
-<div id="shikayat-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📝 शिकायत / सुझाव</h3><div id="shikayat-data"><p>लोड हो रहा है...</p></div><input id="sh-name" placeholder="आपका नाम"><input id="sh-mobile" placeholder="मोबाइल नंबर"><textarea id="sh-msg" rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button class="btn" onclick="sendShikayat()">भेजें</button></div>
-<div id="shulk-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>💵 शुल्क / अंशदान</h3><div id="shulk-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadShulk()">🔄 Refresh करें</button></div>
-<div id="meeting-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📅 मिटिंग</h3><div id="meeting-data"><p>लोड हो रहा है...</p></div><button class="btn" onclick="loadMeeting()">🔄 Refresh करें</button></div>
-
-<div id="voting-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🗳️ Voting / चुनाव</h3>
-<div id="voting-box">
-<p id="votingQ" style="font-size:17px;font-weight:bold">लोड हो रहा है...</p>
-<p style="font-size:13px;color:#555">एक सदस्य, एक वोट। वोट देने के बाद बदल नहीं सकते।</p>
-<input id="vote-name" placeholder="आपका नाम (जैसा सदस्य सूची में है)">
-<input id="vote-mobile" placeholder="मोबाइल नंबर (10 अंक)">
-<div id="votingOpts"></div>
-<button class="btn" style="background:#ff6f00" onclick="submitVote()">✅ Vote डालें</button>
-<div id="vote-done" style="display:none;background:#e8f5e9;padding:12px;border-radius:10px;margin-top:10px;text-align:center;font-weight:bold;color:#0b6e4f">✅ आपका वोट दर्ज हो गया है। धन्यवाद!</div>
-</div>
-<div style="margin-top:14px"><h3>📊 Result</h3><div id="votingResult"><p style="font-size:13px;color:#777">अभी Result Sheet से आएगा। Admin Result Sheet में Vote गिन के डालेगा।</p></div><button class="btn" onclick="loadVotingResult()">🔄 Result Refresh करें</button></div>
-<div class="admin-only" style="margin-top:14px;border:2px dashed #ff6f00;padding:12px;border-radius:10px"><b>Admin के लिए -</b><p style="font-size:13px">Voting शुरू करने के लिए उसी वाली Sheet में <b>Voting</b> नाम का Tab बनाओ।<br>A1 = सवाल, A2 से नीचे = Option (एक-एक लाइन में)<br>जैसे - A1: अध्यक्ष किसे बनाना है? | A2: सुजीत पाटीदार | A3: रोहित वर्मा<br>Result के लिए <b>Result</b> Tab में - A1: Option, B1: Vote</p><a class="btn" style="background:#4285F4" href="https://docs.google.com/spreadsheets/d/1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ/edit" target="_blank">📄 Voting Sheet खोलें</a></div>
-</div>
-
-<div id="emergency-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>🚨 Emergency Number</h3><div class="em-row"><div><b>एम्बुलेंस - 108</b></div><a class="call-btn" href="tel:108">📞 कॉल</a></div><div class="em-row"><div><b>पुलिस - 100</b></div><a class="call-btn" href="tel:100">📞 कॉल</a></div><div class="em-row"><div><b>फायर - 101</b></div><a class="call-btn" href="tel:101">📞 कॉल</a></div><div class="em-row"><div><b>अध्यक्ष - सुजीत पाटीदार - 9926367686</b></div><a class="call-btn" href="tel:9926367686">📞 कॉल</a></div><div class="em-row"><div><b>उपाध्यक्ष - रोहित वर्मा - 9009310500</b></div><a class="call-btn" href="tel:9009310500">📞 कॉल</a></div><div class="em-row"><div><b>सचिव - दीपक पाटीदार - 9826812988</b></div><a class="call-btn" href="tel:9826812988">📞 कॉल</a></div><div class="em-row"><div><b>कोषाध्यक्ष - प्रतीक माली - 9893327778</b></div><a class="call-btn" href="tel:9893327778">📞 कॉल</a></div><div class="em-row"><div><b>उपसचिव - नितिन पटेल - 7241142222</b></div><a class="call-btn" href="tel:7241142222">📞 कॉल</a></div></div>
-<div id="niyamavali" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3 style="text-align:center">फल सब्जी व्यापारी संगठन, धामनोद<br>नियमावली</h3><div id="niyamavali-data"><p>लोड हो रहा है...</p></div><div id="niyamavali-old"><p><b>1.</b> संगठन का नाम "धामनोद फल-सब्जी व्यापारी संगठन" होगा।<br><b>2.</b> मुख्य कार्यालय श्याम वाटिका, धामनोद पर होगा।<br><b>3.</b> कार्यक्षेत्र कृषि उपज मंडी समिति, धामनोद का फल एवं सब्जी मंडी प्रांगण एवं संपूर्ण मध्यप्रदेश रहेगा।<br><b>4.</b> संगठन पूर्णतः गैर-राजनीतिक एवं गैर-लाभकारी होगा।<br><b>5.</b> संरक्षक - 2100/-, सदस्यता - 1100/-, प्रति माह - 500/- / 6000/- साल।<br><b>6.</b> समिति में अध्यक्ष, उपाध्यक्ष, सचिव, कोषाध्यक्ष, संयुक्त सचिव होंगे। कार्यकाल 3 साल।<br><b>7.</b> साधारण सम्मेलन साल में 1 बार, बैठक हर माह 1 बार।<br><b>8.</b> बैंक खाता अध्यक्ष, उपाध्यक्ष, सचिव और कोषाध्यक्ष के संयुक्त हस्ताक्षर से चलेगा।<br><b>9.</b> विवाद मंडी समिति में जाने से पहले संगठन में मिल-बैठकर सुलझाया जाएगा।<br><b>10.</b> व्यापारियों को एकजुट करना, हितों की रक्षा करना, सुविधाओं के लिए प्रयास करना।</p></div><button class="btn" onclick="loadNiyamavali()">🔄 Refresh करें</button></div>
-<div id="avedan-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📩 आवेदन भेजें</h3><input id="av-name" placeholder="आपका नाम"><input id="av-mobile" placeholder="मोबाइल नंबर"><select id="av-type"><option>आवेदन</option><option>संदेश</option><option>शिकायत</option><option>सुझाव</option></select><textarea id="av-msg" rows="5" placeholder="अपना आवेदन / संदेश यहाँ लिखें..."></textarea><input type="file" id="av-file" accept="image/*,.pdf"><p id="av-file-name" style="font-size:12px;color:#0b6e4f"></p><button class="btn" style="background:#25D366" onclick="sendAvedan()">📤 Photo / PDF के साथ भेजें</button></div>
-<div id="suchna-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ सूचना बदलें</h3><textarea id="suchnaInput" rows="5"></textarea><button class="btn" onclick="saveSuchna()">Save करें</button><a class="btn" style="background:#4285F4" href="https://docs.google.com/spreadsheets/d/1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ/edit" target="_blank">📄 Sheet खोल के बदलो (सबको दिखेगा)</a></div>
-<div id="sandesh-edit-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>✏️ आज का संदेश बदलें</h3><textarea id="sandeshInput" rows="5"></textarea><button class="btn" onclick="saveSandesh()">Save करें</button><a class="btn" style="background:#4285F4" href="https://docs.google.com/spreadsheets/d/1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ/edit" target="_blank">📄 Sheet खोल के बदलो (सबको दिखेगा)</a></div>
-
-<script>
-var isGoingBack=false;
-function showPageOnly(id){
-  document.getElementById('home-wrap').style.display='none';
-  var pages=document.querySelectorAll('.page');
-  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
-  if(id){ document.getElementById(id).style.display='block'; }
-  window.scrollTo(0,0);
-  if(id=='member-page') loadMemberSheet();
-  if(id=='karyakarini-page') loadKaryakarini();
-  if(id=='doc-page') loadDocSheet();
-  if(id=='hisab-page') loadHisab();
-  if(id=='shikayat-page') loadShikayat();
-  if(id=='shulk-page') loadShulk();
-  if(id=='meeting-page') loadMeeting();
-  if(id=='niyamavali') loadNiyamavali();
-  if(id=='voting-page'){ loadVoting(); loadVotingResult(); }
-}
-function showHomeOnly(){
-  var pages=document.querySelectorAll('.page');
-  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
-  document.getElementById('home-wrap').style.display='block';
-  window.scrollTo(0,0);
-}
-function openPage(id){
-  if(!isGoingBack){
-    try{ history.pushState({page:id},''); }catch(e){}
-  }
-  showPageOnly(id);
-}
-function goHome(){
-  if(history.state && history.state.page){
-    isGoingBack=true;
-    history.back();
-    setTimeout(function(){ isGoingBack=false; },100);
-  } else {
-    showHomeOnly();
-  }
-}
-window.onpopstate=function(e){
-  if(e.state && e.state.page){ showPageOnly(e.state.page); }
-  else { showHomeOnly(); }
-};
-try{ history.replaceState({page:null},''); }catch(e){}
-function changeDP(event){
-  var file=event.target.files[0]; if(!file) return;
-  var reader=new FileReader();
-  reader.onload=function(e){ document.getElementById('dp-img').src=e.target.result; localStorage.setItem('sangathan_dp',e.target.result); };
-  reader.readAsDataURL(file);
-}
-var savedDP=localStorage.getItem('sangathan_dp');
-if(savedDP){ document.getElementById('dp-img').src=savedDP; }
-var MAIN_SHEET="1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ";
-var SHEETS={
-  member:"1Q_yxS9weZD5VHVbKKEGMCpZF9eZggyR2o1kIkFsCzAQ",
-  karyakarini:"1IMRtUNt0KP8EX3lo3yEcw7NP_4Ebj1XqcDP4miZih1Y",
-  doc:"1jIr4VZzbMX9Yu77BV0w33Q-O8T2aT_pxxhc0-e4s4Dc",
-  hisab:"1FD19_6wnALy3gDw2XsZ2ks7s7MB-ZDVTzNCM2ukvEhE",
-  shikayat:"1LYI3R00J5gFTvkPn4drV4tKgRCBCVeOrbk_zTXBSaZU",
-  shulk:"1olMvBq190CpkVXIARCg7NvsStvNUiBSsrCpAYecmN3I",
-  meeting:"1xThTOw4rRcMuADUlWwI4vTfKoGDDl3AEJX9MUc3bjiE",
-  niyamavali:"1Mde8njt39T5FX4K38MQ1so7Rb_S5IFyQwWG1JukBZgQ"
-};
-var todayBirthdayNames=[];
-function parseCSV(text){
-  var rows=[]; var row=[]; var cur=''; var inQ=false;
-  for(var i=0;i<text.length;i++){
-    var c=text[i];
-    if(c=='"'){ if(inQ && text[i+1]=='"'){ cur+='"'; i++; } else { inQ=!inQ; } }
-    else if(c==',' && !inQ){ row.push(cur); cur=''; }
-    else if((c=='\n' || c=='\r') && !inQ){ if(c=='\r' && text[i+1]=='\n'){ i++; } row.push(cur); rows.push(row); row=[]; cur=''; }
-    else { cur+=c; }
-  }
-  if(cur.length>0 || row.length>0){ row.push(cur); rows.push(row); }
-  return rows;
-}
-function tableHTML(rows){
-  var firstCol=999, maxCol=0;
-  for(var i=0;i<rows.length;i++){ for(var j=0;j<rows[i].length;j++){ if(rows[i][j].trim()!==''){ if(j<firstCol) firstCol=j; if(j+1>maxCol) maxCol=j+1; } } }
-  if(firstCol==999) firstCol=0;
-  var html='<div class="table-wrap"><table class="member-table">';
-  for(var i=0;i<rows.length;i++){
-    var r=rows[i].slice(firstCol,maxCol);
-    var allEmpty=true; for(var k=0;k<r.length;k++){ if(r[k].trim()!=='') allEmpty=false; }
-    if(allEmpty) continue;
-    if(i==0){ html+='<tr>'; for(var j=0;j<r.length;j++){ html+='<th>'+(r[j].trim()==''?'-':r[j].trim())+'</th>'; } html+='</tr>'; }
-    else { html+='<tr>'; for(var j=0;j<r.length;j++){ var val=r[j].trim().replace(/^\*/,''); if(/^[0-9]{10}$/.test(val)){ val='<a href="tel:'+val+'">'+val+' 📞</a>'; } html+='<td>'+(val==''?'-':val)+'</td>'; } html+='</tr>'; }
-  }
-  html+='</table></div>';
-  return html;
-}
-function loadSheet(id, elId, onRows, sheetName){
-  var el=document.getElementById(elId); if(!el) return;
-  el.innerHTML='<p>लोड हो रहा है...</p>';
-  var urls=[];
-  if(sheetName){ urls.push('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(sheetName)+'&t='+Date.now()); }
-  urls.push('https://docs.google.com/spreadsheets/d/'+id+'/export?format=csv&gid=0&t='+Date.now());
-  urls.push('https://docs.google.com/spreadsheets/d/'+id+'/export?format=csv&t='+Date.now());
-  urls.push('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&t='+Date.now());
-  tryOne(0);
-  function tryOne(i){
-    if(i>=urls.length){ el.innerHTML='<p>Sheet नहीं खुल रही है।<br><span style="font-size:12px;color:#888">Share - Anyone with link - Viewer नहीं है।</span></p>'; return; }
-    fetch(urls[i]).then(function(r){ if(!r.ok) throw new Error('fail'); return r.text(); }).then(function(t){
-      if(!t || t.trim().length<3 || t.indexOf('<HTML')>=0 || t.indexOf('<html')>=0) throw new Error('html');
-      var rows=parseCSV(t);
-      if(onRows) onRows(rows);
-      el.innerHTML=tableHTML(rows);
-      var old=document.getElementById('niyamavali-old'); if(elId=='niyamavali-data' && old){ old.style.display='none'; }
-    }).catch(function(e){ tryOne(i+1); });
-  }
-}
-function loadSingleCell(tabName, elId, fallback){
-  var el=document.getElementById(elId); if(!el) return;
-  var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(tabName)+'&t='+Date.now();
-  fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    if(!t || t.indexOf('<HTML')>=0 || t.indexOf('<html')>=0) throw new Error('html');
-    var rows=parseCSV(t);
-    var vals=[];
-    for(var i=0;i<rows.length;i++){ if(rows[i][0]){ var vv=rows[i][0].trim(); if(vv!=='') vals.push(vv); } }
-    if(vals.length>1){
-      var h=vals[0].toLowerCase();
-      if(h=='suchna' || h=='sandesh' || vals[0]=='सूचना' || vals[0]=='संदेश'){ vals.shift(); }
-    }
-    var val=vals.join("\n");
-    if(val && val.length>2){ el.innerText=val; }
-    else { el.innerText=fallback; }
-  }).catch(function(e){ el.innerText=fallback; });
-}
-function loadMemberSheet(){ loadSheet(SHEETS.member,'member-data',function(rows){
-  var header=rows[0]||[]; var dobCol=-1; var nameCol=0;
-  for(var h=0;h<header.length;h++){ var hh=header[h].trim().toLowerCase(); if(hh.indexOf('जन्म')>=0 || hh.indexOf('birth')>=0 || hh.indexOf('dob')>=0){ dobCol=h; } }
-  for(var h=0;h<header.length;h++){ var hh2=header[h].trim().toLowerCase(); if(hh2=='नाम' || hh2=='सदस्य का नाम' || hh2=='सदस्य नाम'){ nameCol=h; break; } }
-  if(nameCol==0){ for(var h=0;h<header.length;h++){ var hh3=header[h].trim().toLowerCase(); if(hh3.indexOf('नाम')>=0 && hh3.indexOf('फर्म')<0){ nameCol=h; break; } } }
-  var today=new Date(); var td=today.getDate(); var tm=today.getMonth()+1; todayBirthdayNames=[];
-  for(var i=1;i<rows.length;i++){ if(dobCol>=0 && rows[i][dobCol]){ var d=rows[i][dobCol].trim(); var parts=d.split(/[\/\-\.]/); if(parts.length>=2){ var dd=parseInt(parts[0]); var mm
+<div id="shikayat-page" class="page"><button class="close-btn" onclick="goHome()">← वापस जाएं</button><h3>📝 शिकायत / सुझाव</h3><div id="shikayat-data"><p>लोड हो रहा है...</p></div><input id="sh-name" placeholder="आपका नाम"><input id="sh-mobile" placeholder="मोबाइल नंबर"><textarea id="sh-msg" rows="4" placeholder="अपनी शिकायत / सुझाव लिखें"></textarea><button
