@@ -46,6 +46,7 @@ input,textarea,select{width:100%;padding:11px;margin-top:8px;border:1px solid #c
 .vote-opt.selected{background:#0b6e4f;color:#fff}
 .vote-bar{background:#eee;border-radius:10px;height:18px;overflow:hidden;margin:4px 0 10px}
 .vote-fill{background:#0b6e4f;height:100%}
+#aajSandeshText,#suchnaText{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;display:block;line-height:1.7}
 </style>
 </head>
 <body>
@@ -211,10 +212,13 @@ function loadSingleCell(tabName, elId, fallback){
   var url='https://docs.google.com/spreadsheets/d/'+MAIN_SHEET+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(tabName)+'&t='+Date.now();
   fetch(url).then(function(r){ return r.text(); }).then(function(t){
     var rows=parseCSV(t);
-    var val=rows[0] ? rows[0][0].trim() : '';
-    if(val.toLowerCase()=='suchna' || val.toLowerCase()=='sandesh' || val=='सूचना' || val=='संदेश'){
-      if(rows[1] && rows[1][0]) val=rows[1][0].trim();
+    var vals=[];
+    for(var i=0;i<rows.length;i++){ if(rows[i][0]){ var vv=rows[i][0].trim(); if(vv!=='') vals.push(vv); } }
+    if(vals.length>0){
+      var h=vals[0].toLowerCase();
+      if(h=='suchna' || h=='sandesh' || vals[0]=='सूचना' || vals[0]=='संदेश'){ vals.shift(); }
     }
+    var val=vals.join("\n");
     if(val && val.length>2){ el.innerText=val; }
     else { el.innerText=fallback; }
   }).catch(function(e){ el.innerText=fallback; });
